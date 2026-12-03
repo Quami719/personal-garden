@@ -4,6 +4,8 @@ A quiet, local-first place for collected thoughts, images, and websites. Explore
 
 Capture effortlessly. Organize automatically. Explore freely.
 
+[Open Personal Garden](https://quami719.github.io/personal-garden/) · [Source on GitHub](https://github.com/Quami719/personal-garden)
+
 ## Use it
 
 The first visit opens a clearly labeled example collection of 40 items. Its notes, illustrations, and reading links are demonstration content. Open **Settings → Remove example collection** to make space for your own collection. Removing examples preserves anything you added.
@@ -84,7 +86,8 @@ See [ACCEPTANCE.md](./ACCEPTANCE.md) for verification evidence and remaining dev
 
 | File                   | Responsibility                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------ |
-| `src/main.jsx`         | Capture, gallery, settings, item details, import/export, state orchestration   |
+| `src/App.jsx`         | Capture, gallery, settings, item details, import/export, state orchestration   |
+| `src/main.jsx` | React bootstrap; kept separate for reliable development hot reload |
 | `src/Garden.jsx`       | Three.js scene, camera controls, picking, projections, progressive labels      |
 | `src/engine.js`        | Relationship dimensions, clusters, stable placement, import validation         |
 | `src/storage.js`       | IndexedDB transactions and local image sampling                                |
