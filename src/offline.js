@@ -5,7 +5,9 @@ const PREFIX = 'personal-garden:' + self.registration.scope;
 const CACHE = PREFIX + ':${version}';
 const FILES = ${JSON.stringify(files)};
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(
+    FILES.map(file => new Request(new URL(file, self.registration.scope), { cache: 'reload' }))
+  )));
   self.skipWaiting();
 });
 self.addEventListener('activate', event => {
@@ -15,16 +17,17 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(caches.match(event.request).then(async hit => {
+  event.respondWith(caches.open(CACHE).then(async cache => {
+    const hit = await cache.match(event.request);
     if (hit) return hit;
     if (event.request.mode === 'navigate') {
-      const shell = await caches.match(new URL('index.html', self.registration.scope).href);
+      const shell = await cache.match(new URL('index.html', self.registration.scope).href);
       if (shell) return shell;
     }
     const response = await fetch(event.request);
     if (response.ok) {
       const copy = response.clone();
-      event.waitUntil(caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {}));
+      event.waitUntil(cache.put(event.request, copy).catch(() => {}));
     }
     return response;
   }));

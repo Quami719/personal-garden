@@ -3,12 +3,18 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {workerSource} from '../src/offline.js';
 
-test('offline navigation to the GitHub Pages directory resolves the cached index shell',async()=>{
+test('offline navigation uses the current release shell even when an older app cache exists',async()=>{
   const handlers={},shell={body:'garden app'},scope='https://example.github.io/personal-garden/';
   vm.runInNewContext(workerSource(['index.html'],'test'),{
     URL,
     self:{registration:{scope},location:{origin:'https://example.github.io'},addEventListener:(name,handler)=>handlers[name]=handler},
-    caches:{match:async request=>request===scope+'index.html'?shell:undefined},
+    caches:{
+      match:async()=>({body:'stale release from legacy cache'}),
+      open:async key=>{
+        assert.equal(key,'personal-garden:'+scope+':test');
+        return {match:async request=>request===scope+'index.html'?shell:undefined};
+      }
+    },
     fetch:async()=>{throw new Error('Network is offline');}
   });
   let response;
@@ -21,7 +27,7 @@ test('optional runtime assets are cached on demand and external model requests a
   vm.runInNewContext(workerSource(['index.html'],'test'),{
     URL,
     self:{registration:{scope:'https://example.github.io/garden/'},location:{origin:'https://example.github.io'},addEventListener:(name,handler)=>handlers[name]=handler},
-    caches:{match:async()=>undefined,open:async()=>({put:async(request,copy)=>stored.push([request.url,copy.body])})},
+    caches:{open:async()=>({match:async()=>undefined,put:async(request,copy)=>stored.push([request.url,copy.body])})},
     fetch:async()=>response,
   });
   let result;

@@ -38,4 +38,6 @@ Node-centered exploration update: selecting a node now translates the camera and
 
 Empty-space gesture update: browser checks verified that clicking empty canvas space dismisses details while retaining the node pivot; double-clicking empty space with details already closed removes that pivot; a double-click starting with details open only closes the panel. Dragging leaves the panel open. Double-click deselection returns the orbit target to the garden origin while retaining zoom and viewing angle. Node and interface clicks do not trigger the empty-space gesture.
 
+Release-cache correction: the service worker now reads only its current release cache and bypasses the HTTP cache while installing release files. The offline-navigation regression test includes an older legacy cache and verifies that it cannot supply the app shell. IndexedDB content is unaffected.
+
 Physical Android/iOS touch gestures, full browser-close/reopen persistence, installed-PWA behavior, explicit offline reload, screen-reader navigation, large-collection performance, and multi-browser compatibility remain unverified. They are not represented as completed hardware tests.
