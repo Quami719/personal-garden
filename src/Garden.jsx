@@ -21,6 +21,7 @@ const Garden = forwardRef(function Garden(
     active,
     panMode,
     onSelect,
+    onDismiss,
     onCluster,
     onError,
   },
@@ -42,6 +43,7 @@ const Garden = forwardRef(function Garden(
     active,
     panMode,
     onSelect,
+    onDismiss,
     onCluster,
     onError,
   };
@@ -147,6 +149,7 @@ const Garden = forwardRef(function Garden(
       pointer = new THREE.Vector2();
     let down = null,
       lastHover = null,
+      emptyClicks = [],
       frame;
     const locate = (e) => {
       const rect = renderer.domElement.getBoundingClientRect();
@@ -160,7 +163,18 @@ const Garden = forwardRef(function Garden(
         .find((hit) => hit.object.userData.item)?.object.userData.item;
     };
     const onDown = (e) => {
-      down = { x: e.clientX, y: e.clientY };
+      if (!e.isPrimary) {
+        down = null;
+        emptyClicks = [];
+        return;
+      }
+      down = {
+        x: e.clientX,
+        y: e.clientY,
+        pointerId: e.pointerId,
+        panelOpen: !!latest.current.selected,
+        moved: false,
+      };
       // An immediate drag must orbit the chosen node, not a halfway pivot.
       if (r.destination?.centerOn) {
         camera.position.copy(r.destination.camera);
@@ -172,15 +186,47 @@ const Garden = forwardRef(function Garden(
     const onUp = (e) => {
       if (
         down &&
+        down.pointerId === e.pointerId &&
+        !down.moved &&
         Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5 &&
         e.button === 0
       ) {
         const item = locate(e);
-        if (item) latest.current.onSelect(item.id);
+        if (item) {
+          emptyClicks = [];
+          latest.current.onSelect(item.id);
+        } else {
+          emptyClicks = [...emptyClicks.slice(-1), { panelOpen: down.panelOpen }];
+          latest.current.onDismiss();
+        }
+      } else {
+        emptyClicks = [];
       }
       down = null;
     };
+    const onDoubleClick = (e) => {
+      // Both clicks must start with details closed. A double-click that begins
+      // by dismissing details only dismisses them; it does not clear the pivot.
+      if (
+        e.button !== 0 ||
+        latest.current.selected ||
+        !r.centeredId ||
+        emptyClicks.length !== 2 ||
+        emptyClicks.some((click) => click.panelOpen) ||
+        locate(e)
+      ) return;
+      setCenteredId(null);
+      r.destination = {
+        camera: camera.position.clone().sub(controls.target),
+        target: new THREE.Vector3(),
+        centerOn: true,
+      };
+      emptyClicks = [];
+    };
+    const onCancel = () => { down = null; emptyClicks = []; };
     const onMove = (e) => {
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) >= 5)
+        down.moved = true;
       if (e.pointerType === "touch") return;
       const item = locate(e),
         id = item?.id || null;
@@ -193,6 +239,8 @@ const Garden = forwardRef(function Garden(
     renderer.domElement.addEventListener("pointerdown", onDown);
     renderer.domElement.addEventListener("pointerup", onUp);
     renderer.domElement.addEventListener("pointermove", onMove);
+    renderer.domElement.addEventListener("pointercancel", onCancel);
+    renderer.domElement.addEventListener("dblclick", onDoubleClick);
     let sized = false;
     const observer = new ResizeObserver(() => {
       const { width, height } = element.getBoundingClientRect();

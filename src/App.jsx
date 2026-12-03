@@ -520,6 +520,11 @@ export default function App() {
         : null,
     [scope, query, from, to, dimension, visible],
   );
+  function dismissDetails() {
+    setSelected(null);
+    setConfirmDelete(false);
+    setConnect("");
+  }
   async function select(id) {
     graph.current?.centerOn(id);
     setSelected(id);
@@ -746,6 +751,7 @@ export default function App() {
           active={view === "garden"}
           panMode={panMode}
           onSelect={select}
+          onDismiss={dismissDetails}
           onCluster={selectCluster}
           onError={(message) => {
             tell(message);
@@ -1056,10 +1062,7 @@ export default function App() {
               <button
                 className="icon-button"
                 aria-label="Close item details"
-                onClick={() => {
-                  setSelected(null);
-                  setConfirmDelete(false);
-                }}
+                onClick={dismissDetails}
               >
                 <Icon name="close" />
               </button>

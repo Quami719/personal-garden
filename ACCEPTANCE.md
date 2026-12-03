@@ -36,4 +36,6 @@ Verified using Node unit tests, a production build, dependency auditing, and int
 
 Node-centered exploration update: selecting a node now translates the camera and its orbit target together, preserving viewing angle and zoom. Closing details leaves that node highlighted as the rotation center. In a browser drag check after closing details, the node's label remained at x = 300 px while the surrounding graph rotated (vertical label movement was under 0.2 px). Reset clears the node pivot and restores the overview. Production build and all 14 existing tests passed.
 
+Empty-space gesture update: browser checks verified that clicking empty canvas space dismisses details while retaining the node pivot; double-clicking empty space with details already closed removes that pivot; a double-click starting with details open only closes the panel. Dragging leaves the panel open. Double-click deselection returns the orbit target to the garden origin while retaining zoom and viewing angle. Node and interface clicks do not trigger the empty-space gesture.
+
 Physical Android/iOS touch gestures, full browser-close/reopen persistence, installed-PWA behavior, explicit offline reload, screen-reader navigation, large-collection performance, and multi-browser compatibility remain unverified. They are not represented as completed hardware tests.
