@@ -34,4 +34,6 @@ Verified using Node unit tests, a production build, dependency auditing, and int
 
 ## Follow-up device checks
 
+Node-centered exploration update: selecting a node now translates the camera and its orbit target together, preserving viewing angle and zoom. Closing details leaves that node highlighted as the rotation center. In a browser drag check after closing details, the node's label remained at x = 300 px while the surrounding graph rotated (vertical label movement was under 0.2 px). Reset clears the node pivot and restores the overview. Production build and all 14 existing tests passed.
+
 Physical Android/iOS touch gestures, full browser-close/reopen persistence, installed-PWA behavior, explicit offline reload, screen-reader navigation, large-collection performance, and multi-browser compatibility remain unverified. They are not represented as completed hardware tests.

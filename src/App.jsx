@@ -521,6 +521,7 @@ export default function App() {
     [scope, query, from, to, dimension, visible],
   );
   async function select(id) {
+    graph.current?.centerOn(id);
     setSelected(id);
     setConfirmDelete(false);
     setConnect("");

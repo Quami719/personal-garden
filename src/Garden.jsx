@@ -29,7 +29,8 @@ const Garden = forwardRef(function Garden(
   const host = useRef(),
     runtime = useRef(),
     latest = useRef({}),
-    [hover, setHover] = useState(null);
+    [hover, setHover] = useState(null),
+    [centeredId, setCenteredId] = useState(null);
   latest.current = {
     items,
     edges,
@@ -48,6 +49,7 @@ const Garden = forwardRef(function Garden(
     ref,
     () => ({
       reset() {
+        setCenteredId(null);
         const r = runtime.current;
         if (r) {
           r.destination = {
@@ -57,6 +59,7 @@ const Garden = forwardRef(function Garden(
         }
       },
       focus(position) {
+        setCenteredId(null);
         const r = runtime.current;
         if (r) {
           const p = new THREE.Vector3(...position);
@@ -69,6 +72,19 @@ const Garden = forwardRef(function Garden(
             target: p,
           };
         }
+      },
+      centerOn(id) {
+        const r = runtime.current;
+        const item = latest.current.items.find((item) => item.id === id);
+        if (!r || !item) return;
+        const target = new THREE.Vector3(...item.position);
+        // Translate camera and pivot together to retain viewing angle and zoom.
+        r.destination = {
+          camera: r.camera.position.clone().add(target.clone().sub(r.controls.target)),
+          target,
+          centerOn: true,
+        };
+        setCenteredId(id);
       },
       project(id) {
         const r = runtime.current,
@@ -145,6 +161,12 @@ const Garden = forwardRef(function Garden(
     };
     const onDown = (e) => {
       down = { x: e.clientX, y: e.clientY };
+      // An immediate drag must orbit the chosen node, not a halfway pivot.
+      if (r.destination?.centerOn) {
+        camera.position.copy(r.destination.camera);
+        controls.target.copy(r.destination.target);
+        controls.update();
+      }
       r.destination = null;
     };
     const onUp = (e) => {
@@ -201,8 +223,11 @@ const Garden = forwardRef(function Garden(
         const t = props.reducedMotion ? 1 : 0.11;
         camera.position.lerp(r.destination.camera, t);
         controls.target.lerp(r.destination.target, t);
-        if (camera.position.distanceTo(r.destination.camera) < 0.05)
+        if (camera.position.distanceTo(r.destination.camera) < 0.05) {
+          camera.position.copy(r.destination.camera);
+          controls.target.copy(r.destination.target);
           r.destination = null;
+        }
       }
       controls.update();
       const distance = camera.position.distanceTo(controls.target);
@@ -216,6 +241,7 @@ const Garden = forwardRef(function Garden(
           (isCluster ||
             distance < 175 ||
             id === props.selected ||
+            id === r.centeredId ||
             id === lastHover);
         label.style.display = visible ? "" : "none";
         label.style.transform = `translate(-50%,-50%) translate(${((v.x + 1) * element.clientWidth) / 2}px,${((-v.y + 1) * element.clientHeight) / 2}px)`;
@@ -301,7 +327,7 @@ const Garden = forwardRef(function Garden(
     ctx.fillRect(0, 0, 64, 64);
     for (const item of items) {
       const weight = prominence(item, edges),
-        isSelected = item.id === selected,
+        isSelected = item.id === selected || item.id === centeredId,
         bright = emphasized(item.id);
       const radius = (dark ? 0.75 : 0.85 * weight) * (isSelected ? 1.8 : 1);
       const sphere = new THREE.Mesh(
@@ -406,7 +432,8 @@ const Garden = forwardRef(function Garden(
         () => latest.current.onCluster(group),
       );
     }
-  }, [items, edges, clusters, selected, focusedIds, theme, hover]);
+    r.centeredId = centeredId;
+  }, [items, edges, clusters, selected, focusedIds, theme, hover, centeredId]);
   return (
     <div
       className="garden-canvas"
