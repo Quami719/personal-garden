@@ -14,14 +14,14 @@ For each actually visible eligible Spark:
 
 ```
 strength = initialStrength × 2^(-elapsedHours / 24)
-nominalRate = strength × distanceFrequencyFactor / 12
-budgetScale = min(1, 0.25 / sum(nominalRate))
+nominalRate = strength × distanceFrequencyFactor / 8
+budgetScale = min(1, (20 / 60) / sum(nominalRate))
 effectiveRate = nominalRate × budgetScale
 ```
 
-Zero sums are handled explicitly. Normalization only decreases rates. An isolated fresh Spark at reference close distance has a nominal 12-second mean; after 24/48/72 hours the means are 24/48/96 seconds. Three reference-distance fresh Sparks approach one scene event per four seconds. Five or fifty active Sparks share the same scene ceiling rather than increasing it. Mid-distance frequency is 80% of the close reference, so an isolated fresh Spark there has a 15-second nominal mean. Actual waits can be longer because of density, overlap or simultaneous-event constraints. Seven-day events become dormant.
+Zero sums are handled explicitly. Normalization only decreases rates. An isolated fresh Spark at reference close distance has a nominal 8-second mean; after 24/48/72 hours the means are 16/32/64 seconds. Three reference-distance fresh Sparks approach one scene event per three seconds. Five or fifty active Sparks share the same scene ceiling rather than increasing it. Mid-distance frequency is 80% of the close reference, so an isolated fresh Spark there has a 10-second nominal mean. Actual waits can be longer because of density, overlap or simultaneous-event constraints. Seven-day events become dormant.
 
-Independent waiting thresholds are seeded between 50–150% of the current mean. Startup begins at independently seeded partial phases, avoiding a long initial silence in larger collections. A shared allowance refills at no more than 0.25 starts/second and holds at most two opportunities, preventing those partial phases from creating a startup burst. It does not create events when no Spark is due. No more than two prominent twinkles run at once.
+Independent waiting thresholds are seeded between 50–150% of the current mean. Startup begins at independently seeded partial phases, avoiding a long initial silence in larger collections. A shared allowance refills at no more than 20/60 starts/second and holds at most two opportunities, preventing those partial phases from creating a startup burst. It does not create events when no Spark is due. No more than two prominent twinkles run at once.
 
 Rate progress survives ordinary camera and component updates, including viewport exits and returns. Hidden/inactive Atlas views suspend the scheduler; expired work is discarded, never replayed. An unexpectedly late wake also discards missed progress. Waiting competitors retain at most one pending opportunity each, with longest-deferred priority and seeded tie breaking. High significance cannot monopolize the schedule.
 
@@ -50,3 +50,7 @@ The laboratory reports browser CPU render-submission p50/p95 and observed event 
 Desktop [comparison measurements](evidence/stellar-adaptive-comparison.json) and [phone-sized browser measurements](evidence/stellar-adaptive-mobile.json) retain observed counts and CPU submission times. After running the visual suite and scheduling verifier, `npm run build:stellar-review -- <output-folder>` assembles the clips, stills and measurements into a standalone review page.
 
 See the current entry in [ACCEPTANCE.md](../ACCEPTANCE.md) for executed checks and observed results.
+
+The 8-second / 20-per-minute trial changes frequency only. Existing recorded clips and CPU figures document the earlier 12-second / 15-per-minute configuration; use the live laboratory for the current trial. Brightness, halos, duration, decay and concurrency are unchanged.
+
+The current visual trial applies `novaBrightness: 2` to the existing nova sprite, with opacity capped at one. This boosts the rays without altering stellar core luminosity, halos, geometry, age/distance/density factors or the 8-second / 20-per-minute timing. Existing recorded comparison clips precede this brightness adjustment.

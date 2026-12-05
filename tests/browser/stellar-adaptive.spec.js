@@ -19,13 +19,13 @@ test('actual renderer uses viewport rates, screen density, independent envelopes
    rows.push({theme,overlapping,starts,peak,maxHalo,reduced,staticCount,unchangedSize,dataUnchanged:before===JSON.stringify(sparks)});api.disposeAtlasScene(cache);
   }host.remove();return rows;
  },await runtimeImportURL(page,'/src/Atlas.jsx','/three.js'));
- for(const r of rows){expect(r.starts).toBeGreaterThan(5);expect(r.starts).toBeLessThanOrEqual(16);expect(r.peak).toBeLessThanOrEqual(r.overlapping?1:2);expect(r.maxHalo).toBeLessThanOrEqual(22.0001);expect(r.reduced.animating).toBe(false);expect(r.staticCount).toBeLessThanOrEqual(2);expect(r.unchangedSize).toBe(true);expect(r.dataUnchanged).toBe(true);}
+ for(const r of rows){expect(r.starts).toBeGreaterThan(5);expect(r.starts).toBeLessThanOrEqual(21);expect(r.peak).toBeLessThanOrEqual(r.overlapping?1:2);expect(r.maxHalo).toBeLessThanOrEqual(22.0001);expect(r.reduced.animating).toBe(false);expect(r.staticCount).toBeLessThanOrEqual(2);expect(r.unchangedSize).toBe(true);expect(r.dataUnchanged).toBe(true);}
  await test.info().attach('actual-adaptive-renderer',{body:JSON.stringify(rows,null,2),contentType:'application/json'});
 });
 
 test('development laboratory has isolated synthetic controls and no production collection mutations',async({page})=>{
  await page.goto('/');await page.locator('.atlas-canvas canvas').waitFor();const before=await page.evaluate(async()=>{const {readCollection}=await import('/src/storage.js');return JSON.stringify(await readCollection());});
- await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/dev/stellar');await expect(page.getByLabel('Reduced motion',{exact:true})).toBeChecked();await expect(page.getByRole('heading',{name:'Stellar activity laboratory'})).toBeVisible();await expect(page.locator('.lab-canvas canvas')).toHaveCount(2);
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/dev/stellar');await expect(page.getByLabel('Reduced motion',{exact:true})).toBeChecked();await expect(page.getByRole('heading',{name:'Stellar activity laboratory'})).toBeVisible();await expect(page.locator('.lab-canvas canvas')).toHaveCount(2);await expect(page.getByLabel('Fresh interval (seconds)',{exact:true})).toHaveValue('8');await expect(page.getByLabel('Scene events per minute',{exact:true})).toHaveValue('20');
  await page.getByLabel('Preset',{exact:true}).selectOption('Overlapping depths');await page.getByLabel('Activity age (hours)',{exact:true}).fill('48');await page.getByLabel('Theme',{exact:true}).selectOption('light');await page.getByLabel('Reduced motion',{exact:true}).check();await page.getByRole('button',{name:'Advance 4 seconds'}).click();await page.waitForTimeout(600);
  const after=await page.evaluate(async()=>{const {readCollection}=await import('/src/storage.js');return JSON.stringify(await readCollection());});expect(after).toBe(before);
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:test.info().outputPath('laboratory-mobile-ink.png'),fullPage:true});

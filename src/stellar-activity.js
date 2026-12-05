@@ -24,8 +24,8 @@ export const STELLAR = Object.freeze({
   maximumTransientLuminosity: .26,
   // Adaptive viewport scheduling and independently switchable atmosphere.
   meaningfulEnabled: true,
-  freshIntervalMs: 12000,
-  maximumSceneRate: .25,
+  freshIntervalMs: 8000,
+  maximumSceneRate: 20/60,
   maximumSimultaneous: 2,
   durationVariation: .2,
   peakFraction: .28,
@@ -66,6 +66,7 @@ export const STELLAR = Object.freeze({
   novaFar: 220,
   novaRadiusPx: 16,
   novaOpacity: .95,
+  novaBrightness: 2,
   maximumCoreRadiusPx: 9,
   distanceNear: 55,
   distanceFar: 360,

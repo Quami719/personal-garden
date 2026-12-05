@@ -11,10 +11,10 @@ function simulate(list,seconds=1800,config=STELLAR){
  return {perMinute:events.length*60/seconds,peak,counts,events};
 }
 test('rate targets use visible eligible activity, continuous age and a downward-only viewport cap',()=>{
- for(const [n,interval] of [[1,12],[3,12],[5,20],[10,40],[20,80],[50,200]]){
-  const result=activityRates(candidates(n),epoch);assert.ok(Math.abs(1/result.rates.get('s0').effectiveRate-interval)<1e-9);assert.ok(result.sceneRate<=.25+1e-12);
+ for(const [n,interval] of [[1,8],[3,9],[5,15],[10,30],[20,60],[50,150]]){
+  const result=activityRates(candidates(n),epoch);assert.ok(Math.abs(1/result.rates.get('s0').effectiveRate-interval)<1e-9);assert.ok(result.sceneRate<=20/60+1e-12);
  }
- for(const [days,interval] of [[1,24],[2,48],[3,96],[4,192]])assert.equal(1/activityRates(candidates(1,day*days),epoch).rates.get('s0').effectiveRate,interval);
+ for(const [days,interval] of [[1,16],[2,32],[3,64],[4,128]])assert.equal(1/activityRates(candidates(1,day*days),epoch).rates.get('s0').effectiveRate,interval);
  assert.equal(activityRates(candidates(1,7*day),epoch).sceneRate,0);
  assert.equal(activityRates(candidates(1),epoch,{...STELLAR,meaningfulEnabled:false}).sceneRate,0);
  assert.equal(activityRates([{...candidates(1)[0],visible:false}],epoch).sceneRate,0);
@@ -38,8 +38,8 @@ test('asymmetric envelopes emerge smoothly, peak early, and settle softly',()=>{
 });
 test('sustained deterministic scheduling stays within budget and gives dispersed Sparks fair independent opportunities',()=>{
  for(const n of [1,3,5,13,20,50]){
-  const result=simulate(candidates(n));assert.ok(result.perMinute<=15.3,`${n}: ${result.perMinute}`);assert.ok(result.peak<=2);
-  assert.equal(result.counts.size,n);assert.ok(result.perMinute>(n===1?4:10),`${n}: ${result.perMinute}`);
+  const result=simulate(candidates(n));assert.ok(result.perMinute<=20.3,`${n}: ${result.perMinute}`);assert.ok(result.peak<=2);
+  assert.equal(result.counts.size,n);assert.ok(result.perMinute>(n===1?6:14),`${n}: ${result.perMinute}`);
   for(const event of result.events){assert.ok(event.duration>=2560&&event.duration<=3840);assert.ok(event.peakFraction>=.24&&event.peakFraction<=.32);}
  }
  assert.deepEqual(simulate(candidates(3),120),simulate(candidates(3),120));
@@ -59,7 +59,7 @@ test('neighboring screen bins and overlapping depths share one prominent halo wi
  const before=JSON.stringify(list);simulate(list,60);assert.equal(JSON.stringify(list),before);
 });
 test('camera changes preserve progress, suspension drops backlog, and a single deadline wakes correctly',()=>{
- const list=candidates(1),scheduler=createStellarScheduler();let s=scheduler.update(list,epoch);assert.equal(s.started.length,0);assert.ok(s.nextAt>epoch&&s.nextAt<=epoch+18000);
+ const list=candidates(1),scheduler=createStellarScheduler();let s=scheduler.update(list,epoch);assert.equal(s.started.length,0);assert.ok(s.nextAt>epoch&&s.nextAt<=epoch+12000);
  s=scheduler.update(list,s.nextAt);assert.equal(s.started.length,1);
  scheduler.suspend();s=scheduler.update(list,epoch+3600000);assert.equal(s.started.length,0);assert.equal(s.animating,false);
  s=scheduler.update(list,epoch+7200000);assert.equal(s.started.length,0);

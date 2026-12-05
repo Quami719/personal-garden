@@ -36,7 +36,7 @@ export function laboratoryCollection({count,eligible,age,concentration,rediscove
  return {sparks,threads};
 }
 
-const defaults={...PRESETS['Three active'],rediscovery:0,depths:false,distance:160,duration:3.2,fresh:12,halfLife:24,halo:.85,radius:22,ambient:.03,rate:15,simultaneous:2,density:.35,theme:'dark',reduced:false,playing:true};
+const defaults={...PRESETS['Three active'],rediscovery:0,depths:false,distance:160,duration:3.2,fresh:STELLAR.freshIntervalMs/1000,halfLife:24,halo:.85,radius:22,ambient:.03,rate:STELLAR.maximumSceneRate*60,simultaneous:2,density:.35,theme:'dark',reduced:false,playing:true};
 const inputs=[['count','Visible Sparks',1,1000,1],['eligible','Eligible Sparks',0,1000,1],['age','Activity age (hours)',0,192,1],['rediscovery','Rediscovery fraction',0,1,.1],['concentration','Spatial concentration',0,1,.05],['distance','Camera distance',35,380,5],['duration','Mean duration (seconds)',1,6,.1],['fresh','Fresh interval (seconds)',6,40,1],['halfLife','Half-life (hours)',1,72,1],['halo','Halo intensity',0,1,.05],['radius','Halo radius (pixels)',5,22,1],['ambient','Ambient variation',0,.04,.005],['rate','Scene events per minute',0,30,1],['simultaneous','Simultaneous events',1,4,1],['density','Density attenuation',0,1,.05]];
 
 function Comparison({collection,config,options,playing,clock,report}){

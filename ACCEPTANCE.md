@@ -1,3 +1,17 @@
+## 2026-12-05 - clearer nova rays
+
+The current trial doubles nova-ray opacity through a dedicated multiplier, bounded at one. Core light, halo appearance, star/ray sizes, distance/age/density attenuation and 8-second / 20-per-minute timing are unchanged. The frozen 28-second renderer remains an unmodified visual reference.
+
+All 218 unit checks, the build and the 20-file deployment audit pass. Three actual-GPU browser cases pass across Chromium, Firefox and Windows WebKit: brighter pixels and doubled nova opacity are verified at the same event phase, while core opacity, halo opacity and core radius remain exactly equal. Existing ray separation, nearby fade, reduced-motion and sprite reuse checks pass. Captures are in the local adaptive test artifacts. No new resource profiling was run. Earlier recorded clips precede this brightness trial.
+
+## 2026-12-05 - faster activity timing trial
+
+The fresh reference interval is now 8 seconds and the scene ceiling is 20 starts/minute. The laboratory derives its initial interval/rate from the shared configuration. Brightness, halo appearance, 3.2-second mean duration, 24-hour half-life, distance/density attenuation, event timestamps and two-event concurrency remain unchanged.
+
+Thirty deterministic 30-minute scenarios produce 7.20 starts/minute for an isolated fresh Spark and 18.57-18.87 for three through fifty fresh dispersed Sparks, with at most two simultaneous events. The previous isolated result was 4.70 and the previous busier results were approximately 14/minute. Current JSON/CSV identify the 8-second / 20-per-minute configuration. Earlier recorded clips and CPU measurements retain the previous 12-second / 15-per-minute timing and are labeled as historical comparisons; the live laboratory shows the current trial. No new resource profiling was run.
+
+Verification: 218 unit checks pass; six targeted actual-renderer/laboratory cases pass across Chromium, Firefox and Windows WebKit. Build and the 20-file deployment audit pass. The existing live laboratory was visually checked at 8 seconds / 20 per minute. This is a local artistic trial for review.
+
 ## 2026-12-05 - adaptive stellar activity
 
 Atlas now coordinates independently seeded Spark phases through one viewport scheduler. Fresh isolated activity has a 12-second reference mean; the sum of visible eligible rates is capped at 0.25 starts/second. A bounded shared allowance prevents startup phases from exceeding that long-run budget. Real-time 24-hour decay, approximately seven-day dormancy, duration variation, asymmetric easing, fair deferral, two simultaneous meaningful events and one overlapping prominent halo replace the production per-Spark 28-second schedule. Existing event timestamps, Rediscovery qualification/cooldowns, core proportions, positions, relationships, privacy, Garden and navigation remain intact. Selection reserves its local halo neighborhood.

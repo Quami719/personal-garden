@@ -103,7 +103,7 @@ export function updateStellarAppearance(cache,camera,height,sceneScale=1,now=Dat
   node.sprite.visible=visible&&state.haloOpacity>.001;node.sprite.scale.setScalar(state.haloWorldDiameter);node.sprite.material.opacity=state.haloOpacity;
   if(visible&&bright&&!chosen&&pulse>0){
    const distant=distantStellarTreatment(distance,sceneScale,config),visibility=distanceAppearance({distance,depth,height,fov:camera.fov,worldRadius:appearance.radius,sceneScale},config).visibility;
-   const novaOpacity=config.novaOpacity*pulse*distant.nova*Math.sqrt(visibility)*(signal?.intensity||0)*(signal?.densityScale||0);
+   const novaOpacity=Math.min(1,config.novaOpacity*config.novaBrightness*pulse*distant.nova*Math.sqrt(visibility)*(signal?.intensity||0)*(signal?.densityScale||0));
    if(novaOpacity>.001){
     let sprite=cache.novaSprites[novaCount];if(!sprite){sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:cache.nova,transparent:true,depthWrite:false}));cache.novaSprites.push(sprite);cache.scene.add(sprite);}
     const pixelsPerWorld=height/(2*Math.tan(camera.fov*Math.PI/360)*depth),radius=config.novaRadiusPx*(.65+.35*Math.sqrt(visibility));
