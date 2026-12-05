@@ -21,7 +21,10 @@
     "prebuild": "node scripts/prepare-branding.mjs",
     "test:stellar": "playwright test --config playwright.adaptive.config.js",
     "verify:stellar-scheduling": "node scripts/verify-stellar-scheduling.mjs",
-    "build:stellar-review": "node scripts/build-stellar-activity-review.mjs"
+    "build:stellar-review": "node scripts/build-stellar-activity-review.mjs",
+    "prebuild:pages": "node scripts/prepare-branding.mjs",
+    "build:pages": "vite build --mode pages",
+    "test:public": "playwright test --config playwright.public.config.js"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

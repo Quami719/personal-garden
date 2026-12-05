@@ -3,7 +3,8 @@ import react from "@vitejs/plugin-react";
 import { workerSource } from "./src/offline.js";
 
 // Relative URLs let the same build run at / and GitHub Pages' /repository/.
-export default defineConfig({
+export default defineConfig(({mode})=>({
+  define: {"import.meta.env.LUMARI_PUBLIC_HOME": JSON.stringify(mode==='pages')},
   base: "./",
   cacheDir: "node_modules/.vite-lumari",
   plugins: [
@@ -38,4 +39,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

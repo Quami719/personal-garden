@@ -2,9 +2,17 @@
 
 A quiet, local-first place for thoughts, images and websites. Explore automatic relationships in a persistent three-dimensional constellation or an editorial Garden. No account, required cloud service, analytics or passive browsing collection.
 
-[Published baseline](https://quami719.github.io/personal-garden/) · [Source](https://github.com/Quami719/personal-garden)
+[Lumari website](https://quami719.github.io/personal-garden/) · [Source](https://github.com/Quami719/personal-garden)
 
-The branding/durability/capture/model/iOS changes described here are local development work and have not been published by this task. See [ACCEPTANCE.md](./ACCEPTANCE.md) for measured results and outstanding gates.
+The public introduction and the local-first app share this repository. See [ACCEPTANCE.md](./ACCEPTANCE.md) for deployment evidence, measured results and separate model/native review gates.
+
+## The philosophy
+
+Some things stay with you before you know why: a line from a poem, the light in a photograph, an idea you keep returning to. Lumari gives them a place to gather. Chart a Spark, add your own Context if you want to, and let Threads and Constellations emerge as the collection grows. Rediscovery gives an older Spark a new place in your thinking.
+
+Meaning grows through attention. The Atlas offers an expansive space to explore; the Garden brings the same collection into a deliberate composition. Your collection begins private and stays on your device, leaving room to be entirely yourself.
+
+[Explore the interactive sample](https://quami719.github.io/personal-garden/#explore) or [open Lumari](https://quami719.github.io/personal-garden/?app=1). The public sample uses forty built-in illustrative Sparks in memory. It never opens collection storage, saves visits or installs models, and cannot replace an existing collection.
 
 ## Run and review
 
@@ -15,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open the printed local URL, normally `http://127.0.0.1:5173/`. The app remains available without optional model downloads. Human relevance review is prepared at `http://127.0.0.1:5173/benchmarks/review.html`; model approval stays pending until exported labels are reviewed.
+Open the printed local URL, normally `http://127.0.0.1:5173/`. Preview the public introduction at `http://127.0.0.1:5173/?about=1`. The app remains available without optional model downloads. Human relevance review is prepared at `http://127.0.0.1:5173/benchmarks/review.html`; model approval stays pending until exported labels are reviewed.
 
 ```sh
 npm test
@@ -28,6 +36,12 @@ npm run test:production
 ```
 
 The first visit contains 40 clearly labeled example Sparks. Three demonstrate recent Chart activity, activity fading after 24 hours, and Rediscovery on an actual existing Thread; the remaining 37 have no meaningful activity events. Night Sky adds subtle core-only ambient variation to established Sparks. Sample events are identified in Spark details, persist once and fade normally across reloads. Untouched earlier examples receive the same one-time introduction; personal edits opt out. Settings → Remove example collection removes those examples while keeping your additions. Local and published origins have separate collections; export/import transfers between them.
+
+## Publish and verify the introduction
+
+`npm run build` retains the normal app entry. `npm run build:pages` makes the introduction the public entry, with `?app=1` opening the real app on the same origin. Installed apps start directly in Lumari. The shared renderer, Garden layout and example data provide the preview; personal storage and model processing are loaded only after explicitly opening the app.
+
+After `npm run build:pages`, run `npm run test:public` and `npm run audit:privacy-artifacts`. Tests cover the compiled public page, themes, touch-sized layouts, keyboard navigation, zero collection-database access and preservation of an existing saved Spark. The Pages workflow checks the published-mode build before deployment.
 
 ## Terminology
 

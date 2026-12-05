@@ -2,7 +2,7 @@
   "name": "Lumari",
   "short_name": "Lumari",
   "description": "Your local-first constellation of collected ideas.",
-  "start_url": "./",
+  "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b0c0e",

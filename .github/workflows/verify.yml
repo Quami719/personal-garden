@@ -28,6 +28,9 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:browser
       - run: npm run test:extension
+      - run: npm run build:pages
+      - run: node scripts/audit-privacy-artifacts.mjs
+      - run: npm run test:public
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: browser-evidence, path: test-results, retention-days: 30}
