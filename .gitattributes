@@ -8,3 +8,4 @@ benchmarks/corpus/** -text
 benchmarks/ground-truth/** -text
 benchmarks/design/fixtures/** -text
 tests/fixtures/** -text
+benchmarks/design/legacy-placement.js -text
