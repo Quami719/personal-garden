@@ -1,0 +1,31 @@
+import {test,expect} from '@playwright/test';import {validateCollection} from '../../src/engine.js';
+const initial={schema:3,sparks:[{id:'original',type:'note',title:'Existing native thought',body:'Keep this until replacement is confirmed.',created:1,visits:[],position:[0,0,0]}],manualThreads:[],dismissedThreads:[],settings:{theme:'dark'},example:false};
+const incoming={...initial,sparks:[{...initial.sparks[0],id:'incoming',title:'Imported native thought',body:'é🌱 Exact file bytes'}]};
+async function mockNative(page){await page.addInitScript(({initial,incoming})=>{
+ const state=window.__nativeBackupMock={collection:initial,revision:4,actions:[],writes:0,output:[],inputText:JSON.stringify(incoming),pickerCancelled:false,exportCompleted:true,exportGated:false};
+ const digest=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(value=>value.toString(16).padStart(2,'0')).join('');
+ const handler={postMessage:async message=>{state.actions.push(message.action);switch(message.action){
+  case 'read':return {revision:state.revision,collection:structuredClone(state.collection)};
+  case 'write':if(message.revision!==state.revision)return {error:'Storage conflict',name:'StorageConflict'};state.collection=structuredClone(message.collection);state.revision++;state.writes++;return {revision:state.revision,created:1};
+  case 'list':return [];case 'setting':return null;case 'receipt':return null;case 'inbox':return null;
+  case 'backup-export-start':state.output=[];return {id:'native-backup-test-00001',bytes:message.bytes};
+  case 'backup-export-chunk':{const bytes=Uint8Array.from(atob(message.data),char=>char.charCodeAt(0));if(await digest(bytes)!==message.checksum)throw Error('Wrong export checksum');state.output.push(bytes);return {nextOffset:message.offset+bytes.length};}
+  case 'backup-export-finish':{const bytes=new Uint8Array(await new Blob(state.output).arrayBuffer());state.exported=new TextDecoder().decode(bytes);const descriptor={bytes:bytes.length,checksum:await digest(bytes)};if(state.exportGated)return new Promise(resolve=>state.release=completed=>resolve({...descriptor,completed}));return {...descriptor,completed:state.exportCompleted};}
+  case 'backup-import-pick':if(state.pickerCancelled)return {cancelled:true};state.input=new TextEncoder().encode(state.inputText);return {id:'native-backup-test-00002',bytes:state.input.length,checksum:await digest(state.input),name:'garden.json'};
+  case 'backup-import-chunk':{const bytes=state.input.slice(message.offset,message.offset+256*1024);return {data:btoa(String.fromCharCode(...bytes)),checksum:await digest(bytes)};}
+  case 'backup-import-finish':return {bytes:state.input.length,checksum:await digest(state.input)};
+  case 'backup-abort':return {ok:true};default:throw Error('Unexpected native action '+message.action);
+ }}};Object.defineProperty(window,'webkit',{configurable:true,value:{messageHandlers:{lumariStorage:handler}}});
+ },{initial,incoming});await page.goto('/');await page.getByRole('button',{name:'Lumari settings',exact:true}).click();await expect(page.getByText('Reading preservation details…',{exact:true})).toHaveCount(0);}
+
+test('native backup adapter waits for sharing completion and distinguishes cancellation',async({page})=>{
+ await mockNative(page);await page.evaluate(()=>window.__nativeBackupMock.exportGated=true);await page.getByRole('button',{name:'Export collection',exact:true}).click();await page.waitForFunction(()=>typeof window.__nativeBackupMock.release==='function');await expect(page.getByText('Collection exported.',{exact:true})).toHaveCount(0);expect(await page.evaluate(()=>window.__nativeBackupMock.writes)).toBe(0);
+ await page.evaluate(()=>window.__nativeBackupMock.release(true));await expect(page.getByText('Collection exported.',{exact:true})).toBeVisible();expect(await page.evaluate(()=>JSON.parse(window.__nativeBackupMock.exported))).toEqual(validateCollection(initial));
+ await page.evaluate(()=>{window.__nativeBackupMock.exportGated=false;window.__nativeBackupMock.exportCompleted=false;});await page.getByRole('button',{name:'Export collection',exact:true}).click();await expect(page.getByText('Export cancelled.',{exact:true})).toBeVisible();await expect(page.getByText('Collection exported.',{exact:true})).toHaveCount(0);expect(await page.evaluate(()=>window.__nativeBackupMock.writes)).toBe(0);
+});
+test('native backup adapter validates picked bytes and retains replacement review before any write',async({page})=>{
+ await mockNative(page);await page.getByRole('button',{name:'Import collection',exact:true}).click();await expect(page.getByRole('button',{name:'Replace with imported collection',exact:true})).toBeVisible();expect(await page.evaluate(()=>window.__nativeBackupMock.writes)).toBe(0);expect(await page.evaluate(()=>window.__nativeBackupMock.collection.sparks[0].id)).toBe('original');await page.getByRole('button',{name:'Replace with imported collection',exact:true}).click();await expect.poll(()=>page.evaluate(()=>window.__nativeBackupMock.collection.sparks[0].id)).toBe('incoming');expect(await page.evaluate(()=>window.__nativeBackupMock.writes)).toBe(1);await test.info().attach('verification-scope',{body:'Browser app/native message adapter contract with a deterministic mock host. Swift, Files and share-sheet execution on iOS remain NOT TESTED.',contentType:'text/plain'});
+});
+test('native picker cancellation and malformed JSON leave the current collection intact',async({page})=>{
+ await mockNative(page);await page.evaluate(()=>window.__nativeBackupMock.pickerCancelled=true);await page.getByRole('button',{name:'Import collection',exact:true}).click();await expect(page.getByRole('button',{name:'Replace with imported collection',exact:true})).toHaveCount(0);await page.evaluate(()=>{window.__nativeBackupMock.pickerCancelled=false;window.__nativeBackupMock.inputText='not JSON';});await page.getByRole('button',{name:'Import collection',exact:true}).click();await expect(page.getByRole('alert')).toContainText('Backup validation failed');expect(await page.evaluate(()=>window.__nativeBackupMock.writes)).toBe(0);expect(await page.evaluate(()=>window.__nativeBackupMock.collection.sparks[0].id)).toBe('original');
+});

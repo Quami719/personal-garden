@@ -1,0 +1,31 @@
+{
+  "source": "Preserved pre-parity production Chromium bundle, local run 2026-12-04T21-49-40-023Z-package-c9edcaf0",
+  "role": "Historical integration upgrade fixture; never bundled into Lumari",
+  "sha256": {
+    "background.js": "c9573c26cf584cbb95d60ff3721e94dcba40edd93e6b10a22200d4ef6084c36a",
+    "chart-128.png": "f48f74d41e96f2158c56e8e0d11ebc42be14e4258b330c18517ef336d31b0caa",
+    "chart-16.png": "b5f3ae2710e30d75debd30b02940b39c88e73b377ca0881bef856410b60fb625",
+    "chart-20.png": "6a6425516adeb7db1b6692aa00dd94c95e3523c5668202b8362dc8051825ccff",
+    "chart-24.png": "7840a97be02e09eac60da3f9a051ae514ec5f701af1c70e43f7da6a6d181a3e9",
+    "chart-32.png": "704706370410f5ad608211f2bf150cc39645a5e0c596377b11e9fa6739316621",
+    "chart-48.png": "8fff770563fc05e098f99d3a1ee3001b88719ada6d5013081838070a1ebd498e",
+    "chart-dark-16.png": "2b431ebd59a76a2429290b52ad644735dcc233710dd36feddc55637a09a2df84",
+    "chart-dark-32.png": "bf5c0efb42187a648231abe8f5948c4b91330a80aec2f0617ed55ae30866d5ce",
+    "chart-light-16.png": "4966e370faddf2342301519baba18ffa6d2d3cb84b6b00265900dc09d49c61e3",
+    "chart-light-32.png": "bccd9b0306a2c65264542ac86367ac12f39607e64787c47ccaa761c63d36981b",
+    "chart-saved-128.png": "f9b134587ccfa61355f1bf86b9c800019f36716798e105d4d1fd11349de77e76",
+    "chart-saved-16.png": "c6a8ce6cdd01c9e30ed4db387e7f683f72fafc39f51e909447e1b759000ccbb1",
+    "chart-saved-20.png": "6f063601d5c463c836357397b4790a786733925828600b9e4fe1e876341b7b83",
+    "chart-saved-24.png": "bd0fcc186b4f17a00ccd05af18197cc46984d5412e222b4fee3729b5395cf9c5",
+    "chart-saved-32.png": "460d38dfa08d077f43fb3584ea90f287462cb5bb876f6af25e7de127c5ebb441",
+    "chart-saved-48.png": "7f895a4b9aa4fcbb46dba3473c24ad25d4ebcc1995574c664df1044199341a1d",
+    "chart-saved-dark-16.png": "8502ec0e537d6cac7eced08fe81c12976d03f7488352d2e8e6cfe702db717214",
+    "chart-saved-dark-32.png": "019ef8fb0923b1541744c02d16a7d37dc1e84f5b859e1bea9fdd71d10bd316a9",
+    "chart-saved-light-16.png": "1ca7785813ba3c74a7212e2cd641ab77902728461e82e1c52b47e15e081a514c",
+    "chart-saved-light-32.png": "fbeeda879a051dd2bb80f8e189e79bfe735d1c5885ae017a728af23ead92c1c0",
+    "content.js": "966bf15911516235b349d1d349ed0213d0471bd62f404928a0fd3d23d81a048e",
+    "manifest.json": "cdbdb0165c8caca29b834659a1b7167939ffafc2dbf75d91051a8a29cf1862c0",
+    "options.html": "c2aa4549775bce0c99df65ac3113b031edfe683efdd4ea466e68fa213ea17f5e",
+    "options.js": "6049c63d16f88b87eac0aeca83c000cfcc5896a1fad464bbd470b2dbfb0cefb1"
+  }
+}

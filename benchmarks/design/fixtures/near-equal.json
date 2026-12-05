@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "description": "Nearly identical relationship evidence; typography must not manufacture extreme importance differences.",
+  "garden": {
+    "schema": 1,
+    "items": [
+      {
+        "id": "synthetic-equal-0",
+        "title": "A study in quiet attention 0",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Original synthetic illustration",
+        "url": "",
+        "image": "",
+        "imageWidth": 500,
+        "imageHeight": 760,
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -59.351600857196594,
+          -47.2208039357987,
+          -13.169597288731175
+        ]
+      },
+      {
+        "id": "synthetic-equal-1",
+        "title": "A study in quiet attention 1",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -41.2311125922366,
+          -61.00598408597546,
+          -17.371296553643134
+        ]
+      },
+      {
+        "id": "synthetic-equal-2",
+        "title": "A study in quiet attention 2",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "example.org · synthetic link",
+        "url": "https://example.org/synthetic-study/2",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -44.881873685627205,
+          -38.33769365821691,
+          -36.608531701036824
+        ]
+      },
+      {
+        "id": "synthetic-equal-3",
+        "title": "A study in quiet attention 3",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -60.769939546164174,
+          -39.467473171474154,
+          -19.57973626785056
+        ]
+      },
+      {
+        "id": "synthetic-equal-4",
+        "title": "A study in quiet attention 4",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -71.24853220318144,
+          -27.213600453095044,
+          -21.473783427105644
+        ]
+      },
+      {
+        "id": "synthetic-equal-5",
+        "title": "A study in quiet attention 5",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Original synthetic illustration",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -60.221975148777034,
+          -63.36465985291973,
+          4.0011025488090795
+        ],
+        "imageWidth": 640,
+        "imageHeight": 640
+      },
+      {
+        "id": "synthetic-equal-6",
+        "title": "A study in quiet attention 6",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "CC0 photographic test derivative",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -28.039420179100354,
+          -61.88704419189552,
+          -29.673389441995244
+        ],
+        "imageWidth": 640,
+        "imageHeight": 480,
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Mountain_trail_landscape_in_the_United_States_(1990s).jpg"
+      },
+      {
+        "id": "synthetic-equal-7",
+        "title": "A study in quiet attention 7",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -63.42858618056482,
+          -24.14863430826612,
+          -32.38840188761689
+        ]
+      },
+      {
+        "id": "synthetic-equal-8",
+        "title": "A study in quiet attention 8",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -50.23742773049922,
+          -33.80379254689251,
+          -35.02619228681666
+        ]
+      },
+      {
+        "id": "synthetic-equal-9",
+        "title": "A study in quiet attention 9",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -62.37361674026548,
+          -49.40242782354323,
+          -7.944812762802637
+        ]
+      },
+      {
+        "id": "synthetic-equal-10",
+        "title": "A study in quiet attention 10",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Original synthetic illustration",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -45.266065259157294,
+          -36.52961091117018,
+          -30.808168351827703
+        ],
+        "imageWidth": 900,
+        "imageHeight": 450
+      },
+      {
+        "id": "synthetic-equal-11",
+        "title": "A study in quiet attention 11",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -51.62826869785109,
+          -25.76015546184865,
+          -41.991932964065384
+        ]
+      },
+      {
+        "id": "synthetic-equal-12",
+        "title": "A study in quiet attention 12",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "CC0 photographic test derivative",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -43.50998358219272,
+          -32.382589952603134,
+          -43.7249163142031
+        ],
+        "imageWidth": 640,
+        "imageHeight": 480,
+        "sourceURL": "https://commons.wikimedia.org/wiki/File:Museum_room.jpg"
+      },
+      {
+        "id": "synthetic-equal-13",
+        "title": "A study in quiet attention 13",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Synthetic editorial test",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -49.704273827871894,
+          -72.15628416790277,
+          2.360235804953083
+        ]
+      },
+      {
+        "id": "synthetic-equal-14",
+        "title": "A study in quiet attention 14",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "example.org · synthetic link",
+        "url": "https://example.org/synthetic-study/14",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -38.04854607516407,
+          -66.35799826852796,
+          -12.185802457548448
+        ]
+      },
+      {
+        "id": "synthetic-equal-15",
+        "title": "A study in quiet attention 15",
+        "type": "note",
+        "body": "Attention, memory, light and a quiet room. A collection of closely related notes.",
+        "source": "Original synthetic illustration",
+        "url": "",
+        "image": "",
+        "created": 1796169600000,
+        "visits": [],
+        "position": [
+          -76.31481602702587,
+          -13.850094277002755,
+          -29.715494798669756
+        ],
+        "imageWidth": 500,
+        "imageHeight": 760
+      }
+    ],
+    "manual": [],
+    "dismissed": [],
+    "settings": {
+      "theme": "light",
+      "reducedMotion": false
+    },
+    "example": false
+  }
+}

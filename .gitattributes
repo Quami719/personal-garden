@@ -1,0 +1,11 @@
+* text=auto eol=lf
+# Supplied production artwork and checksum-bound fixtures retain exact bytes.
+branding/** -text
+public/branding/** -text
+public/icon.svg -text
+native/ios/Assets.xcassets/** -text
+benchmarks/corpus/** -text
+benchmarks/ground-truth/** -text
+benchmarks/design/fixtures/** -text
+tests/fixtures/** -text
+benchmarks/design/legacy-placement.js -text

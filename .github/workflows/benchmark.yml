@@ -1,0 +1,35 @@
+name: Pinned model evaluation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - uses: actions/cache@v4
+        with:
+          path: .test-data/models
+          key: full-models-${{ runner.os }}-${{ hashFiles('src/model-registry.js', 'package-lock.json') }}
+      - run: node scripts/prepare-model-fixtures.mjs --models=minilm,clip,dino
+      - run: node benchmarks/run.mjs --reference
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - name: Measure desktop engines with the production worker configuration
+        run: |
+          for browser in chromium firefox webkit; do
+            node benchmarks/browser-run.mjs --browser=$browser --proxy
+          done
+      - name: Record WebGPU capability separately
+        run: node benchmarks/browser-run.mjs --browser=chromium --models-only --webgpu
+      - run: node benchmarks/compare-runtimes.mjs
+      - run: node benchmarks/compare-history.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: benchmark-evidence-90-days, path: benchmarks/results/runs, retention-days: 90}
+# Human ground truth and physical-device approval are never inferred by this job.
+# Raw device-specific run records stay local; publish only separately reviewed sanitized summaries.

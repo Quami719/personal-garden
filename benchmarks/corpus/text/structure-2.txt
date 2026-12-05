@@ -1,0 +1,1 @@
+Spatial hierarchy can recur across architectural plans and interface compositions.

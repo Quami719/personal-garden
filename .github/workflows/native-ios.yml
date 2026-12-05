@@ -1,0 +1,52 @@
+name: iOS simulator unit checks
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["native/ios/**", "src/**", "shared/**", "scripts/prepare-ios.mjs", "package*.json", ".github/workflows/native-ios.yml"]
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm}
+      - run: npm ci
+      - run: npm run prepare:ios
+      - run: command -v xcodegen || brew install xcodegen
+      - run: xcodegen generate --spec native/ios/project.yml --project native/ios
+      - name: Record toolchain and select an available simulator
+        id: simulator
+        run: |
+          xcodebuild -version > native/ios/toolchain.txt
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          inventory = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', 'devices', 'available', '--json']))
+          candidates = [{**device, 'runtime': runtime} for runtime, devices in inventory['devices'].items() for device in devices if device['name'].startswith('iPhone') and device.get('isAvailable', True)]
+          if not candidates:
+              raise SystemExit('No available iPhone simulator runtime. Required native tests cannot run; do not report a pass.')
+          selected = sorted(candidates, key=lambda device: (device['name'] != 'iPhone 17', device['name'], device['runtime']))[0]
+          if not re.fullmatch(r'[A-Fa-f0-9-]{36}', selected['udid']):
+              raise SystemExit('Unexpected simulator identifier')
+          with open('native/ios/simulator-selection.json', 'w') as output:
+              json.dump({'selected': selected, 'physicalDevice': False}, output, indent=2)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('udid=' + selected['udid'] + '\n')
+          print(json.dumps(selected))
+          PY
+      - name: Build and execute native unit tests
+        run: xcodebuild -project native/ios/Lumari.xcodeproj -scheme Lumari -destination 'platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}' -resultBundlePath native/ios/NativeUnitTests.xcresult CODE_SIGNING_ALLOWED=NO test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-simulator-evidence
+          path: |
+            native/ios/NativeUnitTests.xcresult
+            native/ios/toolchain.txt
+            native/ios/simulator-selection.json
+          retention-days: 30
+# Prepared workflow only: no execution has been observed from this Windows host.
+# Unsigned simulator unit tests do not prove Safari/App Group signing, native UI,
+# Files/share-sheet integration, or physical iPhone memory/thermal readiness.

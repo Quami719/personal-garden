@@ -1,0 +1,2836 @@
+{
+  "version": "1.0.0",
+  "licensePolicy": "CC0 originals and individually verified CC0 photographic derivatives; source records include attribution and checksums.",
+  "limitations": [
+    "Only 16 of 100 images are photographs; expand photographic coverage before making a broad production-quality claim.",
+    "All relevance proposals require human review before acceptance metrics.",
+    "Procedural templates are grouped as a whole within one split, so some categories have no calibration or held-out examples; category counts must accompany metrics."
+  ],
+  "items": [
+    {
+      "id": "architecture-0-0",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "photograph",
+      "group": "architecture-0",
+      "split": "calibration",
+      "path": "visual/architecture-0-0.jpg",
+      "sha256": "552159c23f4efe732324995f14e81df1b9ee8e45ce50caf753fde2d45bfa38a6",
+      "license": {
+        "title": "Building Facade in Hong Kong.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Building_Facade_in_Hong_Kong.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Building_Facade_in_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "364d8e8cf244b912a8ab235a4204c4665399d390dd69d2a5ebfd447762193add",
+        "cacheFile": "364d8e8cf244b912a8ab235a4204c4665399d390dd69d2a5ebfd447762193add.source"
+      },
+      "description": "architecture study 1, variation 1; photograph",
+      "leakageGroup": "architecture-0"
+    },
+    {
+      "id": "architecture-0-1",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "photograph",
+      "group": "architecture-0",
+      "split": "calibration",
+      "path": "visual/architecture-0-1.jpg",
+      "sha256": "0c1a3d03ac16a8ee3eb103aa364d1b52a3047da809dbe7f76b751a2f26ba8c26",
+      "license": {
+        "title": "Building Facade in Hong Kong.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Building_Facade_in_Hong_Kong.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Building_Facade_in_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Wilfredo Rodríguez (Wilfredor)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "364d8e8cf244b912a8ab235a4204c4665399d390dd69d2a5ebfd447762193add",
+        "cacheFile": "364d8e8cf244b912a8ab235a4204c4665399d390dd69d2a5ebfd447762193add.source"
+      },
+      "description": "architecture study 1, variation 2; photograph",
+      "leakageGroup": "architecture-0"
+    },
+    {
+      "id": "architecture-1-0",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "original procedural illustration",
+      "group": "architecture-1",
+      "split": "calibration",
+      "path": "visual/architecture-1-0.jpg",
+      "sha256": "68dfcedeff0b9d30a04fd404ece184da9313bcadde6ae7d277d14d7abbf2e24c",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "architecture study 2, variation 1; original procedural illustration",
+      "leakageGroup": "architecture-procedural-template"
+    },
+    {
+      "id": "architecture-1-1",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "original procedural illustration",
+      "group": "architecture-1",
+      "split": "calibration",
+      "path": "visual/architecture-1-1.jpg",
+      "sha256": "3e200040507969f44e40b6e6801a7088c7d62c4aa0cda83f695c449ec2f61adb",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "architecture study 2, variation 2; original procedural illustration",
+      "leakageGroup": "architecture-procedural-template"
+    },
+    {
+      "id": "architecture-2-0",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "original procedural illustration",
+      "group": "architecture-2",
+      "split": "calibration",
+      "path": "visual/architecture-2-0.jpg",
+      "sha256": "e317cad998a4a113ffe8e81568479243fadb1ebfe6cc0686261a5d15c144c4a1",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "architecture study 3, variation 1; original procedural illustration",
+      "leakageGroup": "architecture-procedural-template"
+    },
+    {
+      "id": "architecture-2-1",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "original procedural illustration",
+      "group": "architecture-2",
+      "split": "calibration",
+      "path": "visual/architecture-2-1.jpg",
+      "sha256": "6ae00e0d0f06a4bd3897a3f2515a056d7d5fe65cd288461bd371755ca6f8486f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "architecture study 3, variation 2; original procedural illustration",
+      "leakageGroup": "architecture-procedural-template"
+    },
+    {
+      "id": "architecture-3-0",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "photograph",
+      "group": "architecture-3",
+      "split": "held-out",
+      "path": "visual/architecture-3-0.jpg",
+      "sha256": "60e5d51cb651575805e71731c3e40e38f432ba7e5492f213e4a76de3e0930ca7",
+      "license": {
+        "title": "Building +.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Building_%2B.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/6/63/Building_%2B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Mythilikumar",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "af7cb3f776e038db721be8c15ef6b7660f485be19f4fb72ed66550ab3ca3e82c",
+        "cacheFile": "af7cb3f776e038db721be8c15ef6b7660f485be19f4fb72ed66550ab3ca3e82c.source"
+      },
+      "description": "architecture study 4, variation 1; photograph",
+      "leakageGroup": "architecture-3"
+    },
+    {
+      "id": "architecture-3-1",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "photograph",
+      "group": "architecture-3",
+      "split": "held-out",
+      "path": "visual/architecture-3-1.jpg",
+      "sha256": "41b9ac5ef51cfb16a789616b00a48ee738bc0203d1b99bfd04dd3afd4e1598fe",
+      "license": {
+        "title": "Building +.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Building_%2B.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/6/63/Building_%2B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Mythilikumar",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "af7cb3f776e038db721be8c15ef6b7660f485be19f4fb72ed66550ab3ca3e82c",
+        "cacheFile": "af7cb3f776e038db721be8c15ef6b7660f485be19f4fb72ed66550ab3ca3e82c.source"
+      },
+      "description": "architecture study 4, variation 2; photograph",
+      "leakageGroup": "architecture-3"
+    },
+    {
+      "id": "architecture-4-0",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "original procedural illustration",
+      "group": "architecture-4",
+      "split": "calibration",
+      "path": "visual/architecture-4-0.jpg",
+      "sha256": "82a82f51937e30f42c033fb991d44c9f3d3a348fd6b693be194051fe874ac12b",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "architecture study 5, variation 1; original procedural illustration",
+      "leakageGroup": "architecture-procedural-template"
+    },
+    {
+      "id": "architecture-4-1",
+      "kind": "image",
+      "category": "architecture",
+      "medium": "original procedural illustration",
+      "group": "architecture-4",
+      "split": "calibration",
+      "path": "visual/architecture-4-1.jpg",
+      "sha256": "cd9aee1c016bd0dbaf0c7a0f9e3e07897aec0a6422f81cd6e579fdae9ddd3769",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "architecture study 5, variation 2; original procedural illustration",
+      "leakageGroup": "architecture-procedural-template"
+    },
+    {
+      "id": "interiors-0-0",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "photograph",
+      "group": "interiors-0",
+      "split": "calibration",
+      "path": "visual/interiors-0-0.jpg",
+      "sha256": "c52850e27a6560ab53fa3eb48a86b4af8992ea6542a79169e0e86a72aabd7816",
+      "license": {
+        "title": "Museum room.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Museum_room.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Museum_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Candicecousi",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "d646fa3aea6270d6b10cefa186b714de3abd3f17bf5a550736bc7f847b0c68a8",
+        "cacheFile": "d646fa3aea6270d6b10cefa186b714de3abd3f17bf5a550736bc7f847b0c68a8.source"
+      },
+      "description": "interiors study 1, variation 1; photograph",
+      "leakageGroup": "interiors-0"
+    },
+    {
+      "id": "interiors-0-1",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "photograph",
+      "group": "interiors-0",
+      "split": "calibration",
+      "path": "visual/interiors-0-1.jpg",
+      "sha256": "a748b63281bbe6c5a11a35cce88a2abecf8ec1dbc658e02159245fcb8095dcc9",
+      "license": {
+        "title": "Museum room.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Museum_room.jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Museum_room.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Candicecousi",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "d646fa3aea6270d6b10cefa186b714de3abd3f17bf5a550736bc7f847b0c68a8",
+        "cacheFile": "d646fa3aea6270d6b10cefa186b714de3abd3f17bf5a550736bc7f847b0c68a8.source"
+      },
+      "description": "interiors study 1, variation 2; photograph",
+      "leakageGroup": "interiors-0"
+    },
+    {
+      "id": "interiors-1-0",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "original procedural illustration",
+      "group": "interiors-1",
+      "split": "held-out",
+      "path": "visual/interiors-1-0.jpg",
+      "sha256": "c36ba3f9c016020c0e4f60eb68f04212366cfeb4b6750dad518c54a0c3d64253",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interiors study 2, variation 1; original procedural illustration",
+      "leakageGroup": "interiors-procedural-template"
+    },
+    {
+      "id": "interiors-1-1",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "original procedural illustration",
+      "group": "interiors-1",
+      "split": "held-out",
+      "path": "visual/interiors-1-1.jpg",
+      "sha256": "aabf7c96c248047a6e9774668a14e80541599a703a7d1c21697f8762610a9250",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interiors study 2, variation 2; original procedural illustration",
+      "leakageGroup": "interiors-procedural-template"
+    },
+    {
+      "id": "interiors-2-0",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "original procedural illustration",
+      "group": "interiors-2",
+      "split": "held-out",
+      "path": "visual/interiors-2-0.jpg",
+      "sha256": "62b9643c2ca07feb44f05b2039adfd620918c18e41ab280ef9f8775f9ca7cba8",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interiors study 3, variation 1; original procedural illustration",
+      "leakageGroup": "interiors-procedural-template"
+    },
+    {
+      "id": "interiors-2-1",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "original procedural illustration",
+      "group": "interiors-2",
+      "split": "held-out",
+      "path": "visual/interiors-2-1.jpg",
+      "sha256": "a3ba6af8a3f964c12daaf336000983240e55121417c3044b5877ed0582b266d4",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interiors study 3, variation 2; original procedural illustration",
+      "leakageGroup": "interiors-procedural-template"
+    },
+    {
+      "id": "interiors-3-0",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "photograph",
+      "group": "interiors-3",
+      "split": "held-out",
+      "path": "visual/interiors-3-0.jpg",
+      "sha256": "a7f99e0b782218a640702d9700d8db5e750153943538cac6dccb2fc99405237f",
+      "license": {
+        "title": "Design Museum interior (31233527540).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Design_Museum_interior_(31233527540).jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Design_Museum_interior_%2831233527540%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Alex Liivet from Chester, United Kingdom",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "1134dc1b37f8cb5ae42e0fe0f8e59d0d86273f7b71f9b6356edcbaae72e7bd2a",
+        "cacheFile": "1134dc1b37f8cb5ae42e0fe0f8e59d0d86273f7b71f9b6356edcbaae72e7bd2a.source"
+      },
+      "description": "interiors study 4, variation 1; photograph",
+      "leakageGroup": "interiors-3"
+    },
+    {
+      "id": "interiors-3-1",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "photograph",
+      "group": "interiors-3",
+      "split": "held-out",
+      "path": "visual/interiors-3-1.jpg",
+      "sha256": "8c773e23a8b8d0de8eb14aa6d56585b34ee4a26b3bb870c6286fabb1723eeef3",
+      "license": {
+        "title": "Design Museum interior (31233527540).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Design_Museum_interior_(31233527540).jpg",
+        "download": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Design_Museum_interior_%2831233527540%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "author": "Alex Liivet from Chester, United Kingdom",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "1134dc1b37f8cb5ae42e0fe0f8e59d0d86273f7b71f9b6356edcbaae72e7bd2a",
+        "cacheFile": "1134dc1b37f8cb5ae42e0fe0f8e59d0d86273f7b71f9b6356edcbaae72e7bd2a.source"
+      },
+      "description": "interiors study 4, variation 2; photograph",
+      "leakageGroup": "interiors-3"
+    },
+    {
+      "id": "interiors-4-0",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "original procedural illustration",
+      "group": "interiors-4",
+      "split": "held-out",
+      "path": "visual/interiors-4-0.jpg",
+      "sha256": "47256da60c8c2de61a9f848a804c1128ea8e346934c4de36108495d53bbeecd1",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interiors study 5, variation 1; original procedural illustration",
+      "leakageGroup": "interiors-procedural-template"
+    },
+    {
+      "id": "interiors-4-1",
+      "kind": "image",
+      "category": "interiors",
+      "medium": "original procedural illustration",
+      "group": "interiors-4",
+      "split": "held-out",
+      "path": "visual/interiors-4-1.jpg",
+      "sha256": "a9de33204ce1b96f6c6b9bdf2c76d05f3c7c71ea58e9f668d32a136c724bd31a",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interiors study 5, variation 2; original procedural illustration",
+      "leakageGroup": "interiors-procedural-template"
+    },
+    {
+      "id": "dashboards-0-0",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "photograph",
+      "group": "dashboards-0",
+      "split": "calibration",
+      "path": "visual/dashboards-0-0.jpg",
+      "sha256": "560dc5a9ec14c2c158378f3b3887bcb7592550c0fa459cb03b482dd7395659cb",
+      "license": {
+        "title": "Car dashboard drive CC0 b2.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Car_dashboard_drive_CC0_b2.png",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Car_dashboard_drive_CC0_b2.png/960px-Car_dashboard_drive_CC0_b2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "JoeNomi 1961",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "b33e934f5a9e2075b6e1698bfe500c4bc20d345b5daba5a4f9ee73804a1f3e90",
+        "cacheFile": "b33e934f5a9e2075b6e1698bfe500c4bc20d345b5daba5a4f9ee73804a1f3e90.source"
+      },
+      "description": "dashboards study 1, variation 1; photograph",
+      "leakageGroup": "dashboards-0"
+    },
+    {
+      "id": "dashboards-0-1",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "photograph",
+      "group": "dashboards-0",
+      "split": "calibration",
+      "path": "visual/dashboards-0-1.jpg",
+      "sha256": "5a59356296d8435b14cf1ceae8f93adfd1c06ca759914ef09c9da8d03c9deaa3",
+      "license": {
+        "title": "Car dashboard drive CC0 b2.png",
+        "page": "https://commons.wikimedia.org/wiki/File:Car_dashboard_drive_CC0_b2.png",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Car_dashboard_drive_CC0_b2.png/960px-Car_dashboard_drive_CC0_b2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "JoeNomi 1961",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "b33e934f5a9e2075b6e1698bfe500c4bc20d345b5daba5a4f9ee73804a1f3e90",
+        "cacheFile": "b33e934f5a9e2075b6e1698bfe500c4bc20d345b5daba5a4f9ee73804a1f3e90.source"
+      },
+      "description": "dashboards study 1, variation 2; photograph",
+      "leakageGroup": "dashboards-0"
+    },
+    {
+      "id": "dashboards-1-0",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "original procedural illustration",
+      "group": "dashboards-1",
+      "split": "calibration",
+      "path": "visual/dashboards-1-0.jpg",
+      "sha256": "0a22686078731733afddf1c578b30dde81c40387d0364cf2a7172dd8c0fed4e3",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "dashboards study 2, variation 1; original procedural illustration",
+      "leakageGroup": "dashboards-procedural-template"
+    },
+    {
+      "id": "dashboards-1-1",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "original procedural illustration",
+      "group": "dashboards-1",
+      "split": "calibration",
+      "path": "visual/dashboards-1-1.jpg",
+      "sha256": "1b2a13fe915db508b4737b49fdd4cf12a2f423e954e0309a47e7897714609f8f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "dashboards study 2, variation 2; original procedural illustration",
+      "leakageGroup": "dashboards-procedural-template"
+    },
+    {
+      "id": "dashboards-2-0",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "original procedural illustration",
+      "group": "dashboards-2",
+      "split": "calibration",
+      "path": "visual/dashboards-2-0.jpg",
+      "sha256": "2c93c2e9afffb99c1d486bb076a94d58b9237f1346e20007e1a548f088c71b2e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "dashboards study 3, variation 1; original procedural illustration",
+      "leakageGroup": "dashboards-procedural-template"
+    },
+    {
+      "id": "dashboards-2-1",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "original procedural illustration",
+      "group": "dashboards-2",
+      "split": "calibration",
+      "path": "visual/dashboards-2-1.jpg",
+      "sha256": "701849d183d2d75a8b37b55900d56f01059a457c5b27e516f616a47cc2d951b4",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "dashboards study 3, variation 2; original procedural illustration",
+      "leakageGroup": "dashboards-procedural-template"
+    },
+    {
+      "id": "dashboards-3-0",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "photograph",
+      "group": "dashboards-3",
+      "split": "held-out",
+      "path": "visual/dashboards-3-0.jpg",
+      "sha256": "9d452512f61367f7b26c17c34604cf997fc71a7903956d757cb1a90a7c1a14ed",
+      "license": {
+        "title": "Car dashboard (22954713844).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Car_dashboard_(22954713844).jpg",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Car_dashboard_%2822954713844%29.jpg/960px-Car_dashboard_%2822954713844%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "freestocks.org from Olsztyn, Poland",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "ea52a11dc4c7f22db6cc325913821bb61e7860e4aa3d0a06322607660edd3cbb",
+        "cacheFile": "ea52a11dc4c7f22db6cc325913821bb61e7860e4aa3d0a06322607660edd3cbb.source"
+      },
+      "description": "dashboards study 4, variation 1; photograph",
+      "leakageGroup": "dashboards-3"
+    },
+    {
+      "id": "dashboards-3-1",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "photograph",
+      "group": "dashboards-3",
+      "split": "held-out",
+      "path": "visual/dashboards-3-1.jpg",
+      "sha256": "8ff173114ddf456279d20f07c798e6f720b97b59c01e5ef49fcee16b31e04e3a",
+      "license": {
+        "title": "Car dashboard (22954713844).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Car_dashboard_(22954713844).jpg",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Car_dashboard_%2822954713844%29.jpg/960px-Car_dashboard_%2822954713844%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "freestocks.org from Olsztyn, Poland",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "ea52a11dc4c7f22db6cc325913821bb61e7860e4aa3d0a06322607660edd3cbb",
+        "cacheFile": "ea52a11dc4c7f22db6cc325913821bb61e7860e4aa3d0a06322607660edd3cbb.source"
+      },
+      "description": "dashboards study 4, variation 2; photograph",
+      "leakageGroup": "dashboards-3"
+    },
+    {
+      "id": "dashboards-4-0",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "original procedural illustration",
+      "group": "dashboards-4",
+      "split": "calibration",
+      "path": "visual/dashboards-4-0.jpg",
+      "sha256": "a6cf1cd6b90c792fb7bf103058c2b997a5731e54482ff162631e78591c688b4b",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "dashboards study 5, variation 1; original procedural illustration",
+      "leakageGroup": "dashboards-procedural-template"
+    },
+    {
+      "id": "dashboards-4-1",
+      "kind": "image",
+      "category": "dashboards",
+      "medium": "original procedural illustration",
+      "group": "dashboards-4",
+      "split": "calibration",
+      "path": "visual/dashboards-4-1.jpg",
+      "sha256": "951fbcaccca011e25d6e96da1ca1efca3e6d54900fda934705e36c98bc1c8448",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "dashboards study 5, variation 2; original procedural illustration",
+      "leakageGroup": "dashboards-procedural-template"
+    },
+    {
+      "id": "interfaces-0-0",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-0",
+      "split": "held-out",
+      "path": "visual/interfaces-0-0.jpg",
+      "sha256": "8302955107ff0db8dce21a501bba6956615217c5639af2432c8dfda59f032716",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 1, variation 1; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-0-1",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-0",
+      "split": "held-out",
+      "path": "visual/interfaces-0-1.jpg",
+      "sha256": "eebfa06fcb70a811b8169de2257a104f2a18dd3af2364daf590bf54cdc9e961b",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 1, variation 2; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-1-0",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-1",
+      "split": "held-out",
+      "path": "visual/interfaces-1-0.jpg",
+      "sha256": "e49450b1a325b30fec2fda633879982cd1a6e26788a9d3a1cc67d78dc9af2539",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 2, variation 1; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-1-1",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-1",
+      "split": "held-out",
+      "path": "visual/interfaces-1-1.jpg",
+      "sha256": "4610881b3ac15f3a76ecb670c5b05b50786856996b56dedb95152977707eac83",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 2, variation 2; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-2-0",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-2",
+      "split": "held-out",
+      "path": "visual/interfaces-2-0.jpg",
+      "sha256": "0eee5ddb3a7dd6aa5430cf3cbb341531a290008070f6e197458ab176f30b62b8",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 3, variation 1; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-2-1",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-2",
+      "split": "held-out",
+      "path": "visual/interfaces-2-1.jpg",
+      "sha256": "ae18c93c1444a07aab3fc7c217a74e345679a3936a9515a21a953b0494563b53",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 3, variation 2; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-3-0",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-3",
+      "split": "held-out",
+      "path": "visual/interfaces-3-0.jpg",
+      "sha256": "1ec4c5c8997b6473d4c2d8cd0297a5bd4105d27e8fed9d045d9c2e617fe8db11",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 4, variation 1; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-3-1",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-3",
+      "split": "held-out",
+      "path": "visual/interfaces-3-1.jpg",
+      "sha256": "c831d87ceeb64312ab3094435dd32dc72e4384c1c103eaa23f23b724494bc747",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 4, variation 2; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-4-0",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-4",
+      "split": "held-out",
+      "path": "visual/interfaces-4-0.jpg",
+      "sha256": "9cfedef4ea173cb0dde56dd402bf44769555c3e339a2ca74c9ba17f7ba27c0f6",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 5, variation 1; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "interfaces-4-1",
+      "kind": "image",
+      "category": "interfaces",
+      "medium": "original procedural illustration",
+      "group": "interfaces-4",
+      "split": "held-out",
+      "path": "visual/interfaces-4-1.jpg",
+      "sha256": "14a00db45cae4c31979d35b452b6721e7d31eecc4cc26090eb46c2280629391f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "interfaces study 5, variation 2; original procedural illustration",
+      "leakageGroup": "interfaces-procedural-template"
+    },
+    {
+      "id": "typography-0-0",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-0",
+      "split": "calibration",
+      "path": "visual/typography-0-0.jpg",
+      "sha256": "013d34f499a08738b9f8c2bd01675f8f5684f8fbd647bc64153e7c126c3875f1",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 1, variation 1; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-0-1",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-0",
+      "split": "calibration",
+      "path": "visual/typography-0-1.jpg",
+      "sha256": "bfd9368949f55484bf7e49ac7402a1b7ff14d9161a6800a5e22c72bb3544ea35",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 1, variation 2; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-1-0",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-1",
+      "split": "calibration",
+      "path": "visual/typography-1-0.jpg",
+      "sha256": "2729365991a276dba373dbe81cc466b346511e2101b4bd91f0d30523f47717a3",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 2, variation 1; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-1-1",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-1",
+      "split": "calibration",
+      "path": "visual/typography-1-1.jpg",
+      "sha256": "390f3fee9694c8297a660b1ced29f60ddba24d0e185382b32784d8c65a2583f0",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 2, variation 2; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-2-0",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-2",
+      "split": "calibration",
+      "path": "visual/typography-2-0.jpg",
+      "sha256": "b02f572fd4aa33e8fa4cb5e6548dabc097fb070157e6211cd45349e241270ec3",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 3, variation 1; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-2-1",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-2",
+      "split": "calibration",
+      "path": "visual/typography-2-1.jpg",
+      "sha256": "cbcb098f44836120e2adf9810eb9e693e566a9610869515835dd71e542c2040f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 3, variation 2; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-3-0",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-3",
+      "split": "calibration",
+      "path": "visual/typography-3-0.jpg",
+      "sha256": "579d077ee56145c243cfc82e58091333da92416807e1fb44502fa8be71c8efd4",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 4, variation 1; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-3-1",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-3",
+      "split": "calibration",
+      "path": "visual/typography-3-1.jpg",
+      "sha256": "5d27c652d4bcb6e5c9a838ff5568788ffec01649d61b86a03b4c0aff3ae8e448",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 4, variation 2; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-4-0",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-4",
+      "split": "calibration",
+      "path": "visual/typography-4-0.jpg",
+      "sha256": "5ba850e83ebded472173d09547e791f46576a22cdd603bc0899dc7a2cf428717",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 5, variation 1; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "typography-4-1",
+      "kind": "image",
+      "category": "typography",
+      "medium": "original procedural illustration",
+      "group": "typography-4",
+      "split": "calibration",
+      "path": "visual/typography-4-1.jpg",
+      "sha256": "4df260a6518bdf0f2d1bc52de291a22a83b0ca95a67f244aa9fd6950abdb3354",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "typography study 5, variation 2; original procedural illustration",
+      "leakageGroup": "typography-procedural-template"
+    },
+    {
+      "id": "landscapes-0-0",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "photograph",
+      "group": "landscapes-0",
+      "split": "calibration",
+      "path": "visual/landscapes-0-0.jpg",
+      "sha256": "ded69ef6cdd0da3a20b48b56f0390db2973714a4b8a729e8a962fbe1039ab753",
+      "license": {
+        "title": "Mountain-image.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mountain-image.jpg",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mountain-image.jpg/960px-Mountain-image.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "Mevludin22",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "3d6d9db2b2b1d26912166b17f0883fbcfaab311acddb2cd4b2e738bb55190257",
+        "cacheFile": "3d6d9db2b2b1d26912166b17f0883fbcfaab311acddb2cd4b2e738bb55190257.source"
+      },
+      "description": "landscapes study 1, variation 1; photograph",
+      "leakageGroup": "landscapes-0"
+    },
+    {
+      "id": "landscapes-0-1",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "photograph",
+      "group": "landscapes-0",
+      "split": "calibration",
+      "path": "visual/landscapes-0-1.jpg",
+      "sha256": "8c73d84df0f127a333f85a023996339a5b2cddb5ccd2d723c73fb4ccc5036554",
+      "license": {
+        "title": "Mountain-image.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mountain-image.jpg",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Mountain-image.jpg/960px-Mountain-image.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "Mevludin22",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "3d6d9db2b2b1d26912166b17f0883fbcfaab311acddb2cd4b2e738bb55190257",
+        "cacheFile": "3d6d9db2b2b1d26912166b17f0883fbcfaab311acddb2cd4b2e738bb55190257.source"
+      },
+      "description": "landscapes study 1, variation 2; photograph",
+      "leakageGroup": "landscapes-0"
+    },
+    {
+      "id": "landscapes-1-0",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "original procedural illustration",
+      "group": "landscapes-1",
+      "split": "held-out",
+      "path": "visual/landscapes-1-0.jpg",
+      "sha256": "db0a4b7e4113d4437d9f999fa394f783577ac57b4dfe3ce785308ac602533126",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "landscapes study 2, variation 1; original procedural illustration",
+      "leakageGroup": "landscapes-procedural-template"
+    },
+    {
+      "id": "landscapes-1-1",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "original procedural illustration",
+      "group": "landscapes-1",
+      "split": "held-out",
+      "path": "visual/landscapes-1-1.jpg",
+      "sha256": "cf4c8c31fb86f3cf6b9660715749aa977c26a5cbca0b5c1a0ccda68f55c62126",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "landscapes study 2, variation 2; original procedural illustration",
+      "leakageGroup": "landscapes-procedural-template"
+    },
+    {
+      "id": "landscapes-2-0",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "original procedural illustration",
+      "group": "landscapes-2",
+      "split": "held-out",
+      "path": "visual/landscapes-2-0.jpg",
+      "sha256": "11cad4584edfaaa4e46ebed5bcf0e8574d172572e56d72790aa9ff7b8573a296",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "landscapes study 3, variation 1; original procedural illustration",
+      "leakageGroup": "landscapes-procedural-template"
+    },
+    {
+      "id": "landscapes-2-1",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "original procedural illustration",
+      "group": "landscapes-2",
+      "split": "held-out",
+      "path": "visual/landscapes-2-1.jpg",
+      "sha256": "fffe66eb565784790ce77d167883bf5d4aee6980022b71c9a79ea05843e2a111",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "landscapes study 3, variation 2; original procedural illustration",
+      "leakageGroup": "landscapes-procedural-template"
+    },
+    {
+      "id": "landscapes-3-0",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "photograph",
+      "group": "landscapes-3",
+      "split": "held-out",
+      "path": "visual/landscapes-3-0.jpg",
+      "sha256": "2fe695a6888763746b083dfffe2f42df742352d7988e6ea88024003674dc8f6d",
+      "license": {
+        "title": "Mountain trail landscape in the United States (1990s).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mountain_trail_landscape_in_the_United_States_(1990s).jpg",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Mountain_trail_landscape_in_the_United_States_%281990s%29.jpg/960px-Mountain_trail_landscape_in_the_United_States_%281990s%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "Salwa Farwaneh Dameh",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "aba9cc4fea3084e5b04d25a4e0478f744004d00d74bdbaf1c837747dd83aa7dc",
+        "cacheFile": "aba9cc4fea3084e5b04d25a4e0478f744004d00d74bdbaf1c837747dd83aa7dc.source"
+      },
+      "description": "landscapes study 4, variation 1; photograph",
+      "leakageGroup": "landscapes-3"
+    },
+    {
+      "id": "landscapes-3-1",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "photograph",
+      "group": "landscapes-3",
+      "split": "held-out",
+      "path": "visual/landscapes-3-1.jpg",
+      "sha256": "0a9fc52b72066ebf1c1d6035b740e4c856c3e9003a5be299e673657ff29002ad",
+      "license": {
+        "title": "Mountain trail landscape in the United States (1990s).jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Mountain_trail_landscape_in_the_United_States_(1990s).jpg",
+        "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Mountain_trail_landscape_in_the_United_States_%281990s%29.jpg/960px-Mountain_trail_landscape_in_the_United_States_%281990s%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "author": "Salwa Farwaneh Dameh",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceSha256": "aba9cc4fea3084e5b04d25a4e0478f744004d00d74bdbaf1c837747dd83aa7dc",
+        "cacheFile": "aba9cc4fea3084e5b04d25a4e0478f744004d00d74bdbaf1c837747dd83aa7dc.source"
+      },
+      "description": "landscapes study 4, variation 2; photograph",
+      "leakageGroup": "landscapes-3"
+    },
+    {
+      "id": "landscapes-4-0",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "original procedural illustration",
+      "group": "landscapes-4",
+      "split": "held-out",
+      "path": "visual/landscapes-4-0.jpg",
+      "sha256": "9962ad89d2e967396345dd3e35e3b9213e6f9c5ceecaaa044c3f25baa337d300",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "landscapes study 5, variation 1; original procedural illustration",
+      "leakageGroup": "landscapes-procedural-template"
+    },
+    {
+      "id": "landscapes-4-1",
+      "kind": "image",
+      "category": "landscapes",
+      "medium": "original procedural illustration",
+      "group": "landscapes-4",
+      "split": "held-out",
+      "path": "visual/landscapes-4-1.jpg",
+      "sha256": "97dd0e2e31704f13142c0c1b52f220cdb92afc940c367801fbe756892076c8ed",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "landscapes study 5, variation 2; original procedural illustration",
+      "leakageGroup": "landscapes-procedural-template"
+    },
+    {
+      "id": "paintings-0-0",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-0",
+      "split": "calibration",
+      "path": "visual/paintings-0-0.jpg",
+      "sha256": "8ee74317d8ef4aa107fec074f00b42b0e430103797bd68ae6aca75f318c0dc77",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 1, variation 1; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-0-1",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-0",
+      "split": "calibration",
+      "path": "visual/paintings-0-1.jpg",
+      "sha256": "67eaca74a824ac20ac881f193dd0a20961709840be9c314ff409952a32e47b8a",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 1, variation 2; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-1-0",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-1",
+      "split": "calibration",
+      "path": "visual/paintings-1-0.jpg",
+      "sha256": "d6de6cbaf53fe0b51e901e5e2d29f0eda6a0ed9a9643ad6b0c3e1e47391c6625",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 2, variation 1; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-1-1",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-1",
+      "split": "calibration",
+      "path": "visual/paintings-1-1.jpg",
+      "sha256": "293ba1d764fa4da4acbf1de6cbaba244001f345f876e4b6fb71bde071c67460e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 2, variation 2; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-2-0",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-2",
+      "split": "calibration",
+      "path": "visual/paintings-2-0.jpg",
+      "sha256": "c628171a4a13e0ce7702c83f46e526ed7523f8e0e2455e19635306dc7e9c4a8e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 3, variation 1; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-2-1",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-2",
+      "split": "calibration",
+      "path": "visual/paintings-2-1.jpg",
+      "sha256": "389d628ad74d1a6cd95d6c7f4476d665bd70e5a8c7a6f675bfb8a1bb55a90a65",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 3, variation 2; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-3-0",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-3",
+      "split": "calibration",
+      "path": "visual/paintings-3-0.jpg",
+      "sha256": "df3445116528433e22532054fa0e89b1e488d81425292a936f98727e00309cd9",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 4, variation 1; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-3-1",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-3",
+      "split": "calibration",
+      "path": "visual/paintings-3-1.jpg",
+      "sha256": "b94db08ae531e866d80caa9e7683e5bb761d83f999f1acbfc8b1484d798ddef3",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 4, variation 2; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-4-0",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-4",
+      "split": "calibration",
+      "path": "visual/paintings-4-0.jpg",
+      "sha256": "1cd0b5190affc97d16a6d5bba892e57d9620dd500148cfdf68db83c2e053ef2e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 5, variation 1; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "paintings-4-1",
+      "kind": "image",
+      "category": "paintings",
+      "medium": "original procedural illustration",
+      "group": "paintings-4",
+      "split": "calibration",
+      "path": "visual/paintings-4-1.jpg",
+      "sha256": "e0f23c6c1353a3d5427c215a58922efab50fd126ef7fa3b97a71bbe87515c711",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "paintings study 5, variation 2; original procedural illustration",
+      "leakageGroup": "paintings-procedural-template"
+    },
+    {
+      "id": "cinematic-0-0",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-0",
+      "split": "held-out",
+      "path": "visual/cinematic-0-0.jpg",
+      "sha256": "91305ded32b3a2c931bcf9bef2cbd662291f14c7a696c8e1019df1797dcd569f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 1, variation 1; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-0-1",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-0",
+      "split": "held-out",
+      "path": "visual/cinematic-0-1.jpg",
+      "sha256": "91db18f6b0d746e5b982bc29e576f2d67ee5b0591a6dc94333d7305ec330653f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 1, variation 2; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-1-0",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-1",
+      "split": "held-out",
+      "path": "visual/cinematic-1-0.jpg",
+      "sha256": "2cd94ad9f13caeded3012b877abb6428b365203bbb32170f247bd2b625034f59",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 2, variation 1; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-1-1",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-1",
+      "split": "held-out",
+      "path": "visual/cinematic-1-1.jpg",
+      "sha256": "316518a32c99a8790478dcc1dc8d34112631b06e7cfb0907427cbc10ed5a3067",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 2, variation 2; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-2-0",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-2",
+      "split": "held-out",
+      "path": "visual/cinematic-2-0.jpg",
+      "sha256": "2b1689e798e11b55f1ae77ac6db0bdf09fddea1258bc28dc5c4c932d7a7b2bdf",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 3, variation 1; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-2-1",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-2",
+      "split": "held-out",
+      "path": "visual/cinematic-2-1.jpg",
+      "sha256": "29b9f806ef5534a12d89a633a26e62288a1cd40b36ca666432ebbd23261ccd6b",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 3, variation 2; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-3-0",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-3",
+      "split": "held-out",
+      "path": "visual/cinematic-3-0.jpg",
+      "sha256": "b25d8441636ca44d385f42f4610dcd65f3f59efc1325747ae6bd12d27f932a08",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 4, variation 1; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-3-1",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-3",
+      "split": "held-out",
+      "path": "visual/cinematic-3-1.jpg",
+      "sha256": "0ea95a24ed1200f698c24c70f5c4612f0edf7cebf659d9047f450ba6aa5975d2",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 4, variation 2; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-4-0",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-4",
+      "split": "held-out",
+      "path": "visual/cinematic-4-0.jpg",
+      "sha256": "71038d2aafe190822f39470efbc5327d79a5e73615e1b8fe05db33a37e2519a2",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 5, variation 1; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "cinematic-4-1",
+      "kind": "image",
+      "category": "cinematic",
+      "medium": "original procedural illustration",
+      "group": "cinematic-4",
+      "split": "held-out",
+      "path": "visual/cinematic-4-1.jpg",
+      "sha256": "69fd6ba5909b7b4141d89aab4e3525069e3205c33458c641afa26754941d0161",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "cinematic study 5, variation 2; original procedural illustration",
+      "leakageGroup": "cinematic-procedural-template"
+    },
+    {
+      "id": "abstract-0-0",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-0",
+      "split": "calibration",
+      "path": "visual/abstract-0-0.jpg",
+      "sha256": "efe12a53b122b93987c6e0e2d733d8b91ba7ce8549a25926ba5b31245e5dee93",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 1, variation 1; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-0-1",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-0",
+      "split": "calibration",
+      "path": "visual/abstract-0-1.jpg",
+      "sha256": "0947acf82da768fd40ebe68a47004df86de18ac42dd577aee6ef7e30c3f8d163",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 1, variation 2; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-1-0",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-1",
+      "split": "calibration",
+      "path": "visual/abstract-1-0.jpg",
+      "sha256": "2289cec054e6efed17ba2317f9d85f460295e74ee6cdfbe5fdebdf8dee90b68e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 2, variation 1; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-1-1",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-1",
+      "split": "calibration",
+      "path": "visual/abstract-1-1.jpg",
+      "sha256": "7063963b37d9018707cc7e00d20ce30bf8f1f9aa18dd221833fc2bff361164a0",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 2, variation 2; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-2-0",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-2",
+      "split": "calibration",
+      "path": "visual/abstract-2-0.jpg",
+      "sha256": "e54955aa95fb51044e1aa579fb0fe6a7808f8f1dbb4574efe56b3b4c2fea4edd",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 3, variation 1; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-2-1",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-2",
+      "split": "calibration",
+      "path": "visual/abstract-2-1.jpg",
+      "sha256": "56620454641898078961d6baf08c36050b2a8ee11b01caf1e54986755902de3d",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 3, variation 2; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-3-0",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-3",
+      "split": "calibration",
+      "path": "visual/abstract-3-0.jpg",
+      "sha256": "00029388475bb28a1d1804a39dcedb6056d02cf95b75888e1fedfcc8e84cf340",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 4, variation 1; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-3-1",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-3",
+      "split": "calibration",
+      "path": "visual/abstract-3-1.jpg",
+      "sha256": "8734db2fbc11add3ca7ddf59768cd226f1219ebf6f07caf326a036f8ef1c85b5",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 4, variation 2; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-4-0",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-4",
+      "split": "calibration",
+      "path": "visual/abstract-4-0.jpg",
+      "sha256": "22e71db46f2e05d06d57f2a144e7caf10e1e2e4700c5ce2409590d0d35fc7001",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 5, variation 1; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "abstract-4-1",
+      "kind": "image",
+      "category": "abstract",
+      "medium": "original procedural illustration",
+      "group": "abstract-4",
+      "split": "calibration",
+      "path": "visual/abstract-4-1.jpg",
+      "sha256": "ff4f69bf9cac5fe384e3efc17eb40dcee68d25d9413ad5ec937cfcf7ae3f0eb9",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "abstract study 5, variation 2; original procedural illustration",
+      "leakageGroup": "abstract-procedural-template"
+    },
+    {
+      "id": "representations-0-0",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-0",
+      "split": "held-out",
+      "path": "visual/representations-0-0.jpg",
+      "sha256": "970e689c3f03aa6d75835de98cdebf6c2ece5b079b551842463d2536a5fc41cc",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 1, variation 1; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-0-1",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-0",
+      "split": "held-out",
+      "path": "visual/representations-0-1.jpg",
+      "sha256": "c0d20a96e67e020799ef0ea6bd93ff3df017a6351f573c4cc59517730493e55f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 1, variation 2; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-1-0",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-1",
+      "split": "held-out",
+      "path": "visual/representations-1-0.jpg",
+      "sha256": "9748f4e4884818d764f09c09194bed3c5ea9e3a197a718de0563dae1dc2a1885",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 2, variation 1; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-1-1",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-1",
+      "split": "held-out",
+      "path": "visual/representations-1-1.jpg",
+      "sha256": "3f4a4d2662cf20b08c0a7e7636885f60cf4e8d62cb202d3ca4a5d6269b336586",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 2, variation 2; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-2-0",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-2",
+      "split": "held-out",
+      "path": "visual/representations-2-0.jpg",
+      "sha256": "bc4b22447247a3db0cf0c1210ab8efa68aff1303a9f5a51ed9c10d4379e4287b",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 3, variation 1; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-2-1",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-2",
+      "split": "held-out",
+      "path": "visual/representations-2-1.jpg",
+      "sha256": "c543b8bafb256b681e8d30b870ec036f7af19ec6bf41f37d9158ee4f5b3ec596",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 3, variation 2; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-3-0",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-3",
+      "split": "held-out",
+      "path": "visual/representations-3-0.jpg",
+      "sha256": "b7efa12dae9579becf968aa122ae557a3d0b3ab46196aec4d90215b77c7127ad",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 4, variation 1; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-3-1",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-3",
+      "split": "held-out",
+      "path": "visual/representations-3-1.jpg",
+      "sha256": "611d353ba65c0c0fdb1b1a50ff3920e5183821bce574a321546bbb6474b47540",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 4, variation 2; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-4-0",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-4",
+      "split": "held-out",
+      "path": "visual/representations-4-0.jpg",
+      "sha256": "36e0d6bb2daf2a1a8bee430f5c8fc9865c6ee3c289a86e365b1467bbb92fe1d9",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 5, variation 1; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "representations-4-1",
+      "kind": "image",
+      "category": "representations",
+      "medium": "original procedural illustration",
+      "group": "representations-4",
+      "split": "held-out",
+      "path": "visual/representations-4-1.jpg",
+      "sha256": "5018265d21e9b046fa4a7125f838fdffa7779d851623aea0f108c7fd2c211472",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original fixture code)",
+        "license": "CC0-1.0",
+        "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "source": "benchmarks/tools/generate-corpus.py"
+      },
+      "description": "representations study 5, variation 2; original procedural illustration",
+      "leakageGroup": "representations-procedural-template"
+    },
+    {
+      "id": "attention-0",
+      "kind": "text",
+      "category": "attention",
+      "style": "note",
+      "group": "attention",
+      "split": "calibration",
+      "path": "text/attention-0.txt",
+      "sha256": "bb6db68fabbc699ae524999eeecda7bd84558eae2a1360dd751db1de34d7a4fc",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "I want tools that leave room for thought rather than demanding constant decisions.",
+      "leakageGroup": "attention"
+    },
+    {
+      "id": "attention-1",
+      "kind": "text",
+      "category": "attention",
+      "style": "poetry",
+      "group": "attention",
+      "split": "calibration",
+      "path": "text/attention-1.txt",
+      "sha256": "ba9eb9b074a93196b9e2780c19a1980ab262f188720efe8610e308b8822a1ea5",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A cursor rests. / The page grows quiet. / One clear choice is enough.",
+      "leakageGroup": "attention"
+    },
+    {
+      "id": "attention-2",
+      "kind": "text",
+      "category": "attention",
+      "style": "technical",
+      "group": "attention",
+      "split": "calibration",
+      "path": "text/attention-2.txt",
+      "sha256": "5536e8055916cbd4d3b2b4ce25494e9a405330ed0a9cabecaf0910d0fba11a54",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Reduce interaction cost by presenting only controls needed for the current task.",
+      "leakageGroup": "attention"
+    },
+    {
+      "id": "attention-3",
+      "kind": "text",
+      "category": "attention",
+      "style": "website",
+      "group": "attention",
+      "split": "calibration",
+      "path": "text/attention-3.txt",
+      "sha256": "41b123718688996f69e02edcf03d2b8a62bd64db3f9f099c8aec0da712c246a0",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "An essay about calm interfaces and reducing unnecessary cognitive load.",
+      "leakageGroup": "attention"
+    },
+    {
+      "id": "attention-4",
+      "kind": "text",
+      "category": "attention",
+      "style": "paraphrase",
+      "group": "attention",
+      "split": "calibration",
+      "path": "text/attention-4.txt",
+      "sha256": "e758f331fbcbe489c811197dceb3782f5394b1612f03708fd65e546b0d7e555f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Good software lets me concentrate on my work instead of managing its controls.",
+      "leakageGroup": "attention"
+    },
+    {
+      "id": "attention-5",
+      "kind": "text",
+      "category": "attention",
+      "style": "hard-negative",
+      "group": "attention",
+      "split": "calibration",
+      "path": "text/attention-5.txt",
+      "sha256": "7bfdb609e0d6828c34bb258d65ad0ebf34c0e6f0c1f8bb6801138f5f384a778d",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The new interface should demand constant attention and interrupt every quiet moment.",
+      "leakageGroup": "attention"
+    },
+    {
+      "id": "memory-0",
+      "kind": "text",
+      "category": "memory",
+      "style": "note",
+      "group": "memory",
+      "split": "calibration",
+      "path": "text/memory-0.txt",
+      "sha256": "c33d82d6590254a06aabca896e71f478b105b86c6be7af94eb3dc26b1ce4e025",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "An old ticket brings back the rain and the person I used to be.",
+      "leakageGroup": "memory"
+    },
+    {
+      "id": "memory-1",
+      "kind": "text",
+      "category": "memory",
+      "style": "poetry",
+      "group": "memory",
+      "split": "calibration",
+      "path": "text/memory-1.txt",
+      "sha256": "a89766f9b166fdb0702360a3315c38df135e2e13165fbd741eb111d06d97eed5",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "In a drawer / the faded paper / still remembers the journey.",
+      "leakageGroup": "memory"
+    },
+    {
+      "id": "memory-2",
+      "kind": "text",
+      "category": "memory",
+      "style": "technical",
+      "group": "memory",
+      "split": "calibration",
+      "path": "text/memory-2.txt",
+      "sha256": "ab05347b1bda5a9aeba52b3f03e609144988d7f54723e049a5bac7ba91274775",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Physical artifacts can act as cues for episodic autobiographical recall.",
+      "leakageGroup": "memory"
+    },
+    {
+      "id": "memory-3",
+      "kind": "text",
+      "category": "memory",
+      "style": "website",
+      "group": "memory",
+      "split": "calibration",
+      "path": "text/memory-3.txt",
+      "sha256": "e46698e76ea3a9de358e437c07d3b624264f04337f0d398ba3c471b066d96119",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A collection of personal reflections on keepsakes, memory, and changing identity.",
+      "leakageGroup": "memory"
+    },
+    {
+      "id": "memory-4",
+      "kind": "text",
+      "category": "memory",
+      "style": "paraphrase",
+      "group": "memory",
+      "split": "calibration",
+      "path": "text/memory-4.txt",
+      "sha256": "77546c9a2ee37e7e55ba09fad009fc7b8d8f55793e8d7248bd363fdb3d7db1f0",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Small objects recover moments I thought I had forgotten.",
+      "leakageGroup": "memory"
+    },
+    {
+      "id": "memory-5",
+      "kind": "text",
+      "category": "memory",
+      "style": "hard-negative",
+      "group": "memory",
+      "split": "calibration",
+      "path": "text/memory-5.txt",
+      "sha256": "62db8761ba891ca96820d2a8c8710668511bfcc9fa77dc225e89cb1d2d33e119",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Increase the computer memory allocation so the server can hold a larger cache.",
+      "leakageGroup": "memory"
+    },
+    {
+      "id": "coast-0",
+      "kind": "text",
+      "category": "coast",
+      "style": "note",
+      "group": "coast",
+      "split": "calibration",
+      "path": "text/coast-0.txt",
+      "sha256": "c5887b23c02ecd2e8b423575a896a55669dde67d14584593738c977e4753417f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The house should make space for salt air and the changing horizon.",
+      "leakageGroup": "coast"
+    },
+    {
+      "id": "coast-1",
+      "kind": "text",
+      "category": "coast",
+      "style": "poetry",
+      "group": "coast",
+      "split": "calibration",
+      "path": "text/coast-1.txt",
+      "sha256": "865032e6b48ed13eb677c011d32c9f0ff48ed58f29291e50228d569c299e6e5e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Concrete holds the shadow / while the sea keeps moving.",
+      "leakageGroup": "coast"
+    },
+    {
+      "id": "coast-2",
+      "kind": "text",
+      "category": "coast",
+      "style": "technical",
+      "group": "coast",
+      "split": "calibration",
+      "path": "text/coast-2.txt",
+      "sha256": "803d5acdf68e96bfed696a83693feb316f5879ba58c24defa78ca765079842ab",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Coastal structures require materials that tolerate moisture and saline exposure.",
+      "leakageGroup": "coast"
+    },
+    {
+      "id": "coast-3",
+      "kind": "text",
+      "category": "coast",
+      "style": "website",
+      "group": "coast",
+      "split": "calibration",
+      "path": "text/coast-3.txt",
+      "sha256": "696df7281c1416ba1c4c3b4a0806ec904591804880c9852c7dd4e01fa8f9ac8c",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "An architecture journal covering seaside buildings and weathered materials.",
+      "leakageGroup": "coast"
+    },
+    {
+      "id": "coast-4",
+      "kind": "text",
+      "category": "coast",
+      "style": "paraphrase",
+      "group": "coast",
+      "split": "calibration",
+      "path": "text/coast-4.txt",
+      "sha256": "858771017224fc62a24d3ce57f12c224248c203049340f4132b6045f494de935",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "I admire rooms that frame the ocean rather than shutting it outside.",
+      "leakageGroup": "coast"
+    },
+    {
+      "id": "coast-5",
+      "kind": "text",
+      "category": "coast",
+      "style": "hard-negative",
+      "group": "coast",
+      "split": "calibration",
+      "path": "text/coast-5.txt",
+      "sha256": "8dd2fc42670d96098579d3152b4b94b84d0c19d14efb90dc3a9f092a2db99f2e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The coast is irrelevant: seal every view and design only for the inland desert.",
+      "leakageGroup": "coast"
+    },
+    {
+      "id": "plants-0",
+      "kind": "text",
+      "category": "plants",
+      "style": "note",
+      "group": "plants",
+      "split": "calibration",
+      "path": "text/plants-0.txt",
+      "sha256": "c0538c1ce4e4ddd59c2af557b1f4635b845446084da3e1c3c151266a520c7a1e",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The fern opens slowly toward the window after a week of rain.",
+      "leakageGroup": "plants"
+    },
+    {
+      "id": "plants-1",
+      "kind": "text",
+      "category": "plants",
+      "style": "poetry",
+      "group": "plants",
+      "split": "calibration",
+      "path": "text/plants-1.txt",
+      "sha256": "a30e73cf4ab4c0517c991d607265c781256355ff99929415451de16c4427d648",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Green fingers / uncurl / where morning enters.",
+      "leakageGroup": "plants"
+    },
+    {
+      "id": "plants-2",
+      "kind": "text",
+      "category": "plants",
+      "style": "technical",
+      "group": "plants",
+      "split": "calibration",
+      "path": "text/plants-2.txt",
+      "sha256": "276921f3176f7b96a6a09c9bbac50b6b62e5f08f55611a6fbe92cfbaf83e93a5",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Leaf arrangement and phototropic growth affect how a plant captures light.",
+      "leakageGroup": "plants"
+    },
+    {
+      "id": "plants-3",
+      "kind": "text",
+      "category": "plants",
+      "style": "website",
+      "group": "plants",
+      "split": "calibration",
+      "path": "text/plants-3.txt",
+      "sha256": "2e09ac16db50baad2eafa63951968d4868c390a99a9887e80a98134a5230cdd3",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A field notebook documenting fern growth and botanical structures.",
+      "leakageGroup": "plants"
+    },
+    {
+      "id": "plants-4",
+      "kind": "text",
+      "category": "plants",
+      "style": "paraphrase",
+      "group": "plants",
+      "split": "calibration",
+      "path": "text/plants-4.txt",
+      "sha256": "62bbf96fb764458a4a924f232ad470bfb7706f5ac9c789ccf74a221aa9c349ca",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Plants lean toward a source of daylight as their leaves unfold.",
+      "leakageGroup": "plants"
+    },
+    {
+      "id": "plants-5",
+      "kind": "text",
+      "category": "plants",
+      "style": "hard-negative",
+      "group": "plants",
+      "split": "calibration",
+      "path": "text/plants-5.txt",
+      "sha256": "0563d0c39e0475500fcf7b8732523635911deacf5ed74b87a4efb0581a82b2e1",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The industrial plant opened a new assembly line for manufacturing steel.",
+      "leakageGroup": "plants"
+    },
+    {
+      "id": "privacy-0",
+      "kind": "text",
+      "category": "privacy",
+      "style": "note",
+      "group": "privacy",
+      "split": "held-out",
+      "path": "text/privacy-0.txt",
+      "sha256": "27b993a01a7df50e49a44bda8066cfabe22205c20a0e29c7a23be1e205323cbd",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "My notebook should stay on my own device without an account.",
+      "leakageGroup": "privacy"
+    },
+    {
+      "id": "privacy-1",
+      "kind": "text",
+      "category": "privacy",
+      "style": "poetry",
+      "group": "privacy",
+      "split": "held-out",
+      "path": "text/privacy-1.txt",
+      "sha256": "0ccfcbadfa3e5ada50e76351877a83a628ebba71236c6508db8b8c0f56aa6e41",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A closed book / keeps its weather / beneath the cover.",
+      "leakageGroup": "privacy"
+    },
+    {
+      "id": "privacy-2",
+      "kind": "text",
+      "category": "privacy",
+      "style": "technical",
+      "group": "privacy",
+      "split": "held-out",
+      "path": "text/privacy-2.txt",
+      "sha256": "28822f1fa0b9be7ba19c2c6a0dc16c3c40c44a5b0f2cdcc9743f40311e549a4f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Local processing reduces the need to transmit private content to remote services.",
+      "leakageGroup": "privacy"
+    },
+    {
+      "id": "privacy-3",
+      "kind": "text",
+      "category": "privacy",
+      "style": "website",
+      "group": "privacy",
+      "split": "held-out",
+      "path": "text/privacy-3.txt",
+      "sha256": "e39b2e683b93497f926d176465e3d8fe736a267726d967b0875049f280d11230",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A practical guide to private offline software with user-controlled data.",
+      "leakageGroup": "privacy"
+    },
+    {
+      "id": "privacy-4",
+      "kind": "text",
+      "category": "privacy",
+      "style": "paraphrase",
+      "group": "privacy",
+      "split": "held-out",
+      "path": "text/privacy-4.txt",
+      "sha256": "57facadf64f7e38e17b758120ec5d26fe08fbcd306be319a08b4ad97b2c80115",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "I want my collected thoughts stored locally, with no tracking or login.",
+      "leakageGroup": "privacy"
+    },
+    {
+      "id": "privacy-5",
+      "kind": "text",
+      "category": "privacy",
+      "style": "hard-negative",
+      "group": "privacy",
+      "split": "held-out",
+      "path": "text/privacy-5.txt",
+      "sha256": "d98a84a3d07b5b5648008f64da3093c2e8315681421954ea3d7201e005aa2dec",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Upload every private note to a public server and track each visitor by default.",
+      "leakageGroup": "privacy"
+    },
+    {
+      "id": "light-0",
+      "kind": "text",
+      "category": "light",
+      "style": "note",
+      "group": "light",
+      "split": "held-out",
+      "path": "text/light-0.txt",
+      "sha256": "60b6328625a404fc265857b7b473cd71154fc101090e1e2ae5f8b2dd503b7b25",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Afternoon sun turns the empty room into a changing composition.",
+      "leakageGroup": "light"
+    },
+    {
+      "id": "light-1",
+      "kind": "text",
+      "category": "light",
+      "style": "poetry",
+      "group": "light",
+      "split": "held-out",
+      "path": "text/light-1.txt",
+      "sha256": "81b6be04df07408712a61d980e3938c6ae04bdb495bb1da5295287a66c9d3ae7",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "On the bare wall / a square of gold / moves without a sound.",
+      "leakageGroup": "light"
+    },
+    {
+      "id": "light-2",
+      "kind": "text",
+      "category": "light",
+      "style": "technical",
+      "group": "light",
+      "split": "held-out",
+      "path": "text/light-2.txt",
+      "sha256": "ecfeaf678303bfb54326ada2c45f240e3e339e68e59869b6a75e53fd9de47bce",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Daylight direction and window geometry determine interior shadow patterns.",
+      "leakageGroup": "light"
+    },
+    {
+      "id": "light-3",
+      "kind": "text",
+      "category": "light",
+      "style": "website",
+      "group": "light",
+      "split": "held-out",
+      "path": "text/light-3.txt",
+      "sha256": "4e9e3e016a89d91df4b969e69a09c8521e714cf17aed9e7f18b266aa1e4b134b",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Photographic studies of natural illumination in restrained interiors.",
+      "leakageGroup": "light"
+    },
+    {
+      "id": "light-4",
+      "kind": "text",
+      "category": "light",
+      "style": "paraphrase",
+      "group": "light",
+      "split": "held-out",
+      "path": "text/light-4.txt",
+      "sha256": "54b8bd223ae86fd6a68b776db72d89ef64d40d3ed29f8cfac686fe7d0f266671",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The room becomes interesting when sunlight crosses its walls.",
+      "leakageGroup": "light"
+    },
+    {
+      "id": "light-5",
+      "kind": "text",
+      "category": "light",
+      "style": "hard-negative",
+      "group": "light",
+      "split": "held-out",
+      "path": "text/light-5.txt",
+      "sha256": "268c3fcb6c434f4670357f0fa3b56de4c8f2d011daddcf3fe45c192233de7299",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Make the box light enough to carry; its weight matters more than illumination.",
+      "leakageGroup": "light"
+    },
+    {
+      "id": "durability-0",
+      "kind": "text",
+      "category": "durability",
+      "style": "note",
+      "group": "durability",
+      "split": "held-out",
+      "path": "text/durability-0.txt",
+      "sha256": "071380ff880553264f689254c5df91efe9fc3a5d21c5e91c5c897e3dc44a08b9",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A collection is useful only if I can still open it years later.",
+      "leakageGroup": "durability"
+    },
+    {
+      "id": "durability-1",
+      "kind": "text",
+      "category": "durability",
+      "style": "poetry",
+      "group": "durability",
+      "split": "held-out",
+      "path": "text/durability-1.txt",
+      "sha256": "517595c4a113684f40c22206a85321818b49932b27b5be386102c73eb62718cc",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The page remains / after the lamp goes out / and morning starts again.",
+      "leakageGroup": "durability"
+    },
+    {
+      "id": "durability-2",
+      "kind": "text",
+      "category": "durability",
+      "style": "technical",
+      "group": "durability",
+      "split": "held-out",
+      "path": "text/durability-2.txt",
+      "sha256": "a85a9e6929317827f71b55b64dd0c44a90f8a882b3c71a04f0fdc58aec2771b2",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Atomic transactions prevent partial state from replacing a previously committed record.",
+      "leakageGroup": "durability"
+    },
+    {
+      "id": "durability-3",
+      "kind": "text",
+      "category": "durability",
+      "style": "website",
+      "group": "durability",
+      "split": "held-out",
+      "path": "text/durability-3.txt",
+      "sha256": "ee1a617244325c13841b20f5c8965df7278781acbd9371ba6b3b2ca61a252ba3",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A technical article on durable local storage and verified recovery checkpoints.",
+      "leakageGroup": "durability"
+    },
+    {
+      "id": "durability-4",
+      "kind": "text",
+      "category": "durability",
+      "style": "paraphrase",
+      "group": "durability",
+      "split": "held-out",
+      "path": "text/durability-4.txt",
+      "sha256": "049745999ba9b717b6396ba5839790181d2b02149805601abdc59618d74c6fcb",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Saving should finish safely and recover cleanly after a sudden shutdown.",
+      "leakageGroup": "durability"
+    },
+    {
+      "id": "durability-5",
+      "kind": "text",
+      "category": "durability",
+      "style": "hard-negative",
+      "group": "durability",
+      "split": "held-out",
+      "path": "text/durability-5.txt",
+      "sha256": "cb60fc43baada8c264bf498acfe482e78b27594ef7d7ff3f4723a2afd438a27a",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Discard the previous database before verifying that its replacement was written.",
+      "leakageGroup": "durability"
+    },
+    {
+      "id": "slowness-0",
+      "kind": "text",
+      "category": "slowness",
+      "style": "note",
+      "group": "slowness",
+      "split": "held-out",
+      "path": "text/slowness-0.txt",
+      "sha256": "58248c53997d0b3241dc2d598ee5ddab98b318a9941ae30b69c96dbc6f647629",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Reading a poem twice lets the spaces between lines become visible.",
+      "leakageGroup": "slowness"
+    },
+    {
+      "id": "slowness-1",
+      "kind": "text",
+      "category": "slowness",
+      "style": "poetry",
+      "group": "slowness",
+      "split": "held-out",
+      "path": "text/slowness-1.txt",
+      "sha256": "a88f771a5d1e741b29817fdee26bbd21e425228a37a6027cc5c4040f3d47398f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Wait beside the sentence. / Let its silence / answer first.",
+      "leakageGroup": "slowness"
+    },
+    {
+      "id": "slowness-2",
+      "kind": "text",
+      "category": "slowness",
+      "style": "technical",
+      "group": "slowness",
+      "split": "held-out",
+      "path": "text/slowness-2.txt",
+      "sha256": "a8ef4684bbd53e51415306fc87e68a84f57540b2178c7f1a233a1d5628e0fc24",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Repeated deliberate reading can reveal rhythm, ambiguity, and subtle imagery.",
+      "leakageGroup": "slowness"
+    },
+    {
+      "id": "slowness-3",
+      "kind": "text",
+      "category": "slowness",
+      "style": "website",
+      "group": "slowness",
+      "split": "held-out",
+      "path": "text/slowness-3.txt",
+      "sha256": "de902e506b2c83eaf68c7ba5aa668a1b6c3f4d8c13a1edded849381a5e8c6243",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Notes on poetry, attentive reading, and taking time with language.",
+      "leakageGroup": "slowness"
+    },
+    {
+      "id": "slowness-4",
+      "kind": "text",
+      "category": "slowness",
+      "style": "paraphrase",
+      "group": "slowness",
+      "split": "held-out",
+      "path": "text/slowness-4.txt",
+      "sha256": "e26665cf2659d49482638a853f1aaaab9c4859caace5118e93cf3a1749f737d0",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "I understand a verse better when I slow down and return to it.",
+      "leakageGroup": "slowness"
+    },
+    {
+      "id": "slowness-5",
+      "kind": "text",
+      "category": "slowness",
+      "style": "hard-negative",
+      "group": "slowness",
+      "split": "held-out",
+      "path": "text/slowness-5.txt",
+      "sha256": "7bceb17e498ad78170d76c495f265a5a584ccc99ecf1e04bde5287c2ae2004c7",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The processor should run at maximum speed; literary interpretation is not relevant.",
+      "leakageGroup": "slowness"
+    },
+    {
+      "id": "mobility-0",
+      "kind": "text",
+      "category": "mobility",
+      "style": "note",
+      "group": "mobility",
+      "split": "held-out",
+      "path": "text/mobility-0.txt",
+      "sha256": "19702257a40ac1cca3af62c00f8b9a8e654a79410ee962ae4a0862833355d77d",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A useful notebook should work on the train without reception.",
+      "leakageGroup": "mobility"
+    },
+    {
+      "id": "mobility-1",
+      "kind": "text",
+      "category": "mobility",
+      "style": "poetry",
+      "group": "mobility",
+      "split": "held-out",
+      "path": "text/mobility-1.txt",
+      "sha256": "2018086e50a955dcb3329265c88d4740680284feac20476eb50e33856b1cb699",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Beyond the tunnel / the page is waiting / without a signal.",
+      "leakageGroup": "mobility"
+    },
+    {
+      "id": "mobility-2",
+      "kind": "text",
+      "category": "mobility",
+      "style": "technical",
+      "group": "mobility",
+      "split": "held-out",
+      "path": "text/mobility-2.txt",
+      "sha256": "6e3d9849f1dfdafcebc3a424e1173bbe10e0f0b0f6ce850f22c5d0cd1b713d6d",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Offline-capable mobile applications retain local assets and resume unfinished work.",
+      "leakageGroup": "mobility"
+    },
+    {
+      "id": "mobility-3",
+      "kind": "text",
+      "category": "mobility",
+      "style": "website",
+      "group": "mobility",
+      "split": "held-out",
+      "path": "text/mobility-3.txt",
+      "sha256": "ae5c4a183526020b590a3b99c635f670d2026d91e23c345dd93feb0ff92fdd6a",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A mobile software guide about reliable use during travel and intermittent connectivity.",
+      "leakageGroup": "mobility"
+    },
+    {
+      "id": "mobility-4",
+      "kind": "text",
+      "category": "mobility",
+      "style": "paraphrase",
+      "group": "mobility",
+      "split": "held-out",
+      "path": "text/mobility-4.txt",
+      "sha256": "ad99b84d688e075e0b41a371aa6e3dd76d05d32a31948316a4fa326c3dd83fd0",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "I need my collection available while traveling where the network disappears.",
+      "leakageGroup": "mobility"
+    },
+    {
+      "id": "mobility-5",
+      "kind": "text",
+      "category": "mobility",
+      "style": "hard-negative",
+      "group": "mobility",
+      "split": "held-out",
+      "path": "text/mobility-5.txt",
+      "sha256": "e7733698dddf2b70dc35ca91790e645185dde0457f558ac0fdc49b043143b2a2",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The network is mandatory; the application must stop whenever reception is lost.",
+      "leakageGroup": "mobility"
+    },
+    {
+      "id": "structure-0",
+      "kind": "text",
+      "category": "structure",
+      "style": "note",
+      "group": "structure",
+      "split": "held-out",
+      "path": "text/structure-0.txt",
+      "sha256": "a8bb221055e57cae97586ea269a7f4bd26f4bf0a5409761c334b3a57d8953a01",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The dashboard and the room both organize attention through repeated geometry.",
+      "leakageGroup": "structure"
+    },
+    {
+      "id": "structure-1",
+      "kind": "text",
+      "category": "structure",
+      "style": "poetry",
+      "group": "structure",
+      "split": "held-out",
+      "path": "text/structure-1.txt",
+      "sha256": "dcb994ee85b6d5559a0f705fd97ef281d0f8d8b9e837dff076ddb9ea286c9412",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A circle answers a window. / The same rhythm / in another material.",
+      "leakageGroup": "structure"
+    },
+    {
+      "id": "structure-2",
+      "kind": "text",
+      "category": "structure",
+      "style": "technical",
+      "group": "structure",
+      "split": "held-out",
+      "path": "text/structure-2.txt",
+      "sha256": "ff99c5e70224c83694778d9d2bc2ba84c14a2f0c99bb5797245435c9d1a6d897",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Spatial hierarchy can recur across architectural plans and interface compositions.",
+      "leakageGroup": "structure"
+    },
+    {
+      "id": "structure-3",
+      "kind": "text",
+      "category": "structure",
+      "style": "website",
+      "group": "structure",
+      "split": "held-out",
+      "path": "text/structure-3.txt",
+      "sha256": "d39c8ada9ae794d62087589e37ec27fd503295e13fa0ddeb8353ad3af2769a58",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "A visual essay comparing layout, rhythm, and structural patterns across media.",
+      "leakageGroup": "structure"
+    },
+    {
+      "id": "structure-4",
+      "kind": "text",
+      "category": "structure",
+      "style": "paraphrase",
+      "group": "structure",
+      "split": "held-out",
+      "path": "text/structure-4.txt",
+      "sha256": "d565aabc22d6e0e20da3f51076138db1c89454216723e8ead9664e38911e416f",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "Similar arrangements can connect a building, a painting, and a digital interface.",
+      "leakageGroup": "structure"
+    },
+    {
+      "id": "structure-5",
+      "kind": "text",
+      "category": "structure",
+      "style": "hard-negative",
+      "group": "structure",
+      "split": "held-out",
+      "path": "text/structure-5.txt",
+      "sha256": "e2eb2f430aa0e20a792adafe9d06e8ec40537787c924341ac9d05fa2dedc59f1",
+      "license": {
+        "author": "Personal Garden benchmark contributors (AI-assisted original text)",
+        "license": "CC0-1.0"
+      },
+      "text": "The structure of a legal company determines tax filing, not spatial composition.",
+      "leakageGroup": "structure"
+    }
+  ],
+  "checksum": "55457eeef28a0f410b3f4ecaa07881a347266628fd4a744bfcc769ed4c787278"
+}

@@ -1,9 +1,17 @@
-export const SCHEMA = 1;
-export const emptyGarden = () => ({
-  schema: SCHEMA,
-  items: [],
-  manual: [],
-  dismissed: [],
+import {normalizePrivacy} from './privacy.js';
+import {validateDiscoveryIntents,validateRediscoveryLedger} from './rediscovery-state.js';
+import {textInput,validateContext} from './spark-text.js';
+import {validateStellarActivity} from './stellar-events.js';
+import {placeSpatialSpark,freshSpatialLayout} from './spatial-layout.js';
+import {embeddingSpace,validEmbeddingMetadata} from './embedding-metadata.js';
+import {COLLECTION_SCHEMA} from './domain.js';
+import {assertCanonicalCollectionFields} from './legacy/personal-garden-v1.js';
+export {COLLECTION_SCHEMA} from './domain.js';
+export const emptyCollection = () => ({
+  schema: COLLECTION_SCHEMA,
+  sparks: [],
+  manualThreads: [],
+  dismissedThreads: [],
   settings: { theme: "dark", reducedMotion: false },
   example: false,
 });
@@ -36,33 +44,35 @@ export function lexical(a, b) {
   return [...aa].filter((t) => bb.has(t)).length / Math.sqrt(aa.size * bb.size);
 }
 export const pairKey = (a, b) => [a, b].sort().join("|");
-export function relations(garden) {
-  const { items, manual, dismissed } = garden,
-    hidden = new Set(dismissed),
-    pinned = new Set(manual),
-    edges = [];
-  for (let i = 0; i < items.length; i++)
-    for (let j = i + 1; j < items.length; j++) {
-      const a = items[i],
-        b = items[j],
+export function buildThreads(collection, {affectedIds}={}) {
+  const { sparks, manualThreads, dismissedThreads } = collection,
+    hidden = new Set(dismissedThreads),
+    pinned = new Set(manualThreads),
+    threads = [];
+  const features=sparks.map(spark=>({words:new Set(tokens(textInput(spark))),periods:new Set((spark.visits||[]).map(t=>Math.floor(t/1800000))),textSpace:embeddingSpace(spark,'text'),visualSpace:embeddingSpace(spark,'visual')}));
+  const affected=affectedIds?new Set(affectedIds):null;
+  const affectedIndices=affected?sparks.flatMap((spark,index)=>affected.has(spark.id)?[index]:[]):null;
+  for (let i = 0; i < sparks.length; i++) {
+    const targets=affected&&!affected.has(sparks[i].id)?affectedIndices:null;
+    for (let next=targets?0:i+1;next<(targets?targets.length:sparks.length);next++) {
+      const j=targets?targets[next]:next;if(j<=i)continue;
+      const a = sparks[i],
+        b = sparks[j],
         key = pairKey(a.id, b.id);
       if (hidden.has(key)) continue;
       const hours = Math.abs(a.created - b.created) / 3600000;
       const temporal = Math.exp(-hours / 18);
       const embedded =
-        a.textVector?.length && a.textVector.length === b.textVector?.length;
+        !!features[i].textSpace&&features[i].textSpace===features[j].textSpace;
       const textual = embedded
         ? cosine(a.textVector, b.textVector)
-        : lexical(`${a.title} ${a.body}`, `${b.title} ${b.body}`);
+        : (features[i].words.size&&features[j].words.size?[...features[i].words].filter(t=>features[j].words.has(t)).length/Math.sqrt(features[i].words.size*features[j].words.size):0);
       const visualEmbedded =
-        a.imageVector?.length && a.imageVector.length === b.imageVector?.length;
+        !!features[i].visualSpace&&features[i].visualSpace===features[j].visualSpace;
       const visual = visualEmbedded
         ? cosine(a.imageVector, b.imageVector)
         : cosine(a.colors, b.colors);
-      const periods = (x) =>
-        new Set((x.visits || []).map((t) => Math.floor(t / 1800000)));
-      const av = periods(a),
-        bv = periods(b),
+      const av=features[i].periods,bv=features[j].periods,
         shared = [...av].filter((p) => bv.has(p)).length;
       const behavioral = Math.min(1, shared / 5),
         isManual = pinned.has(key);
@@ -87,7 +97,7 @@ export function relations(garden) {
         evidence.push(
           embedded
             ? "Similar text embeddings (local model)"
-            : "Shared words in titles or notes",
+            : (a.context?.trim()||b.context?.trim()?"Shared words in saved text or Context":"Shared words in titles or notes"),
         );
       if (visual > 0.25)
         evidence.push(
@@ -100,7 +110,7 @@ export function relations(garden) {
           `Revisited in the same 30-minute period on ${shared} occasion${shared === 1 ? "" : "s"}`,
         );
       if (isManual) evidence.push("Connected by you");
-      edges.push({
+      threads.push({
         key,
         source: a.id,
         target: b.id,
@@ -109,34 +119,35 @@ export function relations(garden) {
         visual,
         behavioral,
         strength,
-        manual: isManual,
+        isManual,
         textualEmbedded: !!embedded,
         visualEmbedded: !!visualEmbedded,
         evidence,
       });
     }
-  return edges.sort((a, b) => b.strength - a.strength);
+  }
+  return threads.sort((a, b) => b.strength - a.strength);
 }
-export function clusters(items, edges) {
-  const parent = new Map(items.map((i) => [i.id, i.id]));
+export function buildConstellations(sparks, threads) {
+  const parent = new Map(sparks.map((i) => [i.id, i.id]));
   const root = (id) => {
     while (parent.get(id) !== id) id = parent.get(id);
     return id;
   };
-  const semantic = edges.filter(
+  const semantic = threads.filter(
     (e) =>
       e.textual > (e.textualEmbedded ? 0.65 : 0.23) ||
       e.visual > (e.visualEmbedded ? 0.87 : 0.78) ||
-      e.manual,
+      e.isManual,
   );
   for (const e of semantic) {
     const a = root(e.source),
       b = root(e.target);
     if (a !== b) parent.set(b, a);
   }
-  // Unconnected items can still form a time-based cluster.
+  // Unconnected Sparks can still form a time-based Constellation.
   const connected = new Set(semantic.flatMap((e) => [e.source, e.target]));
-  for (const e of edges.filter(
+  for (const e of threads.filter(
     (e) =>
       e.temporal > 0.93 && !connected.has(e.source) && !connected.has(e.target),
   )) {
@@ -144,18 +155,18 @@ export function clusters(items, edges) {
       b = root(e.target);
     if (a !== b) parent.set(b, a);
   }
-  const groups = new Map();
-  for (const item of items) {
-    const id = root(item.id);
-    if (!groups.has(id)) groups.set(id, []);
-    groups.get(id).push(item);
+  const constellations = new Map();
+  for (const spark of sparks) {
+    const id = root(spark.id);
+    if (!constellations.has(id)) constellations.set(id, []);
+    constellations.get(id).push(spark);
   }
-  return [...groups.values()]
+  return [...constellations.values()]
     .filter((g) => g.length > 1)
-    .map((group) => {
+    .map((constellation) => {
       const freq = new Map();
-      for (const item of group)
-        for (const word of new Set(tokens(item.title)))
+      for (const spark of constellation)
+        for (const word of new Set(tokens(spark.title)))
           freq.set(word, (freq.get(word) || 0) + 1);
       const words = [...freq]
         .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -164,16 +175,16 @@ export function clusters(items, edges) {
         .map((x) => x[0]);
       const label = words.length
         ? words.map((w) => w[0].toUpperCase() + w.slice(1)).join(" / ")
-        : new Date(group[0].created).toLocaleDateString(undefined, {
+        : new Date(constellation[0].created).toLocaleDateString(undefined, {
             month: "long",
             year: "numeric",
           });
       return {
-        id: group.map((i) => i.id).sort()[0],
+        id: constellation.map((i) => i.id).sort()[0],
         label,
-        ids: group.map((i) => i.id),
+        ids: constellation.map((i) => i.id),
         position: [0, 1, 2].map(
-          (k) => group.reduce((s, i) => s + i.position[k], 0) / group.length,
+          (k) => constellation.reduce((s, i) => s + i.position[k], 0) / constellation.length,
         ),
       };
     });
@@ -183,34 +194,19 @@ export function hash(text) {
   for (const c of text) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
   return n >>> 0;
 }
-export function placeItem(item, items, edges) {
-  const strongest = edges.find(
-    (e) => e.source === item.id || e.target === item.id,
-  );
-  const near =
-    strongest &&
-    items.find(
-      (i) =>
-        i.id ===
-        (strongest.source === item.id ? strongest.target : strongest.source),
-    );
-  const n = hash(item.id),
-    angle = (n % 6283) / 1000;
-  const center = near?.position || [
-    Math.cos(angle) * 65,
-    Math.sin(angle) * 45,
-    (n % 80) - 40,
-  ];
-  return center.map((v, k) => v + Math.sin(angle + k * 2.1) * 19);
+export function placeSpark(spark,sparks,threads){return placeSpatialSpark(spark,sparks,threads,hash(spark.id));}
+export function layoutFreshCollection(sparks,threads){return freshSpatialLayout(sparks,threads,hash);}
+export function prominenceIndex(threads) {
+ const degrees=new Map();for(const thread of threads){degrees.set(thread.source,(degrees.get(thread.source)||0)+thread.strength);degrees.set(thread.target,(degrees.get(thread.target)||0)+thread.strength);}return degrees;
 }
-export function prominence(item, edges) {
-  const degree = edges
-    .filter((e) => e.source === item.id || e.target === item.id)
+export function prominence(spark, threads, degrees) {
+  const degree = degrees ? degrees.get(spark.id)||0 : threads
+    .filter((e) => e.source === spark.id || e.target === spark.id)
     .reduce((sum, e) => sum + e.strength, 0);
   return Math.min(
     2.6,
     1 +
-      Math.log1p((item.visits || []).length) * 0.22 +
+      Math.log1p((spark.visits || []).length) * 0.22 +
       Math.log1p(degree) * 0.23,
   );
 }
@@ -230,17 +226,18 @@ const vector = (v) =>
   )
     ? v
     : undefined;
-export function validateGarden(data) {
+export function validateCollection(data) {
   if (
-    data?.schema !== SCHEMA ||
-    !Array.isArray(data.items) ||
-    data.items.length > 1000
+    data?.schema !== COLLECTION_SCHEMA ||
+    !Array.isArray(data.sparks) ||
+    data.sparks.length > 1000
   )
     throw new Error(
-      "This is not a supported garden export (up to 1,000 items).",
+      "This is not a supported Lumari collection (up to 1,000 Sparks).",
     );
+  assertCanonicalCollectionFields(data);
   const ids = new Set();
-  const items = data.items.map((i) => {
+  const sparks = data.sparks.map((i) => {
     if (
       !i ||
       typeof i.id !== "string" ||
@@ -250,16 +247,26 @@ export function validateGarden(data) {
       ids.has(i.id) ||
       !["note", "link", "image"].includes(i.type)
     )
-      throw new Error("Invalid or duplicate item in garden.");
+      throw new Error("Invalid or duplicate Spark in collection.");
     ids.add(i.id);
     if (
       typeof i.created !== "number" ||
       !Number.isFinite(i.created) ||
       Math.abs(i.created) > 8.64e15
     )
-      throw new Error("Invalid item date.");
+      throw new Error("Invalid Spark date.");
     const text = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
-    const image = text(i.image, 8_000_000);
+    const embeddedImage = (value, limit) => {
+      if (!value) return "";
+      if (
+        typeof value !== "string" ||
+        value.length > limit ||
+        !/^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,/.test(value)
+      )
+        throw new Error("Invalid or oversized embedded image.");
+      return value;
+    };
+    const image = embeddedImage(i.image, 180_000_000);
     if (
       image &&
       !/^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,/.test(image)
@@ -269,13 +276,44 @@ export function validateGarden(data) {
       );
     if (i.type === "link" && !safeURL(i.url))
       throw new Error("A saved link has an invalid URL.");
+    const versioned={};
+    for(const [metaKey,vectorKey,pendingKey] of [['textEmbedding','textVector','pendingTextEmbedding'],['imageEmbedding','imageVector','pendingImageEmbedding']]){
+      if(i[metaKey]!==undefined){const v=vector(i[vectorKey]);if(!validEmbeddingMetadata(i[metaKey],v?.length))throw new Error('Invalid embedding provenance.');versioned[metaKey]={...i[metaKey]};}
+      if(i[pendingKey]!==undefined){const pending=i[pendingKey],v=vector(pending?.vector);if(typeof pending?.key!=='string'||pending.key.length>100||!validEmbeddingMetadata(pending.metadata,v?.length))throw new Error('Invalid pending model migration.');versioned[pendingKey]={key:pending.key,vector:v,metadata:{...pending.metadata}};}
+    }
     return {
+      ...versioned,
+      ...(i.discoveryIntents!==undefined?{discoveryIntents:validateDiscoveryIntents(i.discoveryIntents)}:{}),
+      ...(i.stellarActivity!==undefined?{stellarActivity:validateStellarActivity(i.stellarActivity)}:{}),
+      privacy:normalizePrivacy(i.privacy),
       id: i.id,
       type: i.type,
       title: text(i.title, 300),
       body: text(i.body, 20000),
+      ...(i.context!==undefined?{context:validateContext(i.context)}:{}),
       url: safeURL(i.url),
       image,
+      ...(i.thumbnail
+        ? { thumbnail: embeddedImage(i.thumbnail, 4_000_000) }
+        : {}),
+      ...(i.originalImage
+        ? { originalImage: embeddedImage(i.originalImage, 180_000_000) }
+        : {}),
+      ...(i.sourceURL ? { sourceURL: safeURL(i.sourceURL) } : {}),
+      ...(i.imageSourceURL ? {imageSourceURL:safeURL(i.imageSourceURL)} : {}),
+      ...(typeof i.chartId==='string'&&/^[a-zA-Z0-9-]{16,100}$/.test(i.chartId)?{chartId:i.chartId}:{}),
+      ...Object.fromEntries(
+        ["imageWidth", "imageHeight", "imageBytes", "originalBytes"]
+          .filter((k) => Number.isFinite(i[k]) && i[k] > 0 && i[k] <= 1e10)
+          .map((k) => [k, i[k]]),
+      ),
+      ...(i.animated ? { animated: true } : {}),
+      ...(typeof i.textEmbeddingKey === "string"
+        ? { textEmbeddingKey: i.textEmbeddingKey.slice(0, 100) }
+        : {}),
+      ...(typeof i.imageEmbeddingKey === "string"
+        ? { imageEmbeddingKey: i.imageEmbeddingKey.slice(0, 100) }
+        : {}),
       source: text(i.source, 500),
       created: i.created,
       visits: Array.isArray(i.visits)
@@ -315,22 +353,79 @@ export function validateGarden(data) {
         ]
       : [];
   return {
-    schema: SCHEMA,
-    items,
-    manual: pairs(data.manual),
-    dismissed: pairs(data.dismissed),
+    schema: COLLECTION_SCHEMA,
+    sparks,
+    ...(data.rediscoveryLedger!==undefined?{rediscoveryLedger:validateRediscoveryLedger(data.rediscoveryLedger,ids)}:{}),
+    manualThreads: pairs(data.manualThreads),
+    dismissedThreads: pairs(data.dismissedThreads),
     settings: {
       theme: data.settings?.theme === "light" ? "light" : "dark",
       reducedMotion: !!data.settings?.reducedMotion,
+      ...Object.fromEntries(
+        ["keepOriginal", "textModelEnabled", "visualModelEnabled"]
+          .filter((k) => typeof data.settings?.[k] === "boolean")
+          .map((k) => [k, data.settings[k]]),
+      ),
+      ...(Number.isInteger(data.settings?.exampleLayoutVersion)&&data.settings.exampleLayoutVersion>=1&&data.settings.exampleLayoutVersion<=100?{exampleLayoutVersion:data.settings.exampleLayoutVersion}:{}),
+      ...(data.settings?.exampleActivityVersion===1?{exampleActivityVersion:1}:{}),
     },
     example: !!data.example,
   };
 }
-export function deleteItem(garden, id) {
+export function deleteSpark(collection, id) {
   return {
-    ...garden,
-    items: garden.items.filter((i) => i.id !== id),
-    manual: garden.manual.filter((p) => !p.split("|").includes(id)),
-    dismissed: garden.dismissed.filter((p) => !p.split("|").includes(id)),
+    ...collection,
+    sparks: collection.sparks.filter((i) => i.id !== id),
+    manualThreads: collection.manualThreads.filter((p) => !p.split("|").includes(id)),
+    dismissedThreads: collection.dismissedThreads.filter((p) => !p.split("|").includes(id)),
   };
+}
+export function displayThreads(sparks, threads, constellations, selected) {
+  const membership = new Map(
+    constellations.flatMap((g) => g.ids.map((id) => [id, g.id])),
+  );
+  const counts = new Map(),
+    chosen = new Map(),
+    bridges = new Map();
+  const add = (e) => {
+    if (chosen.has(e.key)) return;
+    chosen.set(e.key, e);
+    for (const id of [e.source, e.target])
+      counts.set(id, (counts.get(id) || 0) + 1);
+  };
+  for (const e of threads) {
+    const a = membership.get(e.source),
+      b = membership.get(e.target);
+    if (
+      a &&
+      b &&
+      a !== b &&
+      (e.behavioral >= 0.4 || e.temporal >= 0.7 || e.isManual)
+    ) {
+      const key = pairKey(a, b),
+        score = Math.max(
+          e.behavioral * 0.9,
+          e.temporal * 0.56,
+          e.isManual ? 1 : 0,
+        );
+      if (!bridges.has(key) || bridges.get(key).score < score)
+        bridges.set(key, { thread: e, score });
+    }
+  }
+  for (const { thread } of [...bridges.values()].sort(
+    (a, b) => b.score - a.score,
+  ))
+    if (
+      (counts.get(thread.source) || 0) < 3 &&
+      (counts.get(thread.target) || 0) < 3
+    )
+      add(thread);
+  for (const e of threads)
+    if (
+      e.source === selected ||
+      e.target === selected ||
+      ((counts.get(e.source) || 0) < 6 && (counts.get(e.target) || 0) < 6)
+    )
+      add(e);
+  return [...chosen.values()];
 }

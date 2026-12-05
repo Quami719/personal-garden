@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "nightBackground": "#101114",
+    "warmIvory": "#F1DFC4",
+    "ink": "#252321",
+    "paper": "#FAF9F6"
+  },
+  "geometry": {
+    "viewBox": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "chartRingRadius": 25,
+    "chartRingStroke": 3.4,
+    "chartCompactStroke": 4,
+    "chartRingGapDegreesEachSide": 10,
+    "chartCompactGapDegreesEachSide": 12
+  },
+  "motion": {
+    "captureMs": 220,
+    "reducedMotionMs": 0
+  },
+  "labels": {
+    "idle": "Chart this page",
+    "pending": "Charting\u2026",
+    "saved": "Charted",
+    "failed": "Could not chart. Try again."
+  },
+  "appIcon": {
+    "master": "icons/app-icon-1024.png",
+    "reference": "app-icon-approved-reference.jpeg",
+    "luminosity": "Preserve source artwork; soft warm horizon halo, no additional bloom.",
+    "toolbarGlow": false
+  }
+}

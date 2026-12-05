@@ -1,99 +1,111 @@
-# Personal Garden
+# Lumari
 
-A quiet, local-first place for collected thoughts, images, and websites. Explore automatic relationships as a three-dimensional constellation or a responsive masonry gallery.
+A quiet, local-first place for thoughts, images and websites. Explore automatic relationships in a persistent three-dimensional constellation or an editorial Garden. No account, required cloud service, analytics or passive browsing collection.
 
-Capture effortlessly. Organize automatically. Explore freely.
+[Published baseline](https://quami719.github.io/personal-garden/) · [Source](https://github.com/Quami719/personal-garden)
 
-[Open Personal Garden](https://quami719.github.io/personal-garden/) · [Source on GitHub](https://github.com/Quami719/personal-garden)
+The branding/durability/capture/model/iOS changes described here are local development work and have not been published by this task. See [ACCEPTANCE.md](./ACCEPTANCE.md) for measured results and outstanding gates.
 
-## Use it
+## Run and review
 
-The first visit opens a clearly labeled example collection of 40 items. Its notes, illustrations, and reading links are demonstration content. Open **Settings → Remove example collection** to make space for your own collection. Removing examples preserves anything you added.
-
-- **Keep something** saves a note, website address, or local image. Titles and descriptions are optional. Images support PNG, JPEG, WebP, and GIF, up to 5 MB each.
-- Drag to rotate, scroll to zoom, and right-drag or Shift-drag to pan. The hand control toggles left-drag panning. The circular control restores the overview.
-- On touch screens, drag with one finger to rotate; use two fingers to pan and pinch to zoom. Pan mode changes one-finger dragging to panning.
-- Select a point or cluster label to explore. Selecting a node smoothly makes it the rotation center while preserving viewing angle and zoom. Close its info panel, or click empty garden space, to keep exploring around that node; its highlight and label remain. With the panel already closed, double-click empty space to deselect the node and return to the garden center without changing zoom or viewing angle. A double-click that starts with the panel open only closes it. Dragging rotates or pans without dismissing details. Reset restores the full-garden overview. A selected item shows content, separate relationship scores, and the evidence behind each thread. You can dismiss a connection or connect two items manually.
-- Switch to **Gallery** to browse the same collection, cluster, or selected item's neighborhood. Filter by relationship dimension, text search, or save dates. Return to **Garden** to restore the camera context.
-- Choose **Night Sky** or **Ink**, or enable reduced motion in Settings. The device's reduced-motion preference is always respected.
-- **Export garden** creates a JSON backup with content, embedded images, positions, visits, relationship corrections, preferences, and any computed embeddings. **Import garden** validates an export and asks before replacing the current garden.
-
-## Run locally
-
-Requires Node.js 22 or newer and npm.
+Node.js 22 or newer (Lumari 0.2.0, Collection schema 3 / Chart protocol 2 / native storage protocol 3):
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the Local URL printed by Vite, normally `http://127.0.0.1:5173/`.
+Open the printed local URL, normally `http://127.0.0.1:5173/`. The app remains available without optional model downloads. Human relevance review is prepared at `http://127.0.0.1:5173/benchmarks/review.html`; model approval stays pending until exported labels are reviewed.
 
 ```sh
 npm test
 npm run build
-npm run preview
+npm run test:browser
+npm run test:extension
+# With pinned model fixtures prepared:
+npm run build
+npm run test:production
 ```
 
-The build uses relative asset paths so it works at a domain root or a GitHub Pages repository path. `.github/workflows/deploy.yml` tests, builds, and publishes the `main` branch through GitHub Actions. In repository Settings → Pages, choose GitHub Actions as the build source.
+The first visit contains 40 clearly labeled example Sparks. Three demonstrate recent Chart activity, activity fading after 24 hours, and Rediscovery on an actual existing Thread; the remaining 37 stay steady. Sample events are identified in Spark details, persist once and fade normally across reloads. Untouched earlier examples receive the same one-time introduction; personal edits opt out. Settings → Remove example collection removes those examples while keeping your additions. Local and published origins have separate collections; export/import transfers between them.
 
-## How relationships work
+## Terminology
 
-The app requires no tags, folders, categories, or manual weights. `src/engine.js` retains four distinct scores for every computed relationship:
+Lumari is the application. **Atlas** is the navigable 3D graph; **Garden** is the automatic weighted 2D collection. A saved item is a **Spark**, a relationship is a **Thread**, and an emerging cluster is a **Constellation**. **Chart** means collect; **Context** is personal thought attached to a Spark; **Rediscovery** is a meaningful new relationship involving older content. See [the naming record and compatibility notes](./docs/TERMINOLOGY.md). Context and Rediscovery are implemented; their wider visual/platform acceptance remains recorded separately.
 
-| Dimension  | Initial scoring                                                                                    | Optional model         |
-| ---------- | -------------------------------------------------------------------------------------------------- | ---------------------- |
-| Temporal   | Exponential decay with an 18-hour scale between save timestamps                                    | Not needed             |
-| Textual    | Normalized overlap of meaningful words in titles and descriptions                                  | MiniLM text embeddings |
-| Visual     | Cosine similarity of a locally sampled 64-bin image-color histogram                                | CLIP image embeddings  |
-| Behavioral | Shared 30-minute revisit periods, counting each period once; five shared periods reach full weight | Not needed             |
+## Use it
 
-A bounded combination controls edge prominence. Manual links have full prominence. Dismissed links stay hidden. The app only states observable evidence; it does not infer personal motives or psychological causes.
+- Chart a thought opens the existing note/page/image capture form and saves notes, page addresses or PNG/JPEG/WebP/GIF images. Images are optimized locally; original retention is off by default. Existing positions and source attribution persist.
+- Drag to rotate, scroll to zoom, right-drag or Shift-drag to pan. Touch uses one finger to rotate and two to pan/pinch; pan mode changes one-finger movement. Reset returns to the overview.
+- Selecting a point centers exploration around it while retaining camera angle/zoom. Closing details or clicking empty space keeps that center. Double-click empty space to clear Spark and Constellation selection and return the orbit pivot to the Atlas center. Dragging does not dismiss details.
+- Explore automatic temporal, textual, visual and revisit relationships; inspect separate evidence/scores, dismiss incorrect threads or connect manually. Clustering labels are approximate. An exact-input relationship cache recomputes pairs affected by content, visits or embeddings while retaining stable evidence and tie order; settings/position-only changes reuse existing scores.
+- Garden preserves scope/scroll/camera context and supports search/date/dimension filters. All five relationship views share the restrained Behavior-style composition: compact cards on shared row and column edges, with proportional contained images. Significance is expressed automatically; no Standard/Weighted controls are exposed. Nearly equal weights share a tier. Night Sky, Ink and reduced motion are available; device reduced-motion preferences are respected.
 
-Clusters are connected components of sufficiently strong text, visual, or manual relationships. Otherwise isolated items can form a temporal cluster. Labels use recurring title words or a save period and are approximate. Thresholds differ between lightweight similarity and model embeddings. Existing positions persist. A new item is placed near its strongest relationship without rearranging the whole garden. Revisit frequency and connection strength influence prominence; the graph displays a limited number of strongest edges to keep it readable.
+## Ascendant Arc and Chart
 
-## Optional local AI
+The supplied Ascendant Arc glyph identifies the existing Lumari application. The canonical luminous icon is copied byte for byte to favicon/PWA/install/native resources; the application is now named Lumari. Chart replaces the capture mark. The form uses Chart a thought / Chart this page / Chart this image and reports Charted only after preservation. Browser capture distinguishes Chart queued from the receiving application's committed acknowledgment; native toolbar animation is not promised. The implementation uses the same terminology as the interface; [versioned migration adapters](./docs/DATA_MIGRATION.md) handle older data without exporting old aliases.
 
-Settings offers separate **Download & run text model** and **Download & run visual model** controls. Nothing downloads automatically from Hugging Face. Model files are fetched on request; your content stays in the browser, where Transformers.js runs inference using WebAssembly.
+The current objective is the [privacy foundation](./docs/PRIVACY.md), preserving the [Ascendant Arc and stellar direction](./docs/STELLAR_OBJECTIVE.md). [Implementation status](./docs/STELLAR_READINESS.md) separates supplied artwork, completed checks and remaining phases. Atlas now requests drawing for changes and navigation, then stops when settled; hidden-page work is suspended. Production rendering applies intrinsic luminosity, distance/density attenuation, bounded halos and independent decaying twinkles. Rediscovery and optional autosaved Context are implemented with focused checks; the wider stellar visual acceptance matrix remains open. Privacy adds versioned data-upgrade protection for personal fields and preferences. No new visual controls were added.
 
-- Text: `Xenova/all-MiniLM-L6-v2`, quantized, 384-dimensional mean-pooled normalized embeddings.
-- Visual: `Xenova/clip-vit-base-patch32`, quantized, 512-dimensional image embeddings. Images are rasterized on a local canvas first to support the example SVG illustrations and normalize input formats.
-- Computed vectors persist and are included in exports. Run the appropriate model again to include new items. Model processing is optional; download, decoding, or inference failures leave lightweight scoring available. Stop processing takes effect after the current download/item completes.
+## Spatial and editorial refinements
 
-## Privacy and durability
+Selection reconciles persistent meshes, labels and edge buffers in the same renderer. Resize paints immediately; camera and orbit target translate together while retaining angle, distance and navigation sensitivity. Individual titles are completely hidden at overview distance and emerge through actual spatial proximity; perspective controls their size, and passing a memory fades its title. Cluster labels orient the overview. Original luminous cores, halos and world radii are preserved. Labels soften overlaps without moving their world anchors.
 
-All garden data lives in **IndexedDB in the browser profile and origin you are using**. There is no server database, account, analytics, passive browsing collection, or required paid AI service. External saved pages are opened only when you choose to visit them. Website capture stores the address and your own text; it does not scrape or archive a remote page.
+New captures use deterministic relationship-driven placement with neighborhood geometry and collision avoidance. Established saved/imported coordinates never undergo automatic relayout. Fresh collections use a deterministic whole-graph layout with variable density and transitional relationships. The untouched bundled example receives a one-time versioned refresh; synthetic multi-angle comparisons retain exactly the same relationship digests and displayed-edge counts.
 
-The published application/source may be public, but your saved collection is never included in the deployed files or uploaded by the app. Optional model downloads contact Hugging Face/CDN providers for model files. The app itself cannot control browser/host-level logging or extensions.
+The Garden evaluates complete grid spreads, with cards spanning one or two shared columns/rows, before animating nodes into final rectangles. Large typography and narrow poster-like feature cards from the first redesign were removed after user review. No new layout choices are exposed. Cards outside the visible viewport keep their final geometry without spending work on unseen entry animations. Deliberate dimension/scope/content changes recompose; background embeddings and visits leave the reading layout and scroll stable. Reciprocal return animations and interrupted transitions are supported; reduced motion skips transformations. Mobile uses a readable single-column editorial composition. Content and actual relationship scores are retained; tiers are presentation details, not emotional-importance scores.
 
-Export backups regularly. Clearing browser/site data, private browsing, storage eviction, or changing devices/profiles/origins can make a local garden unavailable. The local preview and the published app have separate stores. Import transfers your collection between them. Exports are unencrypted and contain the saved content. Treat them as personal files.
+See [design decisions and evidence](./docs/SPATIAL_REVIEW.md), [design objective](./docs/SPATIAL_OBJECTIVE.md) and [acceptance record](./ACCEPTANCE.md). Comparison recordings, synthetic fixtures and source checksums distinguish genuine improvements from physical-device claims.
 
-The production build includes a PWA manifest and a service worker that caches the app shell. Optional model runtime files are cached only when requested. Offline availability depends on a successful first load and browser cache/storage support. Installing to a home screen and physical-device offline behavior have not been verified in this sprint.
+## Automatic preservation
 
-## Prototype limits
+Every change commits before success feedback. Six checksummed recovery points share content-addressed images. Corrupt latest state requires explicit recovery; older deleted content never reappears through automatic fallback. Confirming an older recovery point may bring deleted content back. Stale tabs are rejected rather than silently overwriting another tab.
 
-- Designed for a small personal garden; imports and capture are limited to 1,000 items. Pairwise relationship scoring is quadratic and runs on the main thread. Large collections or image-heavy exports can be slow or reach device storage limits.
-- No cross-device synchronization or multi-tab conflict resolution. Use one editing tab at a time.
-- Local storage is not encryption and does not protect against someone with access to the browser profile.
-- Link previews are text cards with source attribution, rather than fetched website screenshots. There is no extension or passive capture.
-- Model thresholds, cluster labels, and the initial scoring formula are heuristics. There is no custom model training or advanced behavioral prediction.
-- The 3D-to-gallery transition expands points toward card locations over approximately 580–645 ms. Returning uses a brief reveal and keeps the camera; a full geometric reversal is deferred.
-- Responsive mobile layout was tested in a browser viewport. Physical iOS/Android gestures and home-screen installation need device testing.
+Settings shows storage/persistence status and recent recovery points. On supported desktop browsers, authorize a folder for two alternating validated backups while Lumari is running. Reconnect if permission expires. Other browsers/mobile use portable JSON export/import with a shared 512 MiB UTF-8 safeguard. The prepared iOS host uses native Files/sharing via checked 256 KiB transfers; picking a file still requires validation and explicit replacement review. Native UI/device execution is pending. Browser clearing/profile loss/eviction can remove the collection and its local recovery points; external backups matter. Export files are unencrypted personal data.
 
-See [ACCEPTANCE.md](./ACCEPTANCE.md) for verification evidence and remaining device checks.
+## Chart capture (existing Plant integration)
 
-## Source map
+`npm run build:chart` prepares the minimal Chart WebExtension for Chromium, Firefox and Safari. Explicit toolbar/context actions capture the page, selected text or image into an extension-owned durable queue. Origin-bound delivery removes entries only after Lumari confirms a committed receipt. Retries/restarts/lost acknowledgements are deduplicated, including after item deletion. Browser alarms reschedule queued retries after background restarts; browsers without alarm support retain application-ready/manual delivery. Inaccessible images retain actionable queued requests.
 
-| File                   | Responsibility                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| `src/App.jsx`         | Capture, gallery, settings, item details, import/export, state orchestration   |
-| `src/main.jsx` | React bootstrap; kept separate for reliable development hot reload |
-| `src/Garden.jsx`       | Three.js scene, camera controls, picking, projections, progressive labels      |
-| `src/engine.js`        | Relationship dimensions, clusters, stable placement, import validation         |
-| `src/storage.js`       | IndexedDB transactions and local image sampling                                |
-| `src/models.js`        | Optional local text and visual embedding pipelines                             |
-| `src/examples.js`      | Clearly labeled example collection and original SVG illustrations              |
-| `src/style.css`        | Night Sky / Ink themes, responsive layout, reduced-motion treatment            |
-| `tests/engine.test.js` | Relationship, persistence-format, placement, correction, and validation checks |
+See [extension/README.md](./extension/README.md) for loading, permissions and tested-platform limits. Chromium transport has automated unpacked-extension evidence; Firefox/Edge/Safari installed gestures and Safari native delivery remain pending. No store publication was performed.
 
-Implementation references: [Three.js OrbitControls](https://threejs.org/docs/pages/OrbitControls.html), [Vite GitHub Pages deployment](https://vite.dev/guide/static-deploy.html), and [Transformers.js pipelines](https://huggingface.co/docs/transformers.js/main/en/api/pipelines).
+## Optional local intelligence
+
+Lightweight lexical overlap and a 64-bin color histogram work immediately. Optional pinned MiniLM q8 (384D) and CLIP vision-only q8 (512D) run locally through Transformers.js/WASM. Explicit download consent is required. New items process automatically after enabling a model; cache-only automatic runs never silently redownload missing/corrupt weights. Hidden-page work pauses, stale results are rejected, and resumable migrations retain active embeddings until the full new space is ready. Model provenance and full-content fingerprints are exported; incompatible spaces are never compared.
+
+MiniLM + CLIP remain the existing baseline, despite exceeding the preferred compact-weight target. DINOv2 Small is experimental: its smaller size does not override failed agreement gates or pending human quality review. MobileCLIP2 was researched but excluded from product packaging under its checked research-only license. No production replacement or iOS intelligence approval is claimed.
+
+See [model decision](./docs/MODEL_SELECTION.md), [evaluation instructions](./docs/MODEL_EVALUATION.md), [corpus/review](./benchmarks/README.md) and permanent JSON/CSV/Markdown [run history](./benchmarks/results/runs/).
+
+## Privacy preferences
+
+Every Spark is **Only me** by default. The fixed-width eye toggle in the details header records Only me or Public without shifting its label. Public records a local preference; this implementation publishes/uploads nothing. Public Sparks have a collapsed **Disclosure permissions** section: **Content** protects the original item, and **Personal Context**, off by default, separately protects attached thoughts and the date charted. Visits, relationships, embeddings and internal activity/storage information stay local. Privacy never dims, resizes, hides or rearranges the owner's Sparks.
+
+Manage visibility for the filtered Garden, selected Constellation or entire collection. Exclude individual Sparks, review multiple private Sparks before confirming Public, or make every Spark private in one action. Bulk membership is fixed at review; later associations do not inherit permission. Independent disclosure choices remain unchanged unless explicitly selected.
+
+An internal allowlisted boundary can construct sanitized local content; graph-derived information is omitted rather than filtered from the private Atlas. Raster derivatives remove embedded metadata while originals stay unchanged. Unsupported document/vector assets have no disclosure path. Full backups remain complete, sensitive, unencrypted owner data. See [privacy semantics, migration, test evidence and limits](./docs/PRIVACY.md). Local storage is not encryption or protection from another person using the same browser profile.
+
+## Privacy, offline and native readiness
+
+Content stays in browser IndexedDB, or app-managed native files when running inside the prepared iOS host. Optional model installation contacts Hugging Face/CDNs for public artifacts. The inference runtime is bundled with the app and runs in a local worker; it does not require a runtime CDN. Installed models support offline relaunch while browser caches remain available. Page-details retrieval contacts only an explicitly entered source without credentials/referrer. The PWA caches its shell after a successful load; cache availability and eviction remain browser-controlled.
+
+`npm run prepare:ios` prepares a bundled SwiftUI/WKWebView app and Safari App Group capture source. Xcode compilation, signing, simulator and physical-device checks are NOT TESTED here. This is not a ready App Store/TestFlight release. See [iOS readiness](./docs/IOS_READINESS.md) and [privacy/storage](./docs/PRIVACY_AND_STORAGE.md).
+
+## Verification tiers and limits
+
+Fast tests avoid model downloads. Browser tests cover Chromium, Firefox and desktop WebKit; these are not physical Safari tests. Cached model smoke and full benchmarks are separate commands/workflows. Human relevance, peak mobile memory, energy/thermal behavior and physical iOS acceptance remain pending. CI files were prepared locally; remote runs are not claimed.
+
+Collections are capped at 1,000 items. Relationship scoring remains quadratic; large dense collections have measured responsiveness limits. Browser storage is not encryption, and no cross-device synchronization or simultaneous-edit merge is provided. The complete requested objective is retained in [docs/OBJECTIVE.md](./docs/OBJECTIVE.md).
+
+
+### Canonical terminology and stellar foundation
+
+The source and persisted schema now use Collection, Spark, Thread, Constellation and Chart consistently with Lumari, Atlas and Garden. Historical schema/protocol names are isolated in one-way migration adapters. See [data migration](docs/DATA_MIGRATION.md) before replacing an older native/Firefox installation; native identities have changed and their private containers are not automatically shared.
+
+The Atlas foundation applies actual camera-distance attenuation, bounded screen-space core/halo sizes, local density attenuation, and stable selected/focused halos in Night Sky and Ink. Established stars do not require continuous drawing. New Charts now persist real-time activity metadata and exhibit independent, decaying twinkles. Active Sparks retain a faint halo between bursts; brighter 3.2-second twinkles use an irregular initial interval around 28 seconds, becoming quieter with age. Distant twinkles take a soft four-point nova shape that fades out as you approach. Round halos are 20% quieter at overview distance, blending smoothly into the unchanged close-up treatment. Halos keep their 22-pixel radius cap and Ink uses charcoal equivalents. Reloads retain their original age, imports/recovery suppress replay, and reduced motion uses static emphasis. Existing personal Sparks remain established until a meaningful event occurs. Qualifying Rediscovery events illuminate actual Threads, and optional Context autosaves in Spark details. The bundled examples include three explicitly identified sample activity states. Final compatibility and visual acceptance remain open. See [stellar readiness](docs/STELLAR_READINESS.md).
+
+
+The header Chart button is icon-only and square (44 by 44 pixels), retaining its accessible label. Its dialog begins with **Chart** a thought, an image, a corner of the internet. Connections will find their own way. There is no separate dialog heading; Chart uses the main theme text color and slightly larger bold type.
+
+
+Atlas navigation: click empty space to dismiss Spark details; double-click empty space to clear the Spark/Constellation selection and orbit pivot. Reset clears the current focus and filters and returns to the full Atlas, including normal visibility of all Sparks and Threads.

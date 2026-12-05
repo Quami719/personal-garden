@@ -1,0 +1,18 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {randomUUID} from 'node:crypto';
+import {captureSourceSnapshot} from './provenance.mjs';
+const root=path.resolve('benchmarks/results/runs'),runs=[];
+for(const name of await fs.readdir(root)){try{const run=JSON.parse(await fs.readFile(path.join(root,name,'results.json'),'utf8'));if(run.runtime==='Transformers.js browser'&&run.status==='MEASURED_WITH_PENDING_ACCEPTANCE')runs.push(run);}catch{}}
+runs.sort((a,b)=>b.timestamp.localeCompare(a.timestamp));const selected=new Map();
+for(const run of runs.filter(value=>value.configuration?.proxy))for(const model of run.models||[])if(model.status==='INFERENCE_MEASURED'&&!selected.has(run.browser+'/'+model.key))selected.set(run.browser+'/'+model.key,{run,model});
+const rows=[];
+for(const [key,{run,model}] of selected){
+ const baseline=runs.find(other=>!other.configuration?.proxy&&other.browser===run.browser&&other.browserVersion===run.browserVersion&&other.backend===run.backend&&other.runtimeVersion===run.runtimeVersion&&other.corpusChecksum===run.corpusChecksum&&other.device?.cpu===run.device?.cpu&&other.device?.release===run.device?.release&&(other.configuration?.threads??1)===(run.configuration?.threads??1)&&other.models?.some(m=>m.key===model.key&&m.status==='INFERENCE_MEASURED'&&m.artifactChecksum===model.artifactChecksum&&m.preprocessingVersion===model.preprocessingVersion));
+ if(!baseline){rows.push({key,status:'NO_MATCHING_MAIN_THREAD_RUN'});continue;}
+ const expected=baseline.models.find(value=>value.key===model.key);let maximumElementDifference=0,elements=0;
+ for(const [id,vector] of Object.entries(model.vectors)){const original=expected.vectors[id];if(!original||original.length!==vector.length)throw Error('Incomplete vector coverage');for(let n=0;n<vector.length;n++){if(!Number.isFinite(vector[n])||!Number.isFinite(original[n]))throw Error('Nonfinite execution vector');maximumElementDifference=Math.max(maximumElementDifference,Math.abs(vector[n]-original[n]));elements++;}}
+ if(Object.keys(model.vectors).length!==Object.keys(expected.vectors).length)throw Error('Unequal execution coverage');
+ rows.push({key,status:'MEASURED',workerRun:run.runId,mainThreadRun:baseline.runId,samples:Object.keys(model.vectors).length,elements,maximumElementDifference,elementIdentical:maximumElementDifference===0,mainThreadResponsiveness:expected.responsiveness,workerResponsiveness:model.responsiveness});
+}
+const runId=new Date().toISOString().replace(/[:.]/g,'-')+'-execution-comparison-'+randomUUID().slice(0,8),out=path.join(root,runId);await fs.mkdir(out);await fs.writeFile(path.join(out,'results.json'),JSON.stringify({runId,timestamp:new Date().toISOString(),sourceSnapshot:await captureSourceSnapshot(process.cwd()),scope:'Same-engine pinned artifacts and preprocessing: built-in WASM worker proxy versus main-thread execution. Desktop measurements, not human retrieval or physical-device acceptance.',rows},null,2));
+await fs.writeFile(path.join(out,'agreement.csv'),['execution,samples,elements,maximum_element_difference,identical',...rows.map(row=>[row.key,row.samples,row.elements,row.maximumElementDifference,row.elementIdentical].join(','))].join('\n')+'\n');
+await fs.writeFile(path.join(out,'SUMMARY.md'),['# WASM execution agreement','','| Browser/model | Samples | Maximum element difference | Identical |','|---|---:|---:|---|',...rows.map(row=>`| ${row.key} | ${row.samples??'unavailable'} | ${row.maximumElementDifference??'unavailable'} | ${row.elementIdentical??'unavailable'} |`),'','This compares execution configuration only. It does not approve a replacement model or physical mobile readiness.'].join('\n')+'\n');console.log(out);

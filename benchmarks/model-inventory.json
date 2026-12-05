@@ -1,0 +1,238 @@
+{
+  "checkedAt": "2026-12-03T23:09:33.668641+00:00",
+  "source": "Hugging Face model API, exact revisions and repository-reported file metadata; local checksums are verified by benchmark runs.",
+  "candidates": [
+    {
+      "id": "Xenova/all-MiniLM-L6-v2",
+      "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+      "reportedLicense": "apache-2.0",
+      "artifacts": [
+        {
+          "path": "onnx/model.onnx",
+          "reportedBytes": 90387606,
+          "reportedSha256": "759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e"
+        },
+        {
+          "path": "onnx/model_bnb4.onnx",
+          "reportedBytes": 53915448,
+          "reportedSha256": "106c4807d85ceaf3590d9da9c07b3a22ded29bcc0d47333da0b1b741410eb128"
+        },
+        {
+          "path": "onnx/model_fp16.onnx",
+          "reportedBytes": 45297825,
+          "reportedSha256": "2cdb5e58291813b6d6e248ed69010100246821a367fa17b1b81ae9483744533d"
+        },
+        {
+          "path": "onnx/model_int8.onnx",
+          "reportedBytes": 22972370,
+          "reportedSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "reportedBytes": 54578772,
+          "reportedSha256": "ac0f989345605769651a18bb796fda6235d921a37bd4ac065cb51781da44d079"
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "reportedBytes": 30018257,
+          "reportedSha256": "eb08a666c46109637e0b6cb04f6052a68efd59bb0252d4e0438d28fb6b2d853d"
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "reportedBytes": 22972370,
+          "reportedSha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+        },
+        {
+          "path": "onnx/model_uint8.onnx",
+          "reportedBytes": 22845806,
+          "reportedSha256": "57097fb267dcffb2a9f12fba945201c76ae99b7640ed1c6389cc9e0341c71ee6"
+        }
+      ],
+      "downloadVerification": "Pending until downloaded and hashed locally."
+    },
+    {
+      "id": "Xenova/clip-vit-base-patch32",
+      "revision": "6b7c523703ae26e39be4b03774966f8571c7f523",
+      "reportedLicense": "mit",
+      "artifacts": [
+        {
+          "path": "onnx/model.onnx",
+          "reportedBytes": 605799029,
+          "reportedSha256": "8ac34fc990f890b4bec8d197de81f956fb135a65067e77fadbf8f053656ed711"
+        },
+        {
+          "path": "onnx/model_bnb4.onnx",
+          "reportedBytes": 181695925,
+          "reportedSha256": "3e70d5ff773c939a1fcfbe135a344141a8711c617af1914cee33c278649cea15"
+        },
+        {
+          "path": "onnx/model_fp16.onnx",
+          "reportedBytes": 303515168,
+          "reportedSha256": "b33a72860c26713ff564d36a162be4e968ee1e50b2418f449076c067735d4fab"
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "reportedBytes": 189403477,
+          "reportedSha256": "1f518bedb1851294737a141e06149883cb289160760224f2da5498886e49d5cb"
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "reportedBytes": 125818295,
+          "reportedSha256": "0fa5651801a45889d15576d445b23172f706be5b5d17f6d96a61b486cf4a5252"
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "reportedBytes": 153695702,
+          "reportedSha256": "0898a3facfdb27f0a041e57649b4989cfd094e4a0040d6ae75ed69917dfc7328"
+        },
+        {
+          "path": "onnx/model_uint8.onnx",
+          "reportedBytes": 152738540,
+          "reportedSha256": "4ac011172c8c022937bb83dad2e8fc207f52f19972b36e14808cc3c8042c4e60"
+        },
+        {
+          "path": "onnx/text_model.onnx",
+          "reportedBytes": 254058553,
+          "reportedSha256": "3f6571f5bad13a97c469c1622e1cfc4d9aef78b79fdbfcff804ca357bfada8cc"
+        },
+        {
+          "path": "onnx/text_model_bnb4.onnx",
+          "reportedBytes": 123367012,
+          "reportedSha256": "b7c2b531428f0a71a0510252ce9157b2c0fd2400dd0e21aed2e2313cc0e36164"
+        },
+        {
+          "path": "onnx/text_model_fp16.onnx",
+          "reportedBytes": 127339794,
+          "reportedSha256": "df587ffbf248bf20d44fa6e16adc5ebc27ead691860e5333dbdaab5fd6bf3f6e"
+        },
+        {
+          "path": "onnx/text_model_int8.onnx",
+          "reportedBytes": 64070791,
+          "reportedSha256": "18845f2ccc35223bb7fec403383a131154b11ac0918df25cf51986df5efd3a21"
+        },
+        {
+          "path": "onnx/text_model_q4.onnx",
+          "reportedBytes": 125742108,
+          "reportedSha256": "e4ccd15d806b8af841a036884b42034535d58e04c52df00f56e73f72d3c166d5"
+        },
+        {
+          "path": "onnx/text_model_q4f16.onnx",
+          "reportedBytes": 72531963,
+          "reportedSha256": "7640460b1389da7d4fa3b3ebcc80299fbe6850b209a009b5067d25c4a9d027d2"
+        },
+        {
+          "path": "onnx/text_model_quantized.onnx",
+          "reportedBytes": 64504507,
+          "reportedSha256": "73baab855d406190da9faa498cfedf65f15cf309f4cc7385b7b032e6d08e5c3a"
+        },
+        {
+          "path": "onnx/text_model_uint8.onnx",
+          "reportedBytes": 64070835,
+          "reportedSha256": "cbe64fd9eaa6324d49006ce99c104107fdf6b26d25bebff96ecbb5d8a24c5e54"
+        },
+        {
+          "path": "onnx/vision_model.onnx",
+          "reportedBytes": 351685709,
+          "reportedSha256": "fd6e1402a588279d1723c7534d4bcba5bc0b14b47dfab0e46f8c47b8270d7d40"
+        },
+        {
+          "path": "onnx/vision_model_bnb4.onnx",
+          "reportedBytes": 58310402,
+          "reportedSha256": "d37c9d4463a3ade0bd069e2d35af22f6cbe71ca6e64ad922dbd4f5b2cba9243e"
+        },
+        {
+          "path": "onnx/vision_model_fp16.onnx",
+          "reportedBytes": 176080659,
+          "reportedSha256": "35c4e0fb0aeee527dcde1693520b214a34424a786babd530f35366bad5844efd"
+        },
+        {
+          "path": "onnx/vision_model_int8.onnx",
+          "reportedBytes": 88648877,
+          "reportedSha256": "0ab0c1b3ace708e539633af1744d5a95247fe4e14d3e08ff197ef82a6cb9bd93"
+        },
+        {
+          "path": "onnx/vision_model_q4.onnx",
+          "reportedBytes": 63642858,
+          "reportedSha256": "0769eb1d2f6f68927bbfa6e5330df4c4c3c112f89cd43eae28baafa9e6bd34b4"
+        },
+        {
+          "path": "onnx/vision_model_q4f16.onnx",
+          "reportedBytes": 53267374,
+          "reportedSha256": "d238c4e0afe798c47c5991a046b923c5bcbeed19c2d75d7c0db845ba73bb7b87"
+        },
+        {
+          "path": "onnx/vision_model_quantized.onnx",
+          "reportedBytes": 89117001,
+          "reportedSha256": "583fd1110a514667812fee7d684952aaf82a99b959760c8d7dca7e0ab9839299"
+        },
+        {
+          "path": "onnx/vision_model_uint8.onnx",
+          "reportedBytes": 88648915,
+          "reportedSha256": "b95448754a6ae56964ec80c570c80bb9863787ee85f51b664abed8c0e5f22a7a"
+        }
+      ],
+      "downloadVerification": "Pending until downloaded and hashed locally."
+    },
+    {
+      "id": "Xenova/dinov2-small",
+      "revision": "c2bb04a51fab207c420665f1946016107bffc701",
+      "reportedLicense": null,
+      "artifacts": [
+        {
+          "path": "onnx/model.onnx",
+          "reportedBytes": 88459888,
+          "reportedSha256": "83141175ec78b4ff9a2bb58a4c7c264ba0054d1c2e122e5a8114b79a8d4179ea"
+        },
+        {
+          "path": "onnx/model_bnb4.onnx",
+          "reportedBytes": 13707825,
+          "reportedSha256": "47f1379998d29fe9ae5be86e623e9d808bfe422c9f63f1c4c3e1733338cf26ea"
+        },
+        {
+          "path": "onnx/model_fp16.onnx",
+          "reportedBytes": 44427534,
+          "reportedSha256": "4e9ea6fe106e2225e28ee3c1c3d53b5b92aa4af62142f6ed6b66b6a92213cf04"
+        },
+        {
+          "path": "onnx/model_q4.onnx",
+          "reportedBytes": 15034473,
+          "reportedSha256": "6335b48edfabc5b44d2bf5c0575dcbd203869e5844e451c6107d1ac1343477a2"
+        },
+        {
+          "path": "onnx/model_q4f16.onnx",
+          "reportedBytes": 12917198,
+          "reportedSha256": "c57fc9ad42585ecbbaa7fefe00858b103c817eb68a37d887ba8ae40772346e12"
+        },
+        {
+          "path": "onnx/model_quantized.onnx",
+          "reportedBytes": 24451943,
+          "reportedSha256": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917"
+        },
+        {
+          "path": "onnx/model_uint8.onnx",
+          "reportedBytes": 22393453,
+          "reportedSha256": "6d10d812e13012b8a0c9f29c04db0b06d6704270649cea734443ed0a9c764312"
+        }
+      ],
+      "downloadVerification": "Pending until downloaded and hashed locally."
+    },
+    {
+      "id": "apple/MobileCLIP2-S0",
+      "revision": "3136ea51c8ed56b9f9abfab04cb816735aaad6cb",
+      "reportedLicense": "apple-amlr",
+      "onnxArtifacts": [],
+      "status": "NOT PACKAGED / NOT BENCHMARKED",
+      "reason": "Published Apple ML Research Model terms exclude product development. No ONNX artifact is present in the official repository inventory. Conversion would not remove license restrictions. Seek suitable rights before product-oriented conversion or inference.",
+      "licenseURL": "https://huggingface.co/apple/MobileCLIP2-S0/blob/3136ea51c8ed56b9f9abfab04cb816735aaad6cb/LICENSE"
+    },
+    {
+      "id": "apple/MobileCLIP2-S2",
+      "revision": "72424e7025436db18f15c3eff6ee8c7c15ad4481",
+      "reportedLicense": "apple-amlr",
+      "onnxArtifacts": [],
+      "status": "NOT PACKAGED / NOT BENCHMARKED",
+      "reason": "Published Apple ML Research Model terms exclude product development. No ONNX artifact is present in the official repository inventory. Conversion would not remove license restrictions. Seek suitable rights before product-oriented conversion or inference.",
+      "licenseURL": "https://huggingface.co/apple/MobileCLIP2-S2/blob/72424e7025436db18f15c3eff6ee8c7c15ad4481/LICENSE"
+    }
+  ]
+}

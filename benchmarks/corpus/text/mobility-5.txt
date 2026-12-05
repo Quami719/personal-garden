@@ -1,0 +1,1 @@
+The network is mandatory; the application must stop whenever reception is lost.

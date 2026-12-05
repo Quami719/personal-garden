@@ -1,0 +1,77 @@
+name: Lumari
+options:
+  bundleIdPrefix: local.lumari
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    TARGETED_DEVICE_FAMILY: '1,2'
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Lumari:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      - path: Web
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_BUNDLE_IDENTIFIER: local.lumari
+    info:
+      path: App-Info.plist
+      properties:
+        CFBundleDisplayName: Lumari
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UIFileSharingEnabled: false
+        LSSupportsOpeningDocumentsInPlace: true
+    entitlements:
+      path: App.entitlements
+      properties:
+        com.apple.security.application-groups: [group.local.lumari]
+    dependencies:
+      - target: ChartSafari
+        embed: true
+  ChartSafari:
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.lumari.chart
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SafariExtension
+      - path: Sources/ChartInbox.swift
+      - path: SafariResources
+        buildPhase: resources
+        excludes: ["**/.DS_Store"]
+    info:
+      path: Safari-Info.plist
+      properties:
+        CFBundleDisplayName: Chart
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    entitlements:
+      path: Safari.entitlements
+      properties:
+        com.apple.security.application-groups: [group.local.lumari]
+  LumariTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    info:
+      path: Tests-Info.plist
+    dependencies:
+      - target: Lumari
+schemes:
+  Lumari:
+    build:
+      targets:
+        Lumari: all
+    test:
+      targets: [LumariTests]

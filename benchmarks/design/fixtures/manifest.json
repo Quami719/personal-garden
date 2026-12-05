@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "notes": "Developer visual fixtures only; not personal content or human retrieval ground truth. Baked coordinates preserve the pre-refinement incremental-placement reference.",
+  "files": [
+    {
+      "file": "editorial-mixed.json",
+      "sha256": "2d56a128001269e78f5b7ae23bf9fdea7cc94f50aaecc0ce4ffbead60e124de9",
+      "items": 28,
+      "description": "Mixed short/long notes, websites, original portrait/square/landscape illustrations and CC0 photographic derivatives."
+    },
+    {
+      "file": "overlap-and-periphery.json",
+      "sha256": "fa6d548d31b364c9d284c57b5cec2d0b212cb532ec4d63100bc6849cc6e5b529",
+      "items": 56,
+      "description": "Explicit synthetic overlapping interests and a same-session pair with dissimilar content; no invented user behavior."
+    },
+    {
+      "file": "near-equal.json",
+      "sha256": "49b4af44a2f2524eee797f4eb5c6467c6c9e67ab8cc8527c0185dc60e9239088",
+      "items": 16,
+      "description": "Nearly identical relationship evidence; typography must not manufacture extreme importance differences."
+    },
+    {
+      "file": "unequal-growth.json",
+      "sha256": "a002aaf7e258b432d68c72bb6d68aeaa39291241a6c9c4c33b6b2a42df4425cd",
+      "items": 56,
+      "description": "23/6/15/9 topic sizes, sparse isolates and gradual timestamps. No invented user history."
+    }
+  ]
+}

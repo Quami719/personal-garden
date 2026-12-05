@@ -1,0 +1,1 @@
+Reduce interaction cost by presenting only controls needed for the current task.
