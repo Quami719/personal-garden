@@ -1,0 +1,1 @@
+Daylight direction and window geometry determine interior shadow patterns.

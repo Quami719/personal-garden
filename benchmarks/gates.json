@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "frozenBeforeHeldOutEvaluation": true,
+  "weightsTargetBytes": 75000000,
+  "minimumRelativeNDCG10": 0.95,
+  "minimumRelativePrecision5": 0.9,
+  "maximumHardNegativeFPRIncrease": 0.05,
+  "minimumQuantizedTop5Overlap": 0.9,
+  "mobileP95TargetMs": 2000,
+  "requiresHumanReviewedGroundTruth": true,
+  "requiresPhysicalMobileValidationForIOS": true,
+  "baselineThresholds": {"textual": 0.1368421052631579, "visual": 0.1625},
+  "proposedHistogramBlend": {"model": 0.85, "histogram": 0.15},
+  "status": "targets, not measured results or App Store requirements"
+}

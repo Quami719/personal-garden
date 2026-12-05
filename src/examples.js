@@ -1,7 +1,9 @@
-import { hash } from "./engine";
+import {COLLECTION_SCHEMA} from './domain.js';
+import {privatePrivacy} from './privacy.js';
+import { buildThreads,layoutFreshCollection } from "./engine.js";
+import { activitySignal } from "./stellar-activity.js";
 const collections = [
   {
-    center: [-58, 26, -5],
     titles: [
       "Architecture at the edge of the sea",
       "A house that listens to the coast",
@@ -18,7 +20,6 @@ const collections = [
     type: "architecture",
   },
   {
-    center: [41, 37, -22],
     titles: [
       "Poetry as a way of noticing",
       "A small poem for the morning",
@@ -35,7 +36,6 @@ const collections = [
     type: "poetry",
   },
   {
-    center: [54, -32, 16],
     titles: [
       "An interface that gets out of the way",
       "Interface design / fewer decisions",
@@ -52,7 +52,6 @@ const collections = [
     type: "design",
   },
   {
-    center: [-40, -39, 22],
     titles: [
       "Botany / a fern unfurling",
       "The pattern inside a leaf",
@@ -93,13 +92,11 @@ function art(kind, n) {
     )
   );
 }
-export function exampleGarden() {
-  const now = Date.now() - 86400000;
-  const items = collections.flatMap((group, g) =>
+export function exampleCollection(at=Date.now()) {
+  const now = at - 86400000;
+  const sparks = collections.flatMap((group, g) =>
     group.titles.map((title, n) => {
-      const id = `example-${g}-${n}`,
-        angle = (hash(id) % 6283) / 1000,
-        r = 10 + (hash(id + "r") % 240) / 10;
+      const id = `example-${g}-${n}`;
       const type =
         n % 4 === 0 && group.type !== "poetry"
           ? "image"
@@ -108,6 +105,7 @@ export function exampleGarden() {
             : "note";
       return {
         id,
+        privacy:privatePrivacy(),
         title,
         type,
         body:
@@ -130,29 +128,58 @@ export function exampleGarden() {
               ][g]
             : "",
         image: type === "image" ? art(group.type, n) : "",
+        ...(type === "image" ? { imageWidth: 640, imageHeight: 440 } : {}),
         created: now - g * 86400000 * 4 - n * 1800000,
         visits: Array.from(
-          { length: n % 5 },
-          (_, i) => now - i * 86400000 - g * 3600000,
+          { length: n === 2 || n === 7 ? 4 : n % 5 },
+          (_, i) => now - i * 86400000 - (n === 2 || n === 7 ? 0 : g * 3600000),
         ),
-        position: group.center.map(
-          (v, k) =>
-            v +
-            (k === 0
-              ? Math.cos(angle) * r
-              : k === 1
-                ? Math.sin(angle) * r
-                : Math.sin(angle * 1.7) * r * 0.7),
-        ),
+        position: [0,0,0],
       };
     }),
   );
-  return {
-    schema: 1,
-    items,
-    manual: [],
-    dismissed: [],
-    settings: { theme: "dark", reducedMotion: false },
+  const collection = {
+    schema: COLLECTION_SCHEMA,
+    sparks,
+    manualThreads: [],
+    dismissedThreads: [],
+    settings: { theme: "dark", reducedMotion: false, exampleLayoutVersion: 3 },
     example: true,
   };
+  const positions=layoutFreshCollection(sparks,buildThreads(collection));collection.sparks=sparks.map(spark=>({...spark,position:positions.get(spark.id)}));return seedExampleActivity(collection,at);
+}
+
+// Only the untouched bundled demonstration may receive this one-time visual
+// refresh. Personal additions, edits and relationship changes opt out entirely.
+export function refreshExampleLayout(collection){
+ if(!collection.example||collection.settings.exampleLayoutVersion>=3||collection.sparks.length!==40||collection.manualThreads.length||collection.dismissedThreads.length)return collection;
+ const reference=exampleCollection(),expected=new Map(reference.sparks.map(spark=>[spark.id,spark]));
+ if(!collection.sparks.every(spark=>{const original=expected.get(spark.id);return original&&['title','body','type','image','url','source'].every(key=>(spark[key]||'')===(original[key]||''));}))return collection;
+ const positions=layoutFreshCollection(collection.sparks,buildThreads(collection));
+ return {...collection,sparks:collection.sparks.map(spark=>({...spark,position:positions.get(spark.id)})),settings:{...collection.settings,exampleLayoutVersion:3}};
+}
+
+// A few bundled Sparks illustrate stellar states. These are explicit sample
+// events, not inferred history. Persist once; reopening never restarts them.
+function seedExampleActivity(collection,now){
+ const events=new Map();
+ const sample=(id,type,delay)=>{
+  const eventId=`example:${type}:${id}`;
+  const first=activitySignal({id:eventId+':'+id,at:0,now:0}).nextAt;
+  return {version:1,type,eventId,at:now-Math.max(0,first-delay),initial:1};
+ };
+ events.set('example-0-9',sample('example-0-9','chart',3000));
+ events.set('example-1-9',{version:1,type:'chart',eventId:'example:chart:example-1-9',at:now-86400000,initial:1});
+ const thread=buildThreads(collection).find(thread=>thread.source==='example-3-7'||thread.target==='example-3-7');
+ if(thread)events.set('example-3-7',{...sample('example-3-7','rediscovery',9000),threadKey:thread.key,evidence:thread.evidence.slice(),cause:'chart'});
+ return {...collection,sparks:collection.sparks.map(spark=>events.has(spark.id)&&!spark.stellarActivity?{...spark,stellarActivity:events.get(spark.id)}:spark),settings:{...collection.settings,exampleActivityVersion:1}};
+}
+
+// Existing untouched forty-Spark demos get the same one-time introduction.
+// Personal content, Context and edited relationships are never demo material.
+export function refreshExampleActivity(collection,now=Date.now()){
+ if(!collection.example||collection.settings.exampleActivityVersion>=1||collection.sparks.length!==40||collection.manualThreads.length||collection.dismissedThreads.length)return collection;
+ const expected=new Map(exampleCollection(now).sparks.map(spark=>[spark.id,spark]));
+ if(!collection.sparks.every(spark=>{const original=expected.get(spark.id);return original&&!spark.context&&['title','body','type','image','url','source'].every(key=>(spark[key]||'')===(original[key]||''));}))return collection;
+ return seedExampleActivity(collection,now);
 }

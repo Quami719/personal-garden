@@ -1,4 +1,4 @@
-name: Test and publish garden
+name: Test and publish Lumari
 on:
   push:
     branches: [main]
@@ -22,7 +22,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      - run: npm run build:pages
+      - run: node scripts/audit-privacy-artifacts.mjs
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:public -- --project chromium
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

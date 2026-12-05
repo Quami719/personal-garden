@@ -1,0 +1,19 @@
+import {test,expect} from '@playwright/test';
+import {MODELS} from '../../src/model-registry.js';
+async function saved(page){return page.evaluate(()=>new Promise((resolve,reject)=>{const open=indexedDB.open('lumari',3);open.onerror=()=>reject(open.error);open.onsuccess=()=>{const db=open.result,tx=db.transaction(['meta','checkpoints'],'readonly'),head=tx.objectStore('meta').get('head');head.onerror=()=>reject(head.error);head.onsuccess=()=>{const record=tx.objectStore('checkpoints').get(head.result.revision);record.onsuccess=()=>resolve(record.result.document);record.onerror=()=>reject(record.error);};tx.oncomplete=()=>db.close();};}));}
+test('built production workers install both models and fully reload offline',async({page,context})=>{
+ let remoteAttempts=0;await context.route('https://**/*',route=>{remoteAttempts++;return route.abort('blockedbyclient');});
+ const errors=[];page.on('pageerror',error=>errors.push(error.message));
+ await page.addInitScript(models=>{const original=fetch.bind(window);window.fetch=(input,options)=>{const url=new URL(typeof input==='string'?input:input.url,location.href);if(url.origin!=='https://huggingface.co')return original(input,options);const model=Object.values(models).find(m=>url.pathname.startsWith(`/${m.id}/resolve/${m.revision}/`));if(!model)throw Error('Unapproved component');const file=url.pathname.split(`/resolve/${model.revision}/`)[1];return original(`/__model-fixtures/${model.key}/${model.revision}/${file}`,options);};},MODELS);
+ await page.goto('/');await page.getByRole('button',{name:'Lumari settings',exact:true}).click();await expect(page.getByText('Reading preservation details…',{exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'Download & run text model',exact:true}).click();await expect.poll(async()=> (await saved(page)).sparks.filter(spark=>spark.textEmbedding?.modelRevision===MODELS.minilm.revision).length,{timeout:120000}).toBe(40);
+ await page.getByRole('button',{name:'Download & run visual model',exact:true}).click();await expect.poll(async()=> (await saved(page)).sparks.filter(spark=>spark.imageEmbedding?.modelRevision===MODELS.clip.revision).length,{timeout:120000}).toBe(9);
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+ expect(remoteAttempts).toBe(0);await context.unroute('https://**/*');
+ await context.setOffline(true);await page.reload();await expect(page.getByRole('button',{name:'Chart',exact:true})).toBeVisible();await page.getByRole('button',{name:'Chart',exact:true}).click();await page.getByLabel('Title optional',{exact:true}).fill('Production offline relaunch');await page.getByRole('dialog').getByRole('button',{name:'Chart',exact:true}).click();await expect.poll(async()=> (await saved(page)).sparks.find(spark=>spark.title==='Production offline relaunch')?.textEmbedding?.artifactChecksum,{timeout:120000}).toBe(MODELS.minilm.artifactChecksum);
+ expect(errors).toEqual([]);await test.info().attach('scope',{body:JSON.stringify({build:'dist',offlineFullPageReload:true,textItems:41,visualItems:9,physicalDevice:false}),contentType:'application/json'});
+});
+
+test('built shell reloads offline before any model installation',async({page,context})=>{
+ await page.goto('/');await expect(page.getByRole('button',{name:'Chart',exact:true})).toBeVisible();await page.evaluate(async()=>{await navigator.serviceWorker.ready;});await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);await page.reload();await expect(page.getByRole('button',{name:'Chart',exact:true})).toBeVisible();await page.getByRole('button',{name:'Garden',exact:true}).click();await expect(page.locator(".garden-content .masonry > *").first()).toBeVisible();
+});

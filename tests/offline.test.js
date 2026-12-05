@@ -11,7 +11,7 @@ test('offline navigation uses the current release shell even when an older app c
     caches:{
       match:async()=>({body:'stale release from legacy cache'}),
       open:async key=>{
-        assert.equal(key,'personal-garden:'+scope+':test');
+        assert.equal(key,'lumari:'+scope+':test');
         return {match:async request=>request===scope+'index.html'?shell:undefined};
       }
     },

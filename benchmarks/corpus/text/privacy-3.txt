@@ -1,0 +1,1 @@
+A practical guide to private offline software with user-controlled data.

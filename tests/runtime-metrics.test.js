@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {signedCosine,runtimeAgreement} from '../benchmarks/runtime-metrics.js';
+test('runtime comparisons preserve negative similarities and reject invalid vector spaces',()=>{assert.equal(signedCosine([1,0],[-1,0]),-1);assert.equal(signedCosine([1,0],[0,1]),0);for(const vector of [[0,0],[1,NaN],[1,0,0]])assert.throws(()=>signedCosine([1,0],vector));});
+test('runtime agreement uses fixed split candidates and refuses missing coverage',()=>{
+ const sparks=Array.from({length:8},(_,n)=>({id:String(n),split:n<7?'held-out':'calibration'})),vectors=Object.fromEntries(sparks.map((spark,n)=>[spark.id,[Math.cos(n),Math.sin(n)]])),queries=[{id:'query',anchor:'0',split:'held-out',category:'fixture'}],result=runtimeAgreement(vectors,vectors,queries,sparks);assert.equal(result.meanTop5Overlap,1);assert.ok(result.maximumUnitNormError<1e-12);assert.equal(result.perQuery[0].candidateRanking.length,6);assert.ok(!result.perQuery[0].candidateRanking.some(row=>row.id==='7'));assert.throws(()=>runtimeAgreement(vectors,{'0':[1,0]},queries,sparks),/coverage/);
+});

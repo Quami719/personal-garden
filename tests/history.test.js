@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {compareHistory} from '../benchmarks/history.js';
+const run=(id,overrides={})=>({runId:id,timestamp:id,runtime:'Transformers.js',runtimeVersion:'4',backend:'CPU',corpusChecksum:'frozen',device:{os:'win32',cpu:'same'},models:[{key:'clip',status:'INFERENCE_VERIFIED',revision:'pinned',artifactChecksum:'weights',preprocessingVersion:'pixels-v1',dimension:512,performance:{warmP95Ms:id==='a'?10:12}}],...overrides});
+test('history compares matching recorded configurations without converting missing data into zero',()=>{const rows=compareHistory([run('b'),run('a')]);assert.equal(rows[0].previousValue,null);assert.equal(rows[1].previousValue,10);assert.ok(Math.abs(rows[1].changePercent-20)<1e-8);assert.equal(rows.length,2);});
+test('history never compares across preprocessing, runtime, hardware or collection workload changes',()=>{
+ for(const changed of [{configuration:{proxy:true}},{configuration:{threads:2}},{runtimeVersion:'5'},{device:{os:'win32',cpu:'other'}},{models:[{...run('a').models[0],preprocessingVersion:'pixels-v2'}]}])assert.equal(compareHistory([run('a'),run('b',changed)])[1].previousValue,null);
+ const collection={count:1000,profile:'full-vector-workload',relationshipMedianMs:20};assert.equal(compareHistory([run('a',{models:[],collections:[collection],collectionBenchmarkVersion:1}),run('b',{models:[],collections:[collection],collectionBenchmarkVersion:2})])[1].previousValue,null);
+});

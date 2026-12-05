@@ -1,0 +1,1 @@
+Reading a poem twice lets the spaces between lines become visible.

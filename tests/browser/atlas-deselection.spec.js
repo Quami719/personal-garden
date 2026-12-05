@@ -1,0 +1,17 @@
+import sharp from 'sharp';
+import {test,expect} from '@playwright/test';
+async function open(page){await page.goto('/');await page.getByRole('banner').getByRole('button',{name:'Chart',exact:true}).waitFor();await page.locator('.constellation-label:visible').first().waitFor();}
+async function wholeGarden(page){await page.getByRole('button',{name:'Garden',exact:true}).click();await expect(page.locator('.garden-content .content-card')).toHaveCount(40);}
+async function selectSpark(page){const title=await page.evaluate(async()=>{const {readCollection}=await import('/src/storage.js');return (await readCollection()).sparks.find(s=>s.type==='note').title;});await page.getByLabel('Search your Sparks',{exact:true}).fill(title);await page.locator('.search-results').getByRole('button',{name:title,exact:true}).click();await page.getByLabel('Search your Sparks',{exact:true}).fill('');await expect(page.getByRole('complementary',{name:'Selected Spark'})).toBeVisible();}
+
+test('Reset clears a constellation focus and restores the full collection and original Atlas rendering',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await open(page);await page.waitForTimeout(350);const initial=await page.locator('.atlas-canvas canvas').screenshot({path:test.info().outputPath('before-focus.png'),style:'.toast { visibility: hidden !important; }'});await page.locator('.constellation-label:visible').first().click();await page.getByRole('button',{name:'Reset camera to full Atlas',exact:true}).click();await page.mouse.move(20,20);await page.waitForTimeout(500);const restored=await page.locator('.atlas-canvas canvas').screenshot({path:test.info().outputPath('after-reset.png'),style:'.toast { visibility: hidden !important; }'});const brightness=async buffer=>{const {data,info}=await sharp(buffer).removeAlpha().raw().toBuffer({resolveWithObject:true}),background=Math.max(data[0],data[1],data[2]);let light=0;for(let offset=0;offset<data.length;offset+=info.channels)light+=Math.max(0,Math.max(data[offset],data[offset+1],data[offset+2])-background);return light;};const beforeLight=await brightness(initial),afterLight=await brightness(restored);expect(beforeLight).toBeGreaterThan(0);expect(afterLight/beforeLight).toBeGreaterThan(.99);expect(afterLight/beforeLight).toBeLessThan(1.01);await wholeGarden(page);
+});
+
+test('double-clicking empty space clears a constellation even without an individual Spark pivot',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await open(page);await page.locator('.constellation-label:visible').first().click();await page.waitForTimeout(300);await page.locator('.atlas-canvas canvas').dblclick({position:{x:8,y:12}});await wholeGarden(page);
+});
+
+test('one empty-space double click dismisses an open Spark and clears the constellation, and Reset clears open details too',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});await open(page);await page.locator('.constellation-label:visible').first().click();await selectSpark(page);await page.waitForTimeout(300);await page.locator('.atlas-canvas canvas').dblclick({position:{x:8,y:12}});await expect(page.getByRole('complementary',{name:'Selected Spark'})).toHaveCount(0);await wholeGarden(page);await page.getByRole('button',{name:'Atlas',exact:true}).click();await selectSpark(page);await page.getByRole('button',{name:'Reset camera to full Atlas',exact:true}).click();await expect(page.getByRole('complementary',{name:'Selected Spark'})).toHaveCount(0);await wholeGarden(page);
+});

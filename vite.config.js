@@ -3,8 +3,10 @@ import react from "@vitejs/plugin-react";
 import { workerSource } from "./src/offline.js";
 
 // Relative URLs let the same build run at / and GitHub Pages' /repository/.
-export default defineConfig({
+export default defineConfig(({mode})=>({
+  define: {"import.meta.env.LUMARI_PUBLIC_HOME": JSON.stringify(mode==='pages')},
   base: "./",
+  cacheDir: "node_modules/.vite-lumari",
   plugins: [
     react(),
     {
@@ -14,9 +16,10 @@ export default defineConfig({
           "index.html",
           "icon.svg",
           "manifest.webmanifest",
+          ...["ascendant-arc-neutral.svg","chart-neutral.svg","chart-compact-neutral.svg","chart-saved-neutral.svg","app-icon-180.png","app-icon-192.png","app-icon-512.png"].map(name=>"branding/"+name),
           ...Object.keys(bundle).filter(
             (p) =>
-              !p.endsWith(".map") && !/(models-|transformers|ort-)/.test(p),
+              !p.endsWith(".map") && !/ort-/.test(p),
           ),
         ];
         const version = Date.now().toString(36);
@@ -36,4 +39,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

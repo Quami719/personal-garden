@@ -1,0 +1,2 @@
+import base from './playwright.config.js';
+export default {...base,testDir:'./tests/public-browser',testMatch:/public-home\.spec\.js/,outputDir:'test-results/public-artifacts',use:{...base.use,baseURL:'http://127.0.0.1:5196'},webServer:{command:'node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 5196 --strictPort',url:'http://127.0.0.1:5196',reuseExistingServer:false},reporter:[['list'],['json',{outputFile:'test-results/public-results.json'}]]};

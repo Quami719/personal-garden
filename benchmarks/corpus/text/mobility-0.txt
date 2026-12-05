@@ -1,0 +1,1 @@
+A useful notebook should work on the train without reception.

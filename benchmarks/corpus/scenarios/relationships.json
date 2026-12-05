@@ -1,0 +1,1051 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "scenario-00",
+      "mode": 0,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 1800000,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "temporal",
+        "min": 0.95,
+        "thematic": false
+      }
+    },
+    {
+      "id": "scenario-01",
+      "mode": 1,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 15552000000,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "edgeCount": 0
+      }
+    },
+    {
+      "id": "scenario-02",
+      "mode": 2,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "behavioral",
+        "equals": 0.8,
+        "thematic": false
+      }
+    },
+    {
+      "id": "scenario-03",
+      "mode": 3,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              1,
+              2
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [
+              0,
+              1,
+              2
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "behavioral",
+        "equals": 0.2,
+        "thematic": false
+      }
+    },
+    {
+      "id": "scenario-04",
+      "mode": 4,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [
+          "a|b"
+        ],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "manual": true,
+        "strength": 1
+      }
+    },
+    {
+      "id": "scenario-05",
+      "mode": 5,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [
+          "a|b"
+        ],
+        "dismissed": [
+          "a|b"
+        ],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "edgeCount": 0
+      }
+    },
+    {
+      "id": "scenario-06",
+      "mode": 6,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "colors": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "colors": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "visual",
+        "equals": 1,
+        "maxTemporal": 0.001
+      }
+    },
+    {
+      "id": "scenario-07",
+      "mode": 7,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "fern leaves botanical study",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "fern leaves botanical study",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "textual",
+        "equals": 1
+      }
+    },
+    {
+      "id": "scenario-08",
+      "mode": 8,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "textVector": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "unrelated",
+            "created": 8640000000,
+            "visits": [],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "edgeCount": 0
+      }
+    },
+    {
+      "id": "scenario-09",
+      "mode": 9,
+      "roundtrip": false,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000,
+              345600000
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000,
+              345600000
+            ],
+            "position": [
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "behavioral",
+        "equals": 1
+      }
+    },
+    {
+      "id": "scenario-10",
+      "mode": 0,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 1800000,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "temporal",
+        "min": 0.95,
+        "thematic": false
+      }
+    },
+    {
+      "id": "scenario-11",
+      "mode": 1,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 15552000000,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "edgeCount": 0
+      }
+    },
+    {
+      "id": "scenario-12",
+      "mode": 2,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000
+            ],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000
+            ],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "behavioral",
+        "equals": 0.8,
+        "thematic": false
+      }
+    },
+    {
+      "id": "scenario-13",
+      "mode": 3,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              1,
+              2
+            ],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [
+              0,
+              1,
+              2
+            ],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "behavioral",
+        "equals": 0.2,
+        "thematic": false
+      }
+    },
+    {
+      "id": "scenario-14",
+      "mode": 4,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [
+          "a|b"
+        ],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "manual": true,
+        "strength": 1
+      }
+    },
+    {
+      "id": "scenario-15",
+      "mode": 5,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [
+          "a|b"
+        ],
+        "dismissed": [
+          "a|b"
+        ],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "edgeCount": 0
+      }
+    },
+    {
+      "id": "scenario-16",
+      "mode": 6,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ],
+            "colors": [
+              1,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 8640000000,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ],
+            "colors": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "visual",
+        "equals": 1,
+        "maxTemporal": 0.001
+      }
+    },
+    {
+      "id": "scenario-17",
+      "mode": 7,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "fern leaves botanical study",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "fern leaves botanical study",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "textual",
+        "equals": 1
+      }
+    },
+    {
+      "id": "scenario-18",
+      "mode": 8,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ],
+            "textVector": [
+              1,
+              0
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "unrelated",
+            "created": 8640000000,
+            "visits": [],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "edgeCount": 0
+      }
+    },
+    {
+      "id": "scenario-19",
+      "mode": 9,
+      "roundtrip": true,
+      "garden": {
+        "schema": 1,
+        "items": [
+          {
+            "id": "a",
+            "type": "note",
+            "title": "a",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000,
+              345600000
+            ],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          },
+          {
+            "id": "b",
+            "type": "note",
+            "title": "b",
+            "body": "",
+            "created": 0,
+            "visits": [
+              0,
+              86400000,
+              172800000,
+              259200000,
+              345600000
+            ],
+            "position": [
+              11,
+              22,
+              33
+            ]
+          }
+        ],
+        "manual": [],
+        "dismissed": [],
+        "settings": {
+          "theme": "dark",
+          "reducedMotion": false
+        },
+        "example": false
+      },
+      "expected": {
+        "dimension": "behavioral",
+        "equals": 1
+      }
+    }
+  ]
+}

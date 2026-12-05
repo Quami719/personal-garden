@@ -1,0 +1,149 @@
+{
+  "scope": "Desktop browser; CPU render submissions, not GPU completion or physical-device performance.",
+  "reports": [
+    {
+      "theme": "dark",
+      "preset": "One active",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 1,
+          "peak": 1,
+          "elapsedSeconds": 20.932500000000005,
+          "eventsPerMinute": 2.8663561447509847,
+          "cpuFrameP50Ms": 0.7000000476837158,
+          "cpuFrameP95Ms": 1.1999999284744263
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 1,
+          "peak": 1,
+          "elapsedSeconds": 20.932500000000005,
+          "eventsPerMinute": 2.8663561447509847,
+          "cpuFrameP50Ms": 0.5,
+          "cpuFrameP95Ms": 1
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "preset": "Dispersed thirteen",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 4,
+          "peak": 2,
+          "elapsedSeconds": 20.9492,
+          "eventsPerMinute": 11.456284726863078,
+          "cpuFrameP50Ms": 0.8000000715255737,
+          "cpuFrameP95Ms": 1.7000000476837158
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 4,
+          "peak": 2,
+          "elapsedSeconds": 20.9492,
+          "eventsPerMinute": 11.456284726863078,
+          "cpuFrameP50Ms": 0.6999999284744263,
+          "cpuFrameP95Ms": 1.2999999523162842
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "preset": "Dense twenty",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 20,
+          "peak": 6,
+          "elapsedSeconds": 21.5825,
+          "eventsPerMinute": 55.60060233985868,
+          "cpuFrameP50Ms": 1.100000023841858,
+          "cpuFrameP95Ms": 1.899999976158142
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 6,
+          "peak": 1,
+          "elapsedSeconds": 21.5825,
+          "eventsPerMinute": 16.680180701957603,
+          "cpuFrameP50Ms": 1.0999999046325684,
+          "cpuFrameP95Ms": 1.9000000953674316
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "preset": "One active",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 1,
+          "peak": 1,
+          "elapsedSeconds": 20.9825,
+          "eventsPerMinute": 2.8595257953056117,
+          "cpuFrameP50Ms": 0.6000000238418579,
+          "cpuFrameP95Ms": 1.399999976158142
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 1,
+          "peak": 1,
+          "elapsedSeconds": 20.9825,
+          "eventsPerMinute": 2.8595257953056117,
+          "cpuFrameP50Ms": 0.6999999284744263,
+          "cpuFrameP95Ms": 1.399999976158142
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "preset": "Dispersed thirteen",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 4,
+          "peak": 2,
+          "elapsedSeconds": 20.9159,
+          "eventsPerMinute": 11.474524165825997,
+          "cpuFrameP50Ms": 0.8999999761581421,
+          "cpuFrameP95Ms": 1.6999999284744263
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 4,
+          "peak": 2,
+          "elapsedSeconds": 20.9159,
+          "eventsPerMinute": 11.474524165825997,
+          "cpuFrameP50Ms": 0.6000000238418579,
+          "cpuFrameP95Ms": 1.2000000476837158
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "preset": "Dense twenty",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 20,
+          "peak": 6,
+          "elapsedSeconds": 21.6491,
+          "eventsPerMinute": 55.42955596306543,
+          "cpuFrameP50Ms": 1.1999999284744263,
+          "cpuFrameP95Ms": 2.100000023841858
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 6,
+          "peak": 1,
+          "elapsedSeconds": 21.6491,
+          "eventsPerMinute": 16.62886678891963,
+          "cpuFrameP50Ms": 1.100000023841858,
+          "cpuFrameP95Ms": 2.1999999284744263
+        }
+      ]
+    }
+  ]
+}
