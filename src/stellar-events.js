@@ -26,7 +26,7 @@ export function quietCollectionActivity(collection){
 export const activityPhaseId=(spark,event=spark.stellarActivity)=>event.eventId+':'+spark.id;
 export function currentStellarActivity(spark,now){
  const activity=spark.stellarActivity;
- return activity&&!activity.suppressed&&activityDecay(activity.at,now,activity.initial)>=STELLAR.negligible?activity:null;
+ return activity&&!activity.suppressed&&now-activity.at<STELLAR.activityCutoffMs&&activityDecay(activity.at,now,activity.initial)>=STELLAR.negligible?activity:null;
 }
 export function stellarActivityDescription(spark,now=Date.now()){
  const event=currentStellarActivity(spark,now);if(!event)return '';if(event.eventId.startsWith('example:'))return event.type==='chart'?(now-event.at>=86400000?'Example of fading Chart activity. Its twinkle and halo are quieter after a day.':'Example of a recently charted Spark. A brief twinkle and soft halo grow quieter with time.'):'Example of Rediscovery. An older Spark and its existing Thread are gently illuminated. '+event.evidence.join(' · ');return event.type==='chart'?'Recently charted. Stellar activity fades naturally with time.':'An emerging Thread. '+event.evidence.join(' · ');

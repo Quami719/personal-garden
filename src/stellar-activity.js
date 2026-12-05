@@ -21,7 +21,43 @@ export const STELLAR = Object.freeze({
   twinkleDurationMs: 3200,
   intervalMs: 28000,
   maximumIntervalMs: 600000,
-  maximumTransientLuminosity: .34,
+  maximumTransientLuminosity: .26,
+  // Adaptive viewport scheduling and independently switchable atmosphere.
+  meaningfulEnabled: true,
+  freshIntervalMs: 12000,
+  maximumSceneRate: .25,
+  maximumSimultaneous: 2,
+  durationVariation: .2,
+  peakFraction: .28,
+  peakVariation: .04,
+  sceneBurstCapacity: 2,
+  densityMaximum: 16,
+  reducedMotionEmphasis: .35,
+  midIntensity: .65,
+  farIntensity: .25,
+  midFrequency: .8,
+  farFrequency: .5,
+  midHalo: .5,
+  farHalo: .15,
+  midAmbient: .75,
+  farAmbient: .2,
+  ambientPeriodMinSeconds: 1,
+  ambientPeriodMaxSeconds: 4,
+  ambientSecondaryPeriodRatio: .73,
+  waitMinimum: .5,
+  waitMaximum: 1.5,
+  activityCutoffMs: 7*86400000,
+  activityNear: 55,
+  activityMid: 160,
+  activityFar: 300,
+  localHaloSeparationPx: 52,
+  localDensityAttenuation: .35,
+  suspensionGapMs: 1500,
+  overlapFadeMs: 350,
+  deferredRetryMs: 250,
+  ambientEnabled: true,
+  ambientVariation: .03,
+  ambientFrameMs: 50,
   haloOpacity: .85,
   ambientHaloOpacity: .46,
   haloRadiusPx: 22,
@@ -58,6 +94,8 @@ export function activityDecay(at, now, initial=1, config=STELLAR) {
   if(!Number.isFinite(at)||!Number.isFinite(now)||!Number.isFinite(initial)||at>now) return 0;
   return clamp(initial)*2**(-(now-at)/(config.halfLifeHours*3600000));
 }
+// Compatibility clock used only by frozen examples and diagnostic fixtures.
+// Production Atlas scheduling lives in stellar-scheduler.js.
 // Each absolute-time slot has an independent deterministic offset. Reopening
 // the app samples the same event, rather than starting a new animation.
 export function activitySignal({id,at,initial=1,now,reducedMotion=false},config=STELLAR) {
@@ -126,19 +164,21 @@ export function distantStellarTreatment(distance,sceneScale=1,config=STELLAR){
 export function intrinsicLuminosity({relationshipStrength=0,engagement=0}={},config=STELLAR){
  return clamp(config.baselineLuminosity+config.relationshipLuminosity*clamp(relationshipStrength)+config.engagementLuminosity*(1-Math.exp(-Math.max(0,engagement)/8)));
 }
-export function stellarAppearance({distance,depth,height,fov=45,worldRadius=1,sceneScale=1,intrinsic=STELLAR.baselineLuminosity,dark=true,selected=false,bright=true,density=1,ambient=false,ambientWorldRadius=worldRadius*4,activity=0},config=STELLAR){
+export function stellarAppearance({distance,depth,height,fov=45,worldRadius=1,sceneScale=1,intrinsic=STELLAR.baselineLuminosity,dark=true,selected=false,bright=true,density=1,ambient=false,ambientWorldRadius=worldRadius*4,activity=0,activityHalo=activity,activityHaloScale=1},config=STELLAR){
  const projected=distanceAppearance({distance,depth,height,fov,worldRadius,sceneScale},config);
  const distant=distantStellarTreatment(distance,sceneScale,config);
  const visible=depth>0&&height>0,falloff=projected.visibility;
  const pixelsPerWorld=visible?height/(2*Math.tan(fov*Math.PI/360)*depth):0;
  const densityScale=1/Math.sqrt(Math.max(1,density));
+ const haloSignal=Number.isFinite(activityHalo)?clamp(activityHalo):0;
  const signal=Number.isFinite(activity)?clamp(activity):0,effectVisibility=Math.sqrt(falloff);
- const coreOpacity=bright?clamp((dark?intrinsic:.82+.18*intrinsic)*(config.minimumDistanceLuminosity+(1-config.minimumDistanceLuminosity)*falloff)+config.maximumTransientLuminosity*signal*effectVisibility):.12;
+ const coreOpacity=bright?clamp((dark?intrinsic:.82+.18*intrinsic)*(config.minimumDistanceLuminosity+(1-config.minimumDistanceLuminosity)*falloff)+intrinsic*config.maximumTransientLuminosity*signal*effectVisibility):.12;
  const ambientRadiusPx=ambient?Math.min(config.haloRadiusPx,Math.max(0,ambientWorldRadius)*pixelsPerWorld)*(.75+.25*falloff):projected.haloRadiusPx;
  const haloRadiusPx=visible?Math.min(config.haloRadiusPx,selected?Math.max(projected.coreRadiusPx*2.6,config.selectedHaloRadiusPx*(.5+.5*effectVisibility)):Math.max(ambientRadiusPx,signal>0?Math.max(projected.coreRadiusPx*2.6,config.transientHaloRadiusPx*(.4+.6*effectVisibility)):0)):0;
  // Transient strength already includes the renderer's per-cell activity budget;
  // applying the ambient node-density factor again hid events in small fields.
- const baseHaloOpacity=visible&&bright?(selected?(dark?config.selectedHaloOpacity:config.selectedInkHaloOpacity)*(.5+.5*effectVisibility)*Math.sqrt(densityScale):Math.max(dark&&ambient?config.ambientHaloOpacity*(.55+.45*falloff)/Math.max(1,density)**config.ambientDensityExponent:0,config.haloOpacity*signal*effectVisibility)):0;
+ const ambientOpacity=dark&&ambient?config.ambientHaloOpacity*(.55+.45*falloff)/Math.max(1,density)**config.ambientDensityExponent:0;
+ const baseHaloOpacity=visible&&bright?(selected?(dark?config.selectedHaloOpacity:config.selectedInkHaloOpacity)*(.5+.5*effectVisibility)*Math.sqrt(densityScale):Math.min(config.haloOpacity,ambientOpacity+(1-ambientOpacity)*config.haloOpacity*haloSignal*effectVisibility*activityHaloScale)):0;
  return {coreWorldRadius:pixelsPerWorld?projected.coreRadiusPx/pixelsPerWorld:worldRadius,coreRadiusPx:projected.coreRadiusPx,coreOpacity,haloWorldDiameter:pixelsPerWorld?2*haloRadiusPx/pixelsPerWorld:0,haloRadiusPx,haloOpacity:baseHaloOpacity*distant.haloMultiplier};
 }
 

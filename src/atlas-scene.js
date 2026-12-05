@@ -1,5 +1,6 @@
 import {currentStellarActivity,activityPhaseId} from './stellar-events.js';
-import {STELLAR,intrinsicLuminosity,stellarAppearance,createActivitySampler,activityEmphasis,distantStellarTreatment,activityBudget,distanceAppearance,activityDecay} from './stellar-activity.js';
+import {STELLAR,intrinsicLuminosity,stellarAppearance,activityEmphasis,distantStellarTreatment,activityBudget,distanceAppearance,activityDecay} from './stellar-activity.js';
+import {createStellarScheduler,activityDistance,ambientScintillation,projectedDensity} from './stellar-scheduler.js';
 import * as THREE from 'three';
 import {novaAlpha} from './stellar-nova.js';
 import {prominence,prominenceIndex,displayThreads} from './engine.js';
@@ -64,41 +65,56 @@ export function updateSpatialLabels(cache,camera,height,dt=1/60){
 }
 export function disposeAtlasScene(cache){for(const node of cache.renderedSparks.values()){cache.scene.remove(node.sphere,node.hit,node.sprite);node.sphere.material.dispose();node.sprite.material.dispose();node.label.element.remove();}for(const entry of cache.constellations.values())entry.element.remove();cache.scene.remove(cache.line);cache.line.geometry.dispose();cache.line.material.dispose();cache.sphere.dispose();cache.hitSphere.dispose();cache.hitMaterial.dispose();cache.glow.dispose();cache.ink.dispose();for(const sprite of cache.novaSprites){cache.scene.remove(sprite);sprite.material.dispose();}cache.nova.dispose();cache.novaSprites.length=0;cache.renderedSparks.clear();cache.constellations.clear();}
 
-// Update only alongside an actual scene draw; established stars never request RAF.
+// One viewport scheduler. Projection and neighborhood work are reused while the
+// camera is stationary. Ambient-only drawing wakes at 20 Hz, not a polling RAF.
 export function updateStellarAppearance(cache,camera,height,sceneScale=1,now=Date.now()){
- camera.updateMatrixWorld();const width=cache.host.clientWidth,cells=new Map(),frames=[],candidates=[];let nextAt=null,animating=false;
- for(const node of cache.renderedSparks.values()){
-  const view=cache.view.copy(node.sphere.position).applyMatrix4(camera.matrixWorldInverse),depth=-view.z,distance=view.length(),point=cache.projected.copy(node.sphere.position).project(camera),visible=depth>0&&Math.abs(point.x)<1.1&&Math.abs(point.y)<1.1;
-  const cell=`${Math.floor((point.x+1)*width/2/STELLAR.densityCellPx)}:${Math.floor((1-point.y)*height/2/STELLAR.densityCellPx)}`;
-  if(visible)cells.set(cell,(cells.get(cell)||0)+1);
-  const event=visible&&node.stellar.bright?currentStellarActivity(node.sphere.userData.spark,now):null;
-  const falloff=event?distanceAppearance({distance,depth,height,fov:camera.fov,worldRadius:node.stellar.appearance.radius,sceneScale}).visibility:0;
-  const signal=event&&falloff>.001?(node.activitySampler??=createActivitySampler())({id:activityPhaseId(node.sphere.userData.spark,event),at:event.at,initial:event.initial,now,reducedMotion:!!cache.props.reducedMotion}):null;
-  if(signal){const wake=Math.min(signal.nextAt??Infinity,now+STELLAR.activityRefreshMs);nextAt=nextAt===null?wake:Math.min(nextAt,wake);const strength=activityEmphasis(signal,cache.props.reducedMotion);candidates.push({id:node.label.id,x:(point.x+1)*width/2,y:(1-point.y)*height/2,visible,selected:node.stellar.chosen,strength:strength*falloff});}
-  frames.push({node,depth,distance,cell,visible,signal});
+ camera.updateMatrixWorld();const config=cache.props.stellarConfig||STELLAR,width=cache.host.clientWidth,reducedMotion=!!cache.props.reducedMotion;
+ if(cache.schedulerConfig!==config){cache.activityScheduler=createStellarScheduler(config);cache.schedulerConfig=config;}
+ const signature=[...camera.matrixWorld.elements,...camera.projectionMatrix.elements,width,height,sceneScale].join(',');
+ let projection=cache.stellarProjection;
+ if(!projection||projection.signature!==signature||projection.props!==cache.props){
+  const frames=[],all=[],cells=new Map();
+  for(const node of cache.renderedSparks.values()){
+   const view=cache.view.copy(node.sphere.position).applyMatrix4(camera.matrixWorldInverse),depth=-view.z,distance=view.length(),point=cache.projected.copy(node.sphere.position).project(camera),visible=depth>0&&point.z>=-1&&point.z<=1&&Math.abs(point.x)<1&&Math.abs(point.y)<1;
+   const x=(point.x+1)*width/2,y=(1-point.y)*height/2,cell=`${Math.floor(x/STELLAR.densityCellPx)}:${Math.floor(y/STELLAR.densityCellPx)}`;
+   if(visible){cells.set(cell,(cells.get(cell)||0)+1);all.push({id:node.label.id,x,y,visible});}
+   frames.push({node,depth,distance,cell,visible,x,y});
+  }
+  projection={signature,props:cache.props,frames,cells,density:projectedDensity(all,config.localHaloSeparationPx,config.densityMaximum)};cache.stellarProjection=projection;
  }
- const budget=activityBudget(candidates);let novaCount=0;
- for(const {node,depth,distance,cell,visible,signal} of frames){
-  const {appearance,chosen,bright,dark,intrinsic}=node.stellar;
-  const state=stellarAppearance({distance,depth,height,fov:camera.fov,worldRadius:appearance.radius,sceneScale,intrinsic,dark,selected:chosen,bright,density:cells.get(cell)||1,ambient:appearance.glowVisible,ambientWorldRadius:appearance.glowScale/2,activity:activityEmphasis(signal,cache.props.reducedMotion)*(budget.get(node.label.id)||0)});
-  if(signal?.animating&&(budget.get(node.label.id)||0)>0)animating=true;
-  node.sphere.scale.setScalar(state.coreWorldRadius);node.sphere.material.opacity=state.coreOpacity;
+ const {frames,cells,density}=projection,candidates=[];
+ for(const {node,distance,visible,x,y} of frames){
+  const event=currentStellarActivity(node.sphere.userData.spark,now);
+  if(event)candidates.push({id:node.label.id,eventId:activityPhaseId(node.sphere.userData.spark,event),at:event.at,initial:event.initial,type:event.type,distance,sceneScale,x,y,visible:visible&&node.stellar.bright,selected:node.stellar.chosen});
+ }
+ const scheduled=cache.activityScheduler.update(candidates,now,{reducedMotion,density,reservedHalos:frames.filter(f=>f.visible&&f.node.stellar.chosen).map(f=>({x:f.x,y:f.y}))});
+ cache.stellarDiagnostic=scheduled;
+ let nextAt=scheduled.nextAt,animating=scheduled.animating,novaCount=0,ambientVisible=false;
+ for(const {node,depth,distance,cell,visible} of frames){
+  const {appearance,chosen,bright,dark,intrinsic}=node.stellar,signal=scheduled.signals.get(node.label.id),distanceState=activityDistance(distance,sceneScale,config),localDensity=density.get(node.label.id)||1;
+  const pulse=signal?(reducedMotion?(signal.staticHalo?signal.strength*config.reducedMotionEmphasis:0):signal.pulse):0;
+  const emphasis=signal?(reducedMotion?signal.strength*config.reducedMotionEmphasis:activityEmphasis(signal,false,config)):0;
+  const activity=chosen?0:emphasis*(signal?.intensity||0)*(signal?.densityScale||0);
+  const state=stellarAppearance({distance,depth,height,fov:camera.fov,worldRadius:appearance.radius,sceneScale,intrinsic,dark,selected:chosen,bright,density:cells.get(cell)||1,ambient:appearance.glowVisible,ambientWorldRadius:appearance.glowScale/2,activity,activityHalo:chosen?0:emphasis*(signal?.densityScale||0),activityHaloScale:distanceState.halo*(!signal?.animating&&!signal?.staticHalo?0:1)},config);
+  const ambient=visible&&bright?ambientScintillation(node.label.id,now,{dark,reducedMotion,selected:chosen,meaningful:signal?.strength||0,distance,sceneScale,density:localDensity},config):0;
+  if(visible&&bright&&dark&&!chosen&&!reducedMotion&&config.ambientEnabled&&config.ambientVariation>0&&distanceState.ambient>0&&(signal?.strength||0)<.95)ambientVisible=true;
+  node.sphere.scale.setScalar(state.coreWorldRadius);node.sphere.material.opacity=Math.max(0,Math.min(1,state.coreOpacity*(1+ambient)));
   node.sprite.material.map=dark?cache.glow:cache.ink;node.sprite.material.color.setHex(dark&&chosen?0xfff4df:0xffffff);
   node.sprite.visible=visible&&state.haloOpacity>.001;node.sprite.scale.setScalar(state.haloWorldDiameter);node.sprite.material.opacity=state.haloOpacity;
-  const pulse=signal?(cache.props.reducedMotion?signal.strength:signal.pulse)*(budget.get(node.label.id)||0):0;
-  if(visible&&bright&&pulse>0){
-   const distant=distantStellarTreatment(distance,sceneScale),visibility=distanceAppearance({distance,depth,height,fov:camera.fov,worldRadius:appearance.radius,sceneScale}).visibility;
-   const novaOpacity=STELLAR.novaOpacity*pulse*distant.nova*Math.sqrt(visibility);
+  if(visible&&bright&&!chosen&&pulse>0){
+   const distant=distantStellarTreatment(distance,sceneScale,config),visibility=distanceAppearance({distance,depth,height,fov:camera.fov,worldRadius:appearance.radius,sceneScale},config).visibility;
+   const novaOpacity=config.novaOpacity*pulse*distant.nova*Math.sqrt(visibility)*(signal?.intensity||0)*(signal?.densityScale||0);
    if(novaOpacity>.001){
-   let sprite=cache.novaSprites[novaCount];if(!sprite){sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:cache.nova,transparent:true,depthWrite:false}));cache.novaSprites.push(sprite);cache.scene.add(sprite);}
-   const pixelsPerWorld=height/(2*Math.tan(camera.fov*Math.PI/360)*depth),radius=STELLAR.novaRadiusPx*(.65+.35*Math.sqrt(visibility));
-   sprite.position.copy(node.sphere.position);sprite.scale.setScalar(2*radius/pixelsPerWorld);sprite.material.color.setHex(dark?0xf2f3f5:0x17191b);sprite.material.opacity=novaOpacity;sprite.visible=true;sprite.userData.sparkId=node.label.id;novaCount++;
+    let sprite=cache.novaSprites[novaCount];if(!sprite){sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:cache.nova,transparent:true,depthWrite:false}));cache.novaSprites.push(sprite);cache.scene.add(sprite);}
+    const pixelsPerWorld=height/(2*Math.tan(camera.fov*Math.PI/360)*depth),radius=config.novaRadiusPx*(.65+.35*Math.sqrt(visibility));
+    sprite.position.copy(node.sphere.position);sprite.scale.setScalar(2*radius/pixelsPerWorld);sprite.material.color.setHex(dark?0xf2f3f5:0x17191b);sprite.material.opacity=novaOpacity;sprite.visible=true;sprite.userData.sparkId=node.label.id;novaCount++;
    }
   }
  }
  for(let index=novaCount;index<cache.novaSprites.length;index++)cache.novaSprites[index].visible=false;
  const threadActivity=updateThreadIllumination(cache,camera,height,sceneScale,now,cells);animating=animating||threadActivity.animating;
  if(threadActivity.nextAt!==null)nextAt=nextAt===null?threadActivity.nextAt:Math.min(nextAt,threadActivity.nextAt);
+ if(ambientVisible)nextAt=Math.min(nextAt??Infinity,now+config.ambientFrameMs);
  return {animating,nextAt};
 }
 function updateThreadIllumination(cache,camera,height,sceneScale,now,cells){

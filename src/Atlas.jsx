@@ -310,7 +310,7 @@ const Atlas = forwardRef(function Atlas(
       return props.active&&(!!r.destination||moved||r.labelsPending||r.activityAnimating);
     });
     r.invalidate=()=>{r.dirty=true;r.labelsPending=true;if(latest.current.active&&!document.hidden)loop.wake();};
-    r.suspendActivity=()=>{loop.pause();activityWake.pause();r.activityAnimating=false;};
+    r.suspendActivity=()=>{r.content.activityScheduler?.suspend();loop.pause();activityWake.pause();r.activityAnimating=false;};
     const onControlsChange=()=>r.invalidate();
     const onVisibility=()=>{if(document.hidden)r.suspendActivity();else r.invalidate();};
     controls.addEventListener('change',onControlsChange);

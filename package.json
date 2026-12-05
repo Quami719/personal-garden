@@ -18,7 +18,10 @@
     "prepare:ios": "node scripts/prepare-ios.mjs",
     "test:production": "playwright test --config playwright.production.config.js",
     "prepare:branding": "node scripts/prepare-branding.mjs",
-    "prebuild": "node scripts/prepare-branding.mjs"
+    "prebuild": "node scripts/prepare-branding.mjs",
+    "test:stellar": "playwright test --config playwright.adaptive.config.js",
+    "verify:stellar-scheduling": "node scripts/verify-stellar-scheduling.mjs",
+    "build:stellar-review": "node scripts/build-stellar-activity-review.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",

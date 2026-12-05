@@ -1,0 +1,51 @@
+{
+  "scope": "390×844 touch viewport, DPR 2, desktop Chromium. Browser emulation, not physical-phone testing, GPU timing or battery evidence.",
+  "reports": [
+    {
+      "theme": "dark",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 6,
+          "peak": 3,
+          "elapsedSeconds": 10.3996,
+          "eventsPerMinute": 34.61671602753952,
+          "cpuFrameP50Ms": 0.8999999761581421,
+          "cpuFrameP95Ms": 1.600000023841858
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 3,
+          "peak": 1,
+          "elapsedSeconds": 10.3996,
+          "eventsPerMinute": 17.30835801376976,
+          "cpuFrameP50Ms": 0.8000000715255737,
+          "cpuFrameP95Ms": 1.600000023841858
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "stats": [
+        {
+          "name": "Previous 28-second schedule",
+          "events": 6,
+          "peak": 3,
+          "elapsedSeconds": 10.382899999999998,
+          "eventsPerMinute": 34.672394032495745,
+          "cpuFrameP50Ms": 0.7000000476837158,
+          "cpuFrameP95Ms": 1.4000000953674316
+        },
+        {
+          "name": "Adaptive schedule",
+          "events": 3,
+          "peak": 1,
+          "elapsedSeconds": 10.382899999999998,
+          "eventsPerMinute": 17.336197016247873,
+          "cpuFrameP50Ms": 0.5,
+          "cpuFrameP95Ms": 1.100000023841858
+        }
+      ]
+    }
+  ]
+}

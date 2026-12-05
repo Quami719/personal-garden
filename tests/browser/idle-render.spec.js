@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
-test('settled Garden stops GPU drawing and wakes for navigation, view return and resize',async({page})=>{
+test('static reduced-motion Atlas stops GPU drawing and wakes for navigation, view return and resize',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
  await page.addInitScript(()=>{window.__atlasDraws=0;for(const name of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const original=WebGL2RenderingContext.prototype[name];WebGL2RenderingContext.prototype[name]=function(...args){window.__atlasDraws++;return original.apply(this,args);};}});
  await page.goto('/');await page.locator(".atlas-canvas canvas").waitFor();
  // This case verifies established stars. The bundled demo now deliberately
