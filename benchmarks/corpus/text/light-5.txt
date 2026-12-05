@@ -1,0 +1,1 @@
+Make the box light enough to carry; its weight matters more than illumination.

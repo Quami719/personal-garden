@@ -293,7 +293,8 @@ small,
   gap: 7px;
   align-items: center;
 }
-.keep-button {
+.chart-button {
+  padding: 10px;
   margin-left: 8px;
 }
 .app main {
@@ -301,34 +302,34 @@ small,
   inset: 94px 0 53px;
   overflow: hidden;
 }
-.garden-canvas {
+.atlas-canvas {
   position: absolute;
   inset: 0;
   transition: right 0.35s;
   touch-action: none;
 }
-.garden-canvas canvas {
+.atlas-canvas canvas {
   display: block;
   cursor: grab;
   touch-action: none;
 }
-.has-detail .garden-canvas {
+.has-detail .atlas-canvas {
   right: 380px;
 }
-.garden-intro {
+.atlas-intro {
   position: absolute;
   left: 48px;
   top: 43px;
   pointer-events: none;
   max-width: 400px;
 }
-.garden-intro button {
+.atlas-intro button {
   pointer-events: auto;
 }
-.garden-intro .eyebrow {
+.atlas-intro .eyebrow {
   margin-bottom: 15px;
 }
-.garden-intro h1 {
+.atlas-intro h1 {
   font-size: clamp(2rem, 3.4vw, 3.65rem);
   line-height: 1.12;
   margin: 0 0 16px;
@@ -349,7 +350,7 @@ small,
   margin-top: 14px;
   color: var(--muted);
 }
-.garden-search {
+.atlas-search {
   position: absolute;
   right: 46px;
   top: 43px;
@@ -359,15 +360,15 @@ small,
   gap: 9px;
   color: var(--dim);
 }
-.garden-search input {
+.atlas-search input {
   border: 0;
   padding: 8px 0;
   font-size: 0.875rem;
 }
-.garden-search input:focus {
+.atlas-search input:focus {
   outline: none;
 }
-.has-detail .garden-search {
+.has-detail .atlas-search {
   right: 410px;
   width: 220px;
 }
@@ -397,7 +398,7 @@ small,
 .search-results p {
   margin: 0 0 8px;
 }
-.cluster-label {
+.constellation-label {
   position: absolute;
   left: 0;
   top: 0;
@@ -410,11 +411,11 @@ small,
   border-radius: 4px;
   z-index: 2;
 }
-.cluster-label:hover {
+.constellation-label:hover {
   color: var(--text);
   background: var(--raised);
 }
-.node-label {
+.spark-label {
   position: absolute;
   left: 0;
   top: 0;
@@ -460,7 +461,7 @@ small,
   background: var(--bg);
   z-index: 10;
 }
-.garden-meta {
+.collection-meta {
   display: flex;
   gap: 9px;
   align-items: center;
@@ -498,7 +499,7 @@ small,
   color: var(--muted);
   border-bottom: 1px solid var(--line);
 }
-.gallery-content {
+.garden-content {
   position: absolute;
   inset: 0;
   overflow-y: auto;
@@ -506,23 +507,23 @@ small,
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
 }
-.has-detail .gallery-content {
+.has-detail .garden-content {
   right: 380px;
   padding: 42px 36px;
 }
-.gallery-heading h1 {
+.garden-heading h1 {
   font-size: 3.4rem;
   line-height: 1.1;
   max-width: 900px;
   margin: 16px 0;
 }
-.gallery-heading > .subtle {
+.garden-heading > .subtle {
   font-size: 0.875rem;
 }
-.gallery-heading .text-button {
+.garden-heading .text-button {
   margin-left: 18px;
 }
-.gallery-controls {
+.garden-controls {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -829,7 +830,7 @@ small,
 .confirm-delete button + button {
   margin-left: 15px;
 }
-.empty-garden {
+.empty-atlas {
   position: absolute;
   left: 50%;
   top: 55%;
@@ -838,16 +839,16 @@ small,
   width: 90%;
   max-width: 500px;
 }
-.empty-garden > svg {
+.empty-atlas > svg {
   color: var(--dim);
   margin-bottom: 22px;
 }
-.empty-garden h2 {
+.empty-atlas h2 {
   font-size: 2.5rem;
   letter-spacing: -0.04em;
   line-height: 1.15;
 }
-.empty-garden p {
+.empty-atlas p {
   font-size: 0.875rem;
   color: var(--muted);
 }
@@ -1056,10 +1057,10 @@ select option {
     transform: none;
   }
 }
-.transforming.garden .garden-canvas {
+.transforming.garden .atlas-canvas {
   animation: panel-in 0.6s ease-out;
 }
-.transforming.gallery .garden-canvas {
+.transforming.gallery .atlas-canvas {
   opacity: 0;
 }
 @media (min-width: 1700px) {
@@ -1074,10 +1075,10 @@ select option {
   .topbar {
     padding: 0 28px;
   }
-  .garden-intro {
+  .atlas-intro {
     left: 32px;
   }
-  .garden-intro h1 {
+  .atlas-intro h1 {
     font-size: 2.7rem;
   }
   .footer {
@@ -1086,7 +1087,7 @@ select option {
   .navigation-hint {
     display: none;
   }
-  .gallery-content {
+  .garden-content {
     padding: 40px 32px;
   }
   .masonry {
@@ -1095,22 +1096,22 @@ select option {
   .has-detail .masonry {
     column-count: 2;
   }
-  .has-detail .garden-search,
+  .has-detail .atlas-search,
   .has-detail .search-results {
     display: none;
   }
-  .has-detail .garden-intro {
+  .has-detail .atlas-intro {
     max-width: 230px;
   }
-  .has-detail .garden-intro h1 {
+  .has-detail .atlas-intro h1 {
     font-size: 2rem;
   }
-  .gallery-controls {
+  .garden-controls {
     align-items: flex-start;
     flex-direction: column;
     gap: 16px;
   }
-  .garden-search {
+  .atlas-search {
     right: 30px;
   }
   .brand-sub {
@@ -1119,7 +1120,7 @@ select option {
   .brand {
     font-size: 0.875rem;
   }
-  .keep-button {
+  .chart-button {
     font-size: 0.8125rem;
   }
   .view-switch button {
@@ -1144,11 +1145,11 @@ select option {
   .header-actions {
     gap: 0;
   }
-  .keep-button {
+  .chart-button {
     padding: 9px 11px;
     margin-left: 4px;
   }
-  .keep-button > span {
+  .chart-button > span {
     display: none;
   }
   .view-switch {
@@ -1167,23 +1168,23 @@ select option {
   .example-label > span {
     font-size: 0.6875rem;
   }
-  .garden-meta {
+  .collection-meta {
     font-size: 0.6875rem;
     gap: 5px;
   }
-  .garden-meta > .meta-separator:last-of-type,
-  .garden-meta > span:last-child {
+  .collection-meta > .meta-separator:last-of-type,
+  .collection-meta > span:last-child {
     display: none;
   }
-  .garden-intro {
+  .atlas-intro {
     top: 30px;
     left: 26px;
     max-width: 320px;
   }
-  .garden-intro h1 {
+  .atlas-intro h1 {
     font-size: 2.6rem;
   }
-  .garden-search {
+  .atlas-search {
     top: auto;
     bottom: 25px;
     right: 24px;
@@ -1197,17 +1198,17 @@ select option {
   .graph-tools {
     left: 22px;
   }
-  .has-detail .garden-canvas {
+  .has-detail .atlas-canvas {
     right: 0;
   }
-  .has-detail .gallery-content {
+  .has-detail .garden-content {
     right: 0;
   }
   .detail-panel {
     width: 365px;
     box-shadow: -20px 0 60px #0005;
   }
-  .has-detail .garden-intro {
+  .has-detail .atlas-intro {
     display: none;
   }
   .masonry {
@@ -1216,19 +1217,19 @@ select option {
   .has-detail .masonry {
     column-count: 2;
   }
-  .gallery-heading h1 {
+  .garden-heading h1 {
     font-size: 2.8rem;
   }
-  .gallery-content {
+  .garden-content {
     padding: 38px 25px;
   }
-  .has-detail .gallery-content {
+  .has-detail .garden-content {
     padding: 38px 25px;
   }
   .theme-toggle {
     display: none;
   }
-  .gallery-controls {
+  .garden-controls {
     margin-top: 24px;
   }
   .card-copy {
@@ -1273,7 +1274,7 @@ select option {
   .header-actions .icon-button {
     width: 34px;
   }
-  .keep-button {
+  .chart-button {
     min-height: 36px;
     padding: 8px;
   }
@@ -1282,28 +1283,28 @@ select option {
     padding: 0 16px;
     gap: 10px;
   }
-  .garden-intro {
+  .atlas-intro {
     top: 28px;
     left: 23px;
     max-width: 280px;
   }
-  .garden-intro .eyebrow {
+  .atlas-intro .eyebrow {
     font-size: 0.625rem;
     margin-bottom: 12px;
   }
-  .garden-intro h1 {
+  .atlas-intro h1 {
     font-size: 2.45rem;
   }
   .intro-caption {
     font-size: 0.8125rem;
     max-width: 230px;
   }
-  .garden-search {
+  .atlas-search {
     width: 200px;
     right: 18px;
     bottom: 24px;
   }
-  .garden-search input {
+  .atlas-search input {
     font-size: 0.75rem;
   }
   .graph-tools {
@@ -1318,15 +1319,15 @@ select option {
   .graph-tools svg {
     width: 15px;
   }
-  .cluster-label {
+  .constellation-label {
     font-size: 0.6875rem;
     padding: 10px 7px;
   }
-  .node-label {
+  .spark-label {
     font-size: 0.6875rem;
     max-width: 160px;
   }
-  .garden-meta {
+  .collection-meta {
     gap: 6px;
     font-size: 0.625rem;
   }
@@ -1351,23 +1352,23 @@ select option {
   .detail-scroll h2 {
     font-size: 2rem;
   }
-  .gallery-content,
-  .has-detail .gallery-content {
+  .garden-content,
+  .has-detail .garden-content {
     padding: 32px 18px;
   }
-  .gallery-heading h1 {
+  .garden-heading h1 {
     font-size: 2.6rem;
     margin-top: 12px;
   }
-  .gallery-heading .subtle {
+  .garden-heading .subtle {
     font-size: 0.8125rem;
   }
-  .gallery-heading .text-button {
+  .garden-heading .text-button {
     display: block;
     width: fit-content;
     margin: 12px 0 0;
   }
-  .gallery-heading .eyebrow {
+  .garden-heading .eyebrow {
     font-size: 0.625rem;
   }
   .filter-tabs {
@@ -1439,13 +1440,13 @@ select option {
   .settings-section .button-row > button {
     width: 100%;
   }
-  .empty-garden {
+  .empty-atlas {
     top: 61%;
   }
-  .empty-garden h2 {
+  .empty-atlas h2 {
     font-size: 2rem;
   }
-  .empty-garden > svg {
+  .empty-atlas > svg {
     width: 38px;
     margin-bottom: 10px;
   }
@@ -1474,44 +1475,196 @@ select option {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-
 @media (min-width: 521px) and (max-width: 850px) {
-  .garden-intro {
+  .atlas-intro {
     max-width: 420px;
   }
-  .garden-intro h1 {
+  .atlas-intro h1 {
     font-size: 2.1rem;
   }
   .intro-caption {
     max-width: 350px;
   }
 }
-
 @media (max-width: 520px) {
-  .garden-intro {
+  .atlas-intro {
     max-width: calc(100% - 44px);
   }
-  .garden-intro h1 {
+  .atlas-intro h1 {
     font-size: 2rem;
   }
   .intro-caption {
     max-width: 280px;
   }
 }
-
 .graph-tools .icon-button.on {
   background: var(--raised);
   color: var(--text);
   border-color: var(--muted);
 }
 @media (max-width: 520px) {
-  .garden-search {
+  .atlas-search {
     width: 173px;
   }
-  .garden-search input {
+  .atlas-search input {
     font-size: 0.6875rem;
   }
   .graph-tools {
     gap: 5px;
   }
 }
+/* Refinements retain the original type, colors and navigation. */
+.atlas-intro {
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    visibility 0.5s;
+}
+.atlas-intro.quiet {
+  opacity: 0;
+  transform: translateY(-12px);
+  visibility: hidden;
+}
+.masonry.packed {
+  position: relative;
+  column-count: unset;
+  width: 100%;
+}
+.packed .content-card {
+  position: absolute;
+  margin: 0;
+  overflow: visible;
+}
+.packed .content-card img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border-radius: 4px 4px 0 0;
+}
+.packed .content-card .card-copy {
+  padding: 22px;
+}
+.packed .content-card h2 {
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.packed.weighted .content-card[data-tier="3"] .card-copy {
+  padding: 28px;
+}
+.packed.weighted .content-card[data-tier="4"] .card-copy {
+  padding: 32px;
+}
+.packed.weighted .content-card[data-tier="3"] h2 {
+  font-size: 1.8rem;
+}
+.packed.weighted .content-card[data-tier="4"] h2 {
+  font-size: 2.25rem;
+}
+.packed.weighted .content-card[data-tier="3"] p {
+  -webkit-line-clamp: 8;
+}
+.packed.weighted .content-card[data-tier="4"] p {
+  -webkit-line-clamp: 11;
+}
+.card-weight {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 18px;
+}
+.detail-image {
+  object-fit: contain;
+}
+.model-indicator {
+  position: absolute;
+  bottom: 18px;
+  right: 24px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  max-width: 240px;
+  background: var(--bg);
+  padding: 8px 12px;
+  border-radius: 4px;
+  z-index: 9;
+}
+.model-indicator button {
+  text-decoration: underline;
+  margin-left: 8px;
+}
+@media (max-width: 520px) {
+  .packed .content-card .card-copy {
+    padding: 16px 13px;
+  }
+  .packed .content-card h2 {
+    font-size: 1.15rem;
+  }
+  .packed.weighted .content-card[data-tier="3"] .card-copy,
+  .packed.weighted .content-card[data-tier="4"] .card-copy {
+    padding: 22px;
+  }
+  .packed.weighted .content-card[data-tier="3"] h2,
+  .packed.weighted .content-card[data-tier="4"] h2 {
+    font-size: 1.65rem;
+  }
+  .model-indicator {
+    bottom: 65px;
+    right: 18px;
+  }
+}
+
+.chart-status {
+  display: block;
+  margin-top: 10px;
+}
+
+.packed.weighted .content-card[data-tier="1"] p {
+  -webkit-line-clamp: 3;
+}
+.packed.weighted .content-card[data-tier="2"] p {
+  -webkit-line-clamp: 6;
+}
+
+.recovery-row { display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:.75rem;color:var(--muted);padding:12px 0;border-top:1px solid var(--line); }
+.recovery-row .text-button { flex-shrink:0;font-size:.75rem; }
+.preservation-subheading { margin-top:28px; }
+.loading .settings-section { text-align:left;max-width:560px;width:100%; }
+.loading { min-height:100dvh;height:auto; }
+
+/* Spatial labels stay attached to world anchors; perspective is applied per frame. */
+.constellation-label,.spark-label { transform-origin:center; will-change:transform,opacity; transition:none; }
+.constellation-label { font-size:13px; border-radius:0; background:none; }
+.constellation-label:hover { background:none; }
+.spark-label { font-size:12px; }
+@media(max-width:520px){.constellation-label{font-size:13px}.spark-label{font-size:12px}}
+
+/* The constellation is present immediately beneath collapsing gallery cards. */
+.transforming.garden .atlas-canvas{animation:none}
+
+.atlas-canvas[aria-hidden="true"] .constellation-label,.atlas-canvas[aria-hidden="true"] .spark-label{visibility:hidden!important;pointer-events:none!important}
+
+.modal-heading.titleless { float: right; margin-left: 12px; margin-bottom: 0; }
+
+.chart-feature-name { font-size: 1.14em; font-weight: 600; color: var(--text); }
+
+.chart-button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; flex: 0 0 44px; aspect-ratio: 1; }
+
+.spark-context { margin: 24px 0 28px; }
+.spark-context label { display: block; font-size: .875rem; margin-bottom: 10px; color: var(--muted); }
+.spark-context textarea { width: 100%; min-height: 92px; resize: vertical; padding: 10px 12px; font-size: .875rem; line-height: 1.6; background: transparent; }
+.context-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.context-error { margin-top: 8px; }
+
+/* Visibility lives in details and scoped management, never on graph nodes. */
+.spark-privacy{margin:12px 0}
+.privacy-toggle{display:grid;grid-template-columns:19px 54px;align-items:center;gap:8px;width:97px;min-width:97px;height:44px;padding:4px 8px;background:transparent;color:var(--text);border:0;font:inherit;cursor:pointer}
+.detail-top-actions{display:flex;align-items:center;gap:8px}.spark-visibility{flex:0 0 97px}.privacy-toggle svg{display:block;width:19px;height:19px}.privacy-toggle>span{display:block;width:54px;text-align:left;white-space:nowrap}.privacy-permissions summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-size:13px}
+.privacy-permissions .fine{margin:4px 0 14px}.privacy-selection{max-height:240px;overflow:auto;margin:12px 0;border-block:1px solid var(--line);padding:8px 0}
+.privacy-selection .checkbox{min-height:44px;align-items:center;gap:10px}.privacy-selection .checkbox span{overflow-wrap:anywhere}
+.privacy-selection-actions{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0}.privacy-target{border:0;padding:8px 0;margin:10px 0}.privacy-target legend{font-size:13px}.privacy-target .checkbox{display:inline-flex;min-height:44px;margin-right:22px}
+.privacy-select-label{display:grid;gap:6px;font-size:13px;margin:8px 0 16px}.privacy-select-label select{width:100%;min-height:44px;background:var(--raised);color:var(--text);border:1px solid var(--line);padding:8px}
+.bulk-privacy .primary{margin-top:16px}.bulk-privacy button:focus-visible,.spark-privacy button:focus-visible,.privacy-permissions summary:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.garden-privacy-action{margin:8px 0}.constellation-privacy-action{position:absolute;left:32px;top:290px;z-index:3;max-width:230px;text-align:left}
+@media(max-width:640px){.constellation-privacy-action{top:230px;left:20px;max-width:180px}.privacy-selection{max-height:200px}.privacy-selection-actions{gap:12px}.privacy-target .checkbox{margin-right:14px}}
+
+.spark-privacy .checkbox{min-height:44px;align-items:center;margin:6px 0}.bulk-privacy .text-button,.privacy-selection-actions .text-button{min-height:44px}

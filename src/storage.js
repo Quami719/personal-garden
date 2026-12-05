@@ -1,40 +1,25 @@
-let connection;
-function db() {
-  if (!connection)
-    connection = new Promise((resolve, reject) => {
-      const request = indexedDB.open("personal-garden", 1);
-      request.onupgradeneeded = () =>
-        request.result.createObjectStore("garden");
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => {
-        connection = null;
-        reject(request.error);
-      };
-      request.onblocked = () => {
-        connection = null;
-        reject(new Error("Close other Garden tabs to finish opening storage."));
-      };
-    });
-  return connection;
+import {hasLegacyNativeHost,blockedLegacyNativeStorage} from './legacy/native-host-v1.js';
+import { createCollectionStorage } from './preservation.js';
+import {createNativeStorage} from './native-storage.js';
+export const nativeStorage = !!globalThis.window?.webkit?.messageHandlers?.lumariStorage;
+const legacyHost=!nativeStorage&&hasLegacyNativeHost(globalThis.window);
+const storage = legacyHost?blockedLegacyNativeStorage():nativeStorage?createNativeStorage(window.webkit.messageHandlers.lumariStorage):createCollectionStorage();
+export const readCollection = () => storage.read();
+export const writeCollection = (value, options) => storage.write(value, options);
+export const listRecovery = () => storage.list();
+export const restoreRecovery = (id, options) => storage.restore(id, options);
+export const storageSettings = (key, value) => storage.setting(key, value);
+export const chartReceipt = (id) => storage.receipt(id);
+export async function storageDetails() {
+  if(legacyHost)return storage.read();
+  if(nativeStorage)return {native:true,persistent:true,recovery:await storage.list()};
+  const estimate = await navigator.storage?.estimate?.();
+  const persistent = await navigator.storage?.persisted?.();
+  return { ...estimate, persistent: persistent ?? null, recovery: await storage.list() };
 }
-export async function readGarden() {
-  const store = await db();
-  return new Promise((resolve, reject) => {
-    const r = store.transaction("garden").objectStore("garden").get("current");
-    r.onsuccess = () => resolve(r.result);
-    r.onerror = () => reject(r.error);
-  });
-}
-export async function writeGarden(value) {
-  const store = await db();
-  return new Promise((resolve, reject) => {
-    const tx = store.transaction("garden", "readwrite");
-    tx.objectStore("garden").put(value, "current");
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () =>
-      reject(tx.error || new Error("Storage transaction was interrupted."));
-  });
+export async function requestPersistentStorage() {
+  if(nativeStorage)return true;
+  return navigator.storage?.persist ? navigator.storage.persist() : null;
 }
 export function readImage(file) {
   return new Promise((resolve, reject) => {

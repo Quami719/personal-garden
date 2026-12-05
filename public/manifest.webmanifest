@@ -1,6 +1,6 @@
 {
-  "name": "Personal Garden",
-  "short_name": "Garden",
+  "name": "Lumari",
+  "short_name": "Lumari",
   "description": "Your local-first constellation of collected ideas.",
   "start_url": "./",
   "scope": "./",
@@ -9,9 +9,15 @@
   "theme_color": "#0b0c0e",
   "icons": [
     {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./branding/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./branding/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]

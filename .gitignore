@@ -5,3 +5,37 @@ dist/
 .env*
 test-results/
 playwright-report/
+
+/test-results/
+/playwright-report/
+/.test-data/
+
+extension/dist/
+
+native/ios/Web/
+native/ios/SafariResources/
+native/ios/*.xcodeproj/
+native/ios/*-Info.plist
+native/ios/*.entitlements
+
+__pycache__/
+*.pyc
+
+native/ios/*.xcresult/
+native/ios/toolchain.txt
+native/ios/simulator-selection.json
+
+# Owner-specific evidence remains local; synthetic corpus and test sources are versioned.
+/benchmarks/results/
+/benchmarks/source-snapshots/
+# One-off review tools reference owner workspace paths and are not application tooling.
+/scripts/build-stellar-review.mjs
+/scripts/capture-editorial-review.mjs
+/scripts/capture-gallery-correction.mjs
+/scripts/capture-garden-correction.mjs
+/scripts/capture-spatial-review.mjs
+/scripts/prepare-spatial-baseline.mjs
+/scripts/review-editorial-candidates.mjs
+/scripts/review-organic-placement.mjs
+/scripts/review-saved-spatial.mjs
+/scripts/summarize-design-review.mjs

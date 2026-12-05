@@ -1,0 +1,1 @@
+Saving should finish safely and recover cleanly after a sudden shutdown.

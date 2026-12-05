@@ -1,0 +1,1 @@
+Offline-capable mobile applications retain local assets and resume unfinished work.

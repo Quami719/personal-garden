@@ -1,0 +1,1 @@
+Atomic transactions prevent partial state from replacing a previously committed record.

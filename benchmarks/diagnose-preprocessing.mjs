@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {randomUUID} from 'node:crypto';
+const root=process.cwd(),runs=path.join(root,'benchmarks/results/runs'),records=[];
+for(const directory of await fs.readdir(runs)){try{records.push(JSON.parse(await fs.readFile(path.join(runs,directory,'results.json'),'utf8')));}catch{}}
+records.sort((a,b)=>b.timestamp.localeCompare(a.timestamp));const rows=[],cosine=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0)/Math.sqrt(a.reduce((n,v)=>n+v*v,0)*b.reduce((n,v)=>n+v*v,0));
+for(const key of ['clip','dino']){
+ const original=records.find(r=>r.models?.some(m=>m.key===key&&m.pixelComparisons?.length));const exported=records.find(r=>r.runtime==='Transformers.js'&&r.models.some(m=>m.key===key&&m.quantization==='fp32'&&m.status==='INFERENCE_VERIFIED'));
+ if(!original||!exported){rows.push({key,status:'NOT_TESTED'});continue;}const source=original.models.find(m=>m.key===key),model=exported.models.find(m=>m.key===key&&m.quantization==='fp32');
+ for(const pixel of source.pixelComparisons)rows.push({key,id:pixel.id,status:'MEASURED',originalRun:original.runId,exportRun:exported.runId,pixelRMSE:pixel.pixelRMSE,pixelMaxDifference:pixel.pixelMaxDifference,nativeVsJSPixelsCosine:pixel.torchNativeVsTorchJSInputCosine,samePixelsPyTorchVsONNXCosine:cosine(pixel.torchJSInputVector,model.vectors[pixel.id])});
+}
+const runId=new Date().toISOString().replace(/[:.]/g,'-')+'-preprocessing-'+randomUUID().slice(0,8),out=path.join(runs,runId);await fs.mkdir(out);await fs.writeFile(path.join(out,'results.json'),JSON.stringify({runId,timestamp:new Date().toISOString(),status:'DIAGNOSTIC_ONLY',scope:'Three photographic images per visual model; identifies a preprocessing contribution, not full-corpus equivalence or human relevance.',rows},null,2));
+await fs.writeFile(path.join(out,'comparison.csv'),['model,id,pixel_rmse,native_vs_js_input_cosine,same_input_torch_vs_onnx_cosine',...rows.map(r=>[r.key,r.id,r.pixelRMSE,r.nativeVsJSPixelsCosine,r.samePixelsPyTorchVsONNXCosine].join(','))].join('\n')+'\n');
+await fs.writeFile(path.join(out,'SUMMARY.md'),['# Preprocessing diagnostic','','Three images per visual model; not human quality or full-corpus validation.','','| Model | Image | Pixel RMSE | Native vs JS-pixel cosine | Same pixels: PyTorch vs ONNX FP32 |','|---|---|---:|---:|---:|',...rows.map(r=>`| ${r.key} | ${r.id||'unavailable'} | ${r.pixelRMSE?.toFixed(6)} | ${r.nativeVsJSPixelsCosine?.toFixed(6)} | ${r.samePixelsPyTorchVsONNXCosine?.toFixed(6)} |`)].join('\n')+'\n');console.log(out);

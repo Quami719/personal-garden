@@ -1,0 +1,23 @@
+{
+  "minilm": {
+    "identifier": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "artifact": "model.safetensors",
+    "artifactChecksum": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "license": "apache-2.0"
+  },
+  "clip": {
+    "identifier": "openai/clip-vit-base-patch32",
+    "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+    "artifact": "pytorch_model.bin",
+    "artifactChecksum": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+    "license": "MIT (upstream OpenAI repository; HF license metadata was absent)"
+  },
+  "dino": {
+    "identifier": "facebook/dinov2-small",
+    "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+    "artifact": "model.safetensors",
+    "artifactChecksum": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+    "license": "apache-2.0"
+  }
+}

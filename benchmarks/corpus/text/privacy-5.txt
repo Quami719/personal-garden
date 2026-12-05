@@ -1,0 +1,1 @@
+Upload every private note to a public server and track each visitor by default.

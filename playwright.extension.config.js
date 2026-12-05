@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests/extension-browser',outputDir:'test-results/extension-artifacts',timeout:90000,workers:1,reporter:[['list'],['json',{outputFile:'test-results/extension-results.json'}]],webServer:{command:'node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 5187 --strictPort',url:'http://127.0.0.1:5187',reuseExistingServer:!process.env.CI}});

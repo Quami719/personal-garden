@@ -1,0 +1,1 @@
+Increase the computer memory allocation so the server can hold a larger cache.

@@ -1,0 +1,22 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const output=path.resolve(process.argv.find(a=>a.startsWith('--output='))?.slice(9)||'outputs/branding-review');await fs.mkdir(output,{recursive:true});
+const uri=async name=>'data:image/'+(name.endsWith('.svg')?'svg+xml':'png')+';base64,'+(await fs.readFile(name.startsWith('default:')?'extension/dist/chromium/'+name.slice(8):'branding/icons/'+name)).toString('base64');
+const screenshots=[];
+for(const directory of await fs.readdir('test-results/browser-artifacts'))if(directory.startsWith('branding-'))for(const file of await fs.readdir(path.join('test-results/browser-artifacts',directory)))if(/^branding-.*\.png$/.test(file)){
+ const name=directory.split('-').at(-1)+'-'+file;await fs.copyFile(path.join('test-results/browser-artifacts',directory,file),path.join(output,name));screenshots.push(name);
+}
+let glyphs='';
+for(const theme of ['dark','light']){
+ glyphs+=`<div class="surface ${theme}"><h3>${theme==='dark'?'Night Sky':'Ink'} · supplied capture assets</h3>`;
+ for(const state of ['chart','chart-saved']){
+  glyphs+=`<p>${state==='chart'?'Chart / ready or queued':'Charted / confirmed persistence'}</p><div class="sizes">`;
+  for(const size of [16,20,24,32,48])glyphs+=`<figure><img alt="${state} ${size}px" width="${size}" height="${size}" src="${await uri(`${state}-${theme}-${size}.png`)}"><figcaption>${size}px</figcaption></figure>`;
+  glyphs+='</div>';
+ }
+ glyphs+='<p>Unknown browser chrome · neutral tint of supplied geometry</p><div class="sizes">';
+ for(const size of [16,32])glyphs+=`<figure><img alt="Neutral Chart default ${size}px" width="${size}" height="${size}" src="${await uri(`default:chart-${size}.png`)}"><figcaption>${size}px</figcaption></figure>`;
+ glyphs+='</div></div>';
+}
+const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumari — Ascendant Arc branding review</title><style>*{box-sizing:border-box}body{margin:0;background:#111314;color:#eee;font:16px/1.6 system-ui}main{max-width:1100px;margin:auto;padding:36px 24px}h1{font-size:36px;line-height:1.15}h2{margin-top:40px}.muted,figcaption{color:#a8aaa9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.surface{padding:24px;border:1px solid #454545;border-radius:6px}.dark{background:#101114;color:#f1dfc4}.light{background:#faf9f6;color:#252321}.sizes{display:flex;align-items:center;gap:20px;flex-wrap:wrap}figure{margin:8px 0}figcaption{font-size:12px}.light figcaption{color:#555}.screens img{max-width:100%;height:auto;border:1px solid #555}.master{width:220px;max-width:100%;height:auto}a{color:#e2d0b7}li{margin:6px 0}@media(max-width:650px){.grid{grid-template-columns:1fr}h1{font-size:29px}}</style><main><p class="muted">Lumari · incremental implementation</p><h1>Ascendant Arc & Chart</h1><p>The supplied luminous icon is preserved byte for byte. Standalone identity and capture glyphs retain the supplied geometry. The application is Lumari. Atlas is the 3D graph; Garden is the weighted 2D collection. Individual saved items are Sparks.</p><img class="master" alt="Canonical luminous Ascendant Arc application icon" src="${await uri('app-icon-512.png')}"><h2>ChartDialog states at actual CSS sizes</h2><div class="grid">${glyphs}</div><p>Queued captures retain the open lens. Charted is shown after committed receiving-app acknowledgment. Processing uses the ready mark and accessible text; no colored badges or browser toolbar animation are introduced.</p><h2>Application screenshots</h2><p>Isolated synthetic example collection, both themes and desktop/mobile viewports. Browser emulation is not a physical phone or installed Safari toolbar test. These show branding and the existing steady Atlas; the requested stellar activity feature is still in progress.</p><div class="screens">${screenshots.map(file=>`<figure><img loading="lazy" alt="${file}" src="${file}"><figcaption>${file}</figcaption></figure>`).join('')}</div><h2>Remaining verification</h2><ul><li>Apple asset compilation, signing and physical device installation.</li><li>Installed Firefox/Edge/Safari toolbar placement, contrast and native capture.</li><li>Integrated stellar activity, rediscovery, optional context and their full visual/performance matrix.</li></ul></main></html>`;
+await fs.writeFile(path.join(output,'index.html'),html);await fs.copyFile('branding/provenance.json',path.join(output,'asset-provenance.json'));console.log(path.join(output,'index.html'));

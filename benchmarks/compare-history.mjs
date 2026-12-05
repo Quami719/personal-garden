@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {randomUUID} from 'node:crypto';
+import {compareHistory} from './history.js';import {captureSourceSnapshot} from './provenance.mjs';
+const root=path.resolve('benchmarks/results/runs'),runs=[];
+for(const directory of await fs.readdir(root)){try{const run=JSON.parse(await fs.readFile(path.join(root,directory,'results.json'),'utf8'));if(run.runtime&&run.runId)runs.push(run);}catch{}}
+const runId=new Date().toISOString().replace(/[:.]/g,'-')+'-history-'+randomUUID().slice(0,8),out=path.join(root,runId);await fs.mkdir(out);
+const rows=compareHistory(runs),report={runId,timestamp:new Date().toISOString(),sourceSnapshot:await captureSourceSnapshot(process.cwd()),scope:'Recorded configuration comparison only. Same machine/browser identity, model revision/checksum/preprocessing and collection workload version are required. Timing variation/load is not controlled; a percentage change is not a statistical regression or acceptance decision. Old runs without source snapshots remain historically useful but not fully reproducible.',rows};
+await fs.writeFile(path.join(out,'results.json'),JSON.stringify(report,null,2));
+await fs.writeFile(path.join(out,'history.csv'),['run,subject,metric,value,unit,previous_run,previous_value,change_percent,status',...rows.map(r=>[r.runId,r.subject,r.metric,r.value,r.unit,r.previousRun,r.previousValue,r.changePercent,r.status].map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(','))].join('\n')+'\n');
+const newest=new Set(runs.sort((a,b)=>(b.timestamp||'').localeCompare(a.timestamp||'')).slice(0,5).map(r=>r.runId)),recent=rows.filter(r=>newest.has(r.runId));
+await fs.writeFile(path.join(out,'SUMMARY.md'),['# Historical performance observations','',report.scope,'','| Run | Subject | Metric | Value | Previous value | Change |','|---|---|---|---:|---:|---:|',...recent.map(r=>`| ${r.runId} | ${r.subject} | ${r.metric} | ${r.value.toFixed(2)} ${r.unit} | ${r.previousValue?.toFixed(2)??'unavailable'} | ${r.changePercent===null?'not comparable':r.changePercent.toFixed(1)+'%'} |`)].join('\n')+'\n');console.log(out);

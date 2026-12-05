@@ -1,0 +1,1 @@
+Local processing reduces the need to transmit private content to remote services.

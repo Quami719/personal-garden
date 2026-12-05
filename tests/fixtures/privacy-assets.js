@@ -1,0 +1,4 @@
+import {deflateSync} from 'node:zlib';
+import {pngCRC} from '../../src/privacy-assets.js';
+function chunk(type,data){const bytes=new Uint8Array(data.length+12),v=new DataView(bytes.buffer);v.setUint32(0,data.length);bytes.set(new TextEncoder().encode(type),4);bytes.set(data,8);v.setUint32(bytes.length-4,pngCRC(bytes.subarray(4,bytes.length-4)));return bytes;}
+export function syntheticPNG(secret='SYNTHETIC_GPS_DEVICE_PATH_DATE_SECRET'){const header=new Uint8Array(13),v=new DataView(header.buffer);v.setUint32(0,1);v.setUint32(4,1);header[8]=8;header[9]=6;const parts=[Uint8Array.from([137,80,78,71,13,10,26,10]),chunk('IHDR',header),chunk('tEXt',new TextEncoder().encode('Author\0'+secret)),chunk('eXIf',new TextEncoder().encode(secret)),chunk('IDAT',deflateSync(Uint8Array.from([0,80,120,160,255]))),chunk('IEND',new Uint8Array())];return Buffer.concat(parts);}
