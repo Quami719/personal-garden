@@ -6,7 +6,8 @@ import { workerSource } from "./src/offline.js";
 export default defineConfig(({mode})=>({
   define: {"import.meta.env.LUMARI_PUBLIC_HOME": JSON.stringify(mode==='pages')},
   base: "./",
-  cacheDir: "node_modules/.vite-lumari",
+  cacheDir: process.env.LUMARI_VITE_CACHE||"node_modules/.vite-lumari",
+  optimizeDeps: {include:['@huggingface/transformers']},
   plugins: [
     react(),
     {
