@@ -1,6 +1,6 @@
 # Model selection decision — 2026-12-03
 
-Decision: **MiniLM q8 + DINOv2 Small q8 are the approved optional production models**, following the owner�s explicit replacement-model approval on 2026-12-06. DINOv2 replaces CLIP for visual similarity. This is an owner-approved selection, not a claim that the earlier quantization or human-labeled retrieval gates passed. No reviewed-label export was supplied; human relevance measurements remain unavailable. MobileCLIP2 remains excluded.
+Decision: **MiniLM q8 + DINOv2 Small q8 are the approved optional production models**, following the owner’s explicit replacement-model approval on 2026-12-06. DINOv2 replaces CLIP for visual similarity. This is an owner-approved selection, not a claim that the earlier quantization or human-labeled retrieval gates passed. No reviewed-label export was supplied; human relevance measurements remain unavailable. MobileCLIP2 remains excluded.
 
 The combined pinned weight payload is 47,424,313 bytes (about 47.4 MB), down from 112,089,371 bytes for MiniLM + CLIP. This is an artifact-byte comparison, not a RAM or latency measurement. Downloads remain optional and explicit. Existing CLIP vectors remain active while DINO results are staged; complete visual collections promote atomically, and interrupted migrations resume from preserved results. Missing new weights never download silently. Model recalculation does not create Chart or Rediscovery activity.
 

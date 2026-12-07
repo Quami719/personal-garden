@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open the printed local URL, normally `http://127.0.0.1:5173/`. Preview the public introduction at `http://127.0.0.1:5173/?about=1`. The app remains available without optional model downloads. Human relevance review is prepared at `http://127.0.0.1:5173/benchmarks/review.html`; model approval stays pending until exported labels are reviewed.
+Open the printed local URL, normally `http://127.0.0.1:5173/`. Preview the public introduction at `http://127.0.0.1:5173/?about=1`. The app remains available without optional model downloads. Human relevance review is prepared at `http://127.0.0.1:5173/benchmarks/review.html`; replacement-model selection is approved; reviewed exports are still needed to measure human relevance.
 
 ```sh
 npm test

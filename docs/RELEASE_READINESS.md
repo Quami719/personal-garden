@@ -1,4 +1,4 @@
-# Lumari release readiness — 2026-12-06
+# Lumari release readiness â€” 2026-12-06
 
 ## Decisions
 

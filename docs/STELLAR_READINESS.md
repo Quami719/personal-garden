@@ -1,4 +1,4 @@
-# Current status — 2026-12-06
+# Current status â€” 2026-12-06
 
 The owner approved the final stellar appearance on 2026-12-06: 8-second fresh reference interval, 20 meaningful starts/minute scene ceiling, two simultaneous prominent events, current halos, luminosity and doubled nova-ray brightness. Artistic approval is complete. Historical entries below record earlier stages and their then-open items; they do not override this status.
 
