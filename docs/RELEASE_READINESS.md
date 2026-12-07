@@ -19,7 +19,7 @@ Compact-model promotion and hosted Firefox/extension corrections are implemented
 
 Inference now owns a disposable document/worker runtime, removed after 30 idle seconds or backgrounding; the parent owns the pinned cache, so complete offline reuse survives disposal. Cancellation, failed-persistence teardown and clean retry are covered. Native storage and public representation boundaries are unchanged.
 
-A later rendering refinement avoids rewriting settled label styles during stationary lighting updates. Its 18 cross-engine navigation, reveal, demand-drawing and actual-GPU/DOM checks pass, as do all 222 units. Camera/layout/focus changes still update labels. No stellar parameters, node positions, relationship scores, cores or halos were redesigned. The immediate-click fixture now waits for the first actual overview paint before its no-hover-delay assertion; five repeated WebKit cases pass. The development and test servers use isolated dependency caches to avoid reload interference.
+A later rendering refinement avoids rewriting settled label styles during stationary lighting updates. Its 18 cross-engine navigation, reveal, demand-drawing and actual-GPU/DOM checks pass, as do all 222 units. Camera/layout/focus changes still update labels. No stellar parameters, node positions, relationship scores, cores or halos were redesigned. The immediate-click fixture observes the actual rendered camera and meshes before its no-hover-delay assertion, avoiding a second synthetic camera that could disagree with responsive layout. Fifteen repeated immediate-click cases pass across Chromium, Firefox and WebKit. The development and test servers use isolated dependency caches to avoid reload interference.
 
 ## Resource acceptance — still open at dense scale
 
