@@ -943,7 +943,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [collection, modelBusy, pageVisible]);
   useEffect(()=>{
-    const hidden=()=>{setPageVisible(!document.hidden);if(document.hidden)modelAbort.current?.abort();};
+    const hidden=()=>{setPageVisible(!document.hidden);if(document.hidden){modelAbort.current?.abort();import('./models').then(m=>m.releaseModels()).catch(()=>{});}};
     document.addEventListener('visibilitychange',hidden);return()=>document.removeEventListener('visibilitychange',hidden);
   },[]);
   useEffect(()=>{

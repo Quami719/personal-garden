@@ -12,8 +12,9 @@ export default defineConfig(({mode})=>({
     {
       name: "garden-offline",
       generateBundle(_, bundle) {
-        const files = [
+        const files = [...new Set([
           "index.html",
+          "model-runtime.html",
           "icon.svg",
           "manifest.webmanifest",
           ...["ascendant-arc-neutral.svg","chart-neutral.svg","chart-compact-neutral.svg","chart-saved-neutral.svg","app-icon-180.png","app-icon-192.png","app-icon-512.png"].map(name=>"branding/"+name),
@@ -21,7 +22,7 @@ export default defineConfig(({mode})=>({
             (p) =>
               !p.endsWith(".map") && !/ort-/.test(p),
           ),
-        ];
+        ])];
         const version = Date.now().toString(36);
         this.emitFile({
           type: "asset",
@@ -34,6 +35,7 @@ export default defineConfig(({mode})=>({
   build: {
     chunkSizeWarningLimit: 1500,
     rollupOptions: {
+      input: {main:'index.html',models:'model-runtime.html'},
       output: {
         manualChunks: { three: ["three"], react: ["react", "react-dom"] },
       },
