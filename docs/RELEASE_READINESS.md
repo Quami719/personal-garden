@@ -13,9 +13,25 @@ Model selection approval does not manufacture human relevance labels or change h
 - [Apple simulator build and native storage/file-transfer unit checks](https://github.com/Quami719/personal-garden/actions/runs/47579178861): PASS on `609b8a6`, included unchanged in the published merge. Unsigned simulator tests do not prove installed Safari integration.
 - [Full hosted browser run](https://github.com/Quami719/personal-garden/actions/runs/47579202169): 125 PASS, 30 Firefox failures. The trace shows Firefox refused WebGL 2 (`AllowWebgl2:false`), triggering the intended Garden fallback. The corrected hosted setup uses Xvfb and headed Firefox with a real WebGL 2 context. [Run 47748502415](https://github.com/Quami719/personal-garden/actions/runs/47748502415), head `c56ddaf`, passes all three browser projects, public-site tests, extension tests and unit/build checks. A startup rendering-capability attachment now exposes this host problem directly.
 
-## Current follow-through
+## Implemented and verified
 
-Compact-model promotion and hosted Firefox/extension corrections are implemented. All 222 unit cases, 18 model browser cases and the full hosted browser/public/extension checks pass at the pre-memory-improvement checkpoint. The first resource run confirms lingering model memory and distinguishes durable-save feedback from immediate button feedback. A disposable inference runtime with top-level verified cache ownership is undergoing final model/offline and resource verification. New observations will be appended with their exact scope and source revision. No physical-device result will be inferred from desktop emulation.
+Compact-model promotion and hosted Firefox/extension corrections are implemented. The full [browser/public/extension/unit build run on b552b6d](https://github.com/Quami719/personal-garden/actions/runs/47750692475) passes. The inference-runtime refinement passes [21 model and six complete built-offline browser cases](https://github.com/Quami719/personal-garden/actions/runs/47750010382). The native build and [14 simulator units](https://github.com/Quami719/personal-garden/actions/runs/47750692372) pass. These remain separate from installed device/extension gestures.
+
+Inference now owns a disposable document/worker runtime, removed after 30 idle seconds or backgrounding; the parent owns the pinned cache, so complete offline reuse survives disposal. Cancellation, failed-persistence teardown and clean retry are covered. Native storage and public representation boundaries are unchanged.
+
+A later rendering refinement avoids rewriting settled label styles during stationary lighting updates. Its 18 cross-engine navigation, reveal, demand-drawing and actual-GPU/DOM checks pass, as do all 222 units. Camera/layout/focus changes still update labels. No stellar parameters, node positions, relationship scores, cores or halos were redesigned. The immediate-click fixture now waits for the first actual overview paint before its no-hover-delay assertion; five repeated WebKit cases pass. The development and test servers use isolated dependency caches to avoid reload interference.
+
+## Resource acceptance — still open at dense scale
+
+Final observation `2026-12-07T04-49-55-732Z-resources-4c76174b` used a fresh synthetic collection, a 402 x 874 desktop Chromium viewport at DPR 3, and explicitly verified D3D11 hardware rendering. No sampling errors occurred. Detailed hardware, process samples, raw files and mobile assumptions remain in the local performance-review package.
+
+- Forty-Spark Atlas: p95 animation-frame gap 16.8 ms, mean sampled CPU about 1.0% of the workstation's total logical capacity.
+- Chart: busy-state DOM feedback 14.6 ms / following-frame proxy 30.1 ms; durable confirmation 77.5 ms / following-frame proxy 83.1 ms. Do not confuse immediate response with a completed durable commit. WebKit's durable commit was slower; durability was retained.
+- After optional processing, the observed resident browser-process sum fell from about 990 to 694 MiB after runtime release. This is a sampled process sum, may double-count shared pages and is not a minimum RAM requirement. The runtime can be released; browser allocation pools are not claimed to return to blank-browser size.
+- Dense, overlapping 1,000-Spark case: p95 frame gap 50 ms at rest with ambient activity and 116.7 ms with fresh activity on all Sparks. Garden entry remained above half a second. This misses the proposed 20 ms frame budget and is **not accepted as low-resource/responsive at that scale**.
+- Removing stationary label writes is functionally verified but did not materially improve this stress case's frame timing. Further rendering/batching and large-Garden work remains. The approved visual appearance is not a performance approval.
+
+Earlier default headless Chromium used SwiftShader software graphics; Windows WebKit reports a synthetic Apple GPU string. Those runs are retained as diagnostics and are not hardware-GPU or phone measurements. Mobile throughput/memory ranges are disclosed planning assumptions, not calibrated device results. No battery/thermal conclusion or validated minimum phone specification is claimed.
 
 ## Checks requiring physical Apple hardware or a signing identity
 

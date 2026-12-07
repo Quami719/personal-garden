@@ -107,7 +107,7 @@ Content stays in browser IndexedDB, or app-managed native files when running ins
 
 ## Verification tiers and limits
 
-Fast tests avoid model downloads. Browser tests cover Chromium, Firefox and desktop WebKit; these are not physical Safari tests. Cached model smoke and full benchmarks are separate commands/workflows. Human relevance, peak mobile memory, energy/thermal behavior and physical iOS acceptance remain pending. GitHub Pages publication and Apple simulator build/unit execution passed on the published revision. Cross-browser release verification and physical-device checks are tracked in [release readiness](docs/RELEASE_READINESS.md).
+Fast tests avoid model downloads. Browser tests cover Chromium, Firefox and desktop WebKit; these are not physical Safari tests. Cached model smoke and full benchmarks are separate commands/workflows. Human-labeled relevance measurements, peak mobile memory, energy/thermal behavior and physical iOS acceptance remain unmeasured. Replacement-model selection and final stellar appearance are owner-approved. GitHub Pages publication and Apple simulator build/unit execution passed on the published revision. Cross-browser release verification and physical-device checks are tracked in [release readiness](docs/RELEASE_READINESS.md).
 
 Collections are capped at 1,000 items. Relationship scoring remains quadratic; large dense collections have measured responsiveness limits. Browser storage is not encryption, and no cross-device synchronization or simultaneous-edit merge is provided. The complete requested objective is retained in [docs/OBJECTIVE.md](./docs/OBJECTIVE.md).
 

@@ -275,7 +275,7 @@ const Atlas = forwardRef(function Atlas(
     observer.observe(element);
     const translation=new THREE.Vector3();
     r.dirty=true;r.labelsPending=true;
-    const activityWake=createActivityWake(()=>r.invalidate?.(),{visible:()=>latest.current.active&&!document.hidden});
+    const activityWake=createActivityWake(()=>r.invalidateActivity?.(),{visible:()=>latest.current.active&&!document.hidden});
     r.activityWake=activityWake;
     const loop=createDemandLoop(dt=>{
       const props = latest.current;
@@ -305,11 +305,14 @@ const Atlas = forwardRef(function Atlas(
         scene.fog.near = Math.max(10, distance * 0.8);
         scene.fog.far = distance + 350;
       }
-      if(props.active&&(needsDraw||r.labelsPending))r.labelsPending=updateSpatialLabels(r.content,camera,element.clientHeight,dt);
+      // Luminosity does not move labels. Recompute typography only for camera,
+      // layout/selection changes or a fade that has not settled yet.
+      if(props.active&&(moved||hadDestination||r.labelsPending))r.labelsPending=updateSpatialLabels(r.content,camera,element.clientHeight,dt);
       if(props.active&&needsDraw){const activity=updateStellarAppearance(r.content,camera,element.clientHeight,r.overviewDistance/255);r.activityAnimating=activity.animating;activityWake.schedule(activity);renderer.render(scene,camera);}
       return props.active&&(!!r.destination||moved||r.labelsPending||r.activityAnimating);
     });
     r.invalidate=()=>{r.dirty=true;r.labelsPending=true;if(latest.current.active&&!document.hidden)loop.wake();};
+    r.invalidateActivity=()=>{r.dirty=true;if(latest.current.active&&!document.hidden)loop.wake();};
     r.suspendActivity=()=>{r.content.activityScheduler?.suspend();loop.pause();activityWake.pause();r.activityAnimating=false;};
     const onControlsChange=()=>r.invalidate();
     const onVisibility=()=>{if(document.hidden)r.suspendActivity();else r.invalidate();};
@@ -324,7 +327,7 @@ const Atlas = forwardRef(function Atlas(
     };
     renderer.domElement.addEventListener("webglcontextlost", lost);
     return () => {
-      loop.dispose();activityWake.dispose();r.invalidate=()=>{};
+      loop.dispose();activityWake.dispose();r.invalidate=()=>{};r.invalidateActivity=()=>{};
       controls.removeEventListener('change',onControlsChange);
       document.removeEventListener('visibilitychange',onVisibility);
       observer.disconnect();
