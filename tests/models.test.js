@@ -9,6 +9,22 @@ import {IDBFactory} from 'fake-indexeddb';
 const spark=(id)=>({id,type:'note',title:id,body:'original text',created:0,visits:[],position:[1,2,3],textVector:[1,0]});
 const vector=Array(384).fill(0);vector[0]=1;
 const meta=()=>descriptorMetadata(MODELS.minilm,'a'.repeat(64));
+
+test('CLIP to DINO migration survives reopening and promotes the complete visual space atomically',async()=>{
+ const clipVector=Array(512).fill(0);clipVector[0]=1;
+ const original={...emptyCollection(),sparks:['a','b'].map(id=>({...spark(id),image:'data:image/png;base64,fixture',imageVector:clipVector,imageEmbedding:descriptorMetadata(MODELS.clip,'a'.repeat(64))}))};
+ const staged=stageEmbedding(original,'a','visual',embeddingKey(original.sparks[0],'visual'),vector,descriptorMetadata(MODELS.dino,'a'.repeat(64)));
+ const partial=finalizeEmbeddings(staged,'visual',MODELS.dino);
+ assert.equal(partial.sparks[0].imageVector.length,512);assert.equal(compatibleItems(...partial.sparks,'visual'),true);
+ const storage=createCollectionStorage({factory:new IDBFactory()});await storage.read();await storage.write(partial);
+ const reopened=await storage.read();assert.equal(needsEmbedding(reopened.sparks[0],'visual',MODELS.dino),false);
+ assert.equal(needsEmbedding(reopened.sparks[1],'visual',MODELS.dino),true);
+ const completed=finalizeEmbeddings(stageEmbedding(reopened,'b','visual',embeddingKey(reopened.sparks[1],'visual'),vector,descriptorMetadata(MODELS.dino,'a'.repeat(64))),'visual',MODELS.dino);
+ assert.ok(completed.sparks.every(s=>s.imageVector.length===384&&!s.pendingImageEmbedding));
+ assert.equal(compatibleItems(...completed.sparks,'visual'),true);
+ assert.deepEqual(completed.sparks.map(s=>s.position),original.sparks.map(s=>s.position));
+ await storage.close();
+});
 test('same-dimensional vectors from incompatible models never compare in a shared space',()=>{
  const a={...spark('a'),textVector:vector,textEmbedding:meta()},b={...spark('b'),textVector:vector,textEmbedding:{...meta(),artifactChecksum:'b'.repeat(64)}};
  assert.equal(compatibleItems(a,b,'text'),false);assert.equal(buildThreads({...emptyCollection(),sparks:[a,b]})[0].textualEmbedded,false);

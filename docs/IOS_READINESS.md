@@ -2,7 +2,7 @@
 
 
 
-Status: **Xcode compilation, simulator execution, signing, Safari activation and physical iPhone tests NOT TESTED**. This work was prepared on Windows. Internal browser tests and model benchmarks do not guarantee TestFlight or App Store acceptance. No Core ML conversion or custom model training is introduced.
+Status: **Xcode compilation and native simulator unit tests PASS** in [Apple run 47579178861](https://github.com/Quami719/personal-garden/actions/runs/47579178861), head `609b8a6`, included unchanged in published merge `574d259`. Signing, Safari activation, Files UI and physical iPhone/iPad tests remain NOT TESTED. Internal browser tests and model benchmarks do not guarantee TestFlight or App Store acceptance. No Core ML conversion or custom model training is introduced.
 
 
 
@@ -18,7 +18,7 @@ A bundled WKWebView is the smallest shared-code path for this independent app. T
 
 
 
-Application Support is the authoritative native collection. WKWebsiteDataStore remains for web/model caches only. The file backend uses atomic replacement as its commit point, revision conflict checks, data protection until first unlock and explicit recovery. Safari and app share only the entitled inbox, not the entire collection. Cross-process inbox updates use a lock. Source-level Swift tests cover receipt/deletion/restore, corrupt head, stale revision, snapshot rotation and image sharing; they are prepared but have not executed.
+Application Support is the authoritative native collection. WKWebsiteDataStore remains for web/model caches only. The file backend uses atomic replacement as its commit point, revision conflict checks, data protection until first unlock and explicit recovery. Safari and app share only the entitled inbox, not the entire collection. Cross-process inbox updates use a lock. Source-level Swift tests cover receipt/deletion/restore, corrupt head, stale revision, snapshot rotation and image sharing; they passed in the linked Apple simulator run.
 
 
 
@@ -60,7 +60,7 @@ Portable backup export/import now has a dedicated native adapter instead of rely
 
 
 
-These are source preparations. The 9 desktop browser native-adapter cases use a deterministic mock host; 4 JavaScript unit cases verify chunk boundaries/cancellation/errors. Four new Swift file-transfer tests are prepared but have not compiled or run. Real Files providers, share completion/cancellation, interruption/low-storage behavior, iPad popovers, crypto/file origins and full iOS roundtrips remain NOT TESTED. The shared 512 MiB cap is not a promise that an iPhone can safely materialize that much JSON: JS still assembles/parses the chosen backup, so whole-process peak memory requires physical measurement. Original-media downloads retain a separate WKDownload route requiring its own Apple verification.
+These are source preparations. The 9 desktop browser native-adapter cases use a deterministic mock host; 4 JavaScript unit cases verify chunk boundaries/cancellation/errors. The four Swift file-transfer tests compiled and passed in the linked Apple simulator run. Real Files providers, share completion/cancellation, interruption/low-storage behavior, iPad popovers, crypto/file origins and full iOS roundtrips remain NOT TESTED. The shared 512 MiB cap is not a promise that an iPhone can safely materialize that much JSON: JS still assembles/parses the chosen backup, so whole-process peak memory requires physical measurement. Original-media downloads retain a separate WKDownload route requiring its own Apple verification.
 
 
 
@@ -74,19 +74,19 @@ These are source preparations. The 9 desktop browser native-adapter cases use a 
 
 | Desktop browser app | Automated Chromium, Firefox, desktop WebKit | Keep separate from physical Safari |
 
-| Bundled native host / durable files | Swift source + unexecuted native tests; JS bridge tests | Xcode build + simulator and device termination/quota/corruption tests |
+| Bundled native host / durable files | Xcode build and simulator unit checks PASS; JS bridge tests | Physical device termination/quota/corruption tests and native UI integration |
 
 | Safari iOS/macOS Plant | Prepared manifest, native messaging and App Group source | Independently signed/installed/activated captures and restart tests |
 
 | Touch/layout | Automated 390 px browser viewport | Physical iPhone pan/pinch/select/gallery/keyboard/safe areas/rotation/VoiceOver |
 
-| Local models | CPU and desktop WASM evidence; baseline retained | Download/reopen/airplane mode/memory pressure/suspension tests in WKWebView |
+| Local models | CPU and desktop WASM evidence; approved MiniLM + DINOv2 | Download/reopen/airplane mode/memory pressure/suspension tests in WKWebView |
 
 | Mobile latency / memory | NOT TESTED | Cold/warm batches 1/10/50/100; 40/250/500/1000 collections; whole-process peak memory |
 
 | Energy / thermal | NOT TESTED | Sustained batch, background/resume, battery/thermal observations on named device/OS |
 
-| Model quality | Human review pending; visual quantization gate unmet | Reviewed fixed splits, held-out metrics, reference/preprocessing resolution |
+| Model quality | Owner approved replacement; human retrieval metrics unmeasured; historical quantization gate unmet | Reviewed fixed splits, held-out metrics, reference/preprocessing resolution |
 
 | Signing / distribution | NOT TESTED | App Group provisioning, archive validation, TestFlight internal testing |
 
@@ -100,7 +100,7 @@ Record physical device model, iOS version, build/commit, backend, corpus/checksu
 
 
 
-No App Store submission is ready. Blocking items include uncompiled native source; local-bundle module/WASM/model-cache behavior; Safari signing/permissions/App Group integration; native export/import execution and memory verification; physical offline/recovery/low-memory/gesture/accessibility checks; human relevance approval; quantization/preprocessing and licensing/provenance resolution before any replacement; privacy policy URL and App Store Connect disclosures; app icons/screenshots/version/team metadata; required-reason API/privacy-manifest audit of the final binary and dependencies; and a signed archive/TestFlight review.
+No App Store submission is ready. Blocking items include local-bundle module/WASM/model-cache behavior; Safari signing/permissions/App Group integration; native export/import execution and memory verification; physical offline/recovery/low-memory/gesture/accessibility checks; human-labeled relevance measurements; quantization/preprocessing and licensing/provenance resolution before any replacement; privacy policy URL and App Store Connect disclosures; app icons/screenshots/version/team metadata; required-reason API/privacy-manifest audit of the final binary and dependencies; and a signed archive/TestFlight review.
 
 
 
@@ -144,7 +144,7 @@ The supplied opaque luminous 1024px master is retained byte for byte in Assets.x
 
 
 
-The user requires matching terminology throughout the code. The target, scheme, sources, bundle identifiers, native storage folder and App Group now use Lumari / Chart / Collection. These new platform identities cannot automatically access an older identity’s sandbox. Preserve/export from the old installation before replacing it; see DATA_MIGRATION.md. Native compilation, identity upgrade and device queue recovery remain unverified.
+The user requires matching terminology throughout the code. The target, scheme, sources, bundle identifiers, native storage folder and App Group now use Lumari / Chart / Collection. These new platform identities cannot automatically access an older identity’s sandbox. Preserve/export from the old installation before replacing it; see DATA_MIGRATION.md. Native compilation and simulator unit execution passed in the linked Apple run. Identity upgrade and physical-device queue recovery remain unverified.
 
 
 ## Privacy source revision

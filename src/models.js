@@ -7,6 +7,7 @@ import {PRODUCTION_MODELS} from './model-registry.js';
 import {descriptorMetadata} from './embedding-metadata.js';
 import {verifiedModelCache} from './model-cache.js';
 import {sha256} from './preservation.js';
+import {modelVector} from './model-output.js';
 let textModel, visualModel;
 export async function enrich(
   sparks,
@@ -72,11 +73,10 @@ export async function enrich(
           })
         : await visualModel(await rasterModelImage(spark.image,RawImage));
     if (signal?.aborted) throw new Error("Model processing stopped.");
-    const vector = Array.from(output.data),norm=Math.hypot(...vector);
-    if(vector.length!==descriptor.dimension || !norm || vector.some(n=>!Number.isFinite(n)))throw new Error('The local model returned invalid embeddings.');
+    const vector = modelVector(output,descriptor);
     const input=kind==='text'?textInput(spark):spark.image||'';
     const metadata=descriptorMetadata(descriptor,await sha256(input));
-    await onResult(spark.id, embeddingKey(spark, kind), vector.map(v=>v/norm),metadata,input);
+    await onResult(spark.id, embeddingKey(spark, kind), vector,metadata,input);
     results.set(spark.id, vector);
     await new Promise((resolve) => setTimeout(resolve, 0));
   }

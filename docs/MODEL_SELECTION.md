@@ -1,6 +1,10 @@
 # Model selection decision â€” 2026-12-03
 
-Decision: **retain the existing optional MiniLM + CLIP baseline**. No compact visual replacement is approved. DINOv2 is an experiment in the benchmark harness, not a new production default. Human relevance approval is pending; the user elected to review later.
+Decision: **MiniLM q8 + DINOv2 Small q8 are the approved optional production models**, following the owner’s explicit replacement-model approval on 2026-12-06. DINOv2 replaces CLIP for visual similarity. This is an owner-approved selection, not a claim that the earlier quantization or human-labeled retrieval gates passed. No reviewed-label export was supplied; human relevance measurements remain unavailable. MobileCLIP2 remains excluded.
+
+The combined pinned weight payload is 47,424,313 bytes (about 47.4 MB), down from 112,089,371 bytes for MiniLM + CLIP. This is an artifact-byte comparison, not a RAM or latency measurement. Downloads remain optional and explicit. Existing CLIP vectors remain active while DINO results are staged; complete visual collections promote atomically, and interrupted migrations resume from preserved results. Missing new weights never download silently. Model recalculation does not create Chart or Rediscovery activity.
+
+Production DINO inputs use the DOM canvas adapter, RGB conversion, pinned 256-short-edge/224-center-crop processor, CLS token and L2 normalization. The production preprocessing identity is `dinov2-dom-canvas-cls224-l2-v2`, separate from historical benchmark identities. Patch tokens and incompatible embedding spaces are never compared.
 
 ## Frozen gates
 
@@ -9,12 +13,12 @@ Decision: **retain the existing optional MiniLM + CLIP baseline**. No compact vi
 | Candidate | Verified q8 weight bytes | Evidence | Decision |
 |---|---:|---|---|
 | MiniLM | 22,972,370 | 384D; q8/FP32 full-corpus top-five overlap 0.927 | Keep baseline |
-| CLIP vision only | 89,117,001 | 512D; q8/FP32 overlap 0.844 | Keep existing baseline; acknowledge gate failure; no new approval |
-| DINOv2 Small | 24,451,943 | 384D CLS; q8/FP32 overlap 0.888 | Experimental; below quantization gate |
+| CLIP vision only | 89,117,001 | 512D; q8/FP32 overlap 0.844 | Historical comparison; existing vectors retained until migration completes |
+| DINOv2 Small | 24,451,943 | 384D CLS; q8/FP32 overlap 0.888 | Owner-approved production replacement; historical agreement gate remains below target |
 | MobileCLIP2 S0/S2 | Not downloaded | Official artifacts researched; research-only terms exclude product development; no official ONNX export found at pinned revisions | Exclude from app packaging; runtime/quality NOT TESTED |
 | Color histogram | No neural weights | Existing 64-bin browser fallback and independent benchmark baseline | Keep fallback |
 
-MiniLM + CLIP weights total 112,089,371 bytes, exceeding the preferred compact target. MiniLM + DINOv2 would total 47,424,313 bytes, but size alone does not justify replacement. The proposed 85% model / 15% histogram blend is evaluated separately and is not promoted into production.
+MiniLM + CLIP weights total 112,089,371 bytes, exceeding the preferred compact target. MiniLM + DINOv2 would total 47,424,313 bytes, and the owner has now approved that replacement. The proposed 85% model / 15% histogram blend is evaluated separately and is not promoted into production.
 
 ## Evidence and limits
 
@@ -24,7 +28,7 @@ The three-image preprocessing diagnostic found that feeding identical JavaScript
 
 The corpus contains 100 images, 60 texts, 50 visual queries, 30 text queries and 20 deterministic scenarios. Only 16 images are derivatives of eight CC0 photographic sources; 84 are original procedural fixtures. Its domain diversity and small source count limit external validity. All near-duplicate source variants and procedural category templates share a split. Category coverage differs by split and must be reported. Do not treat fixture labels or model agreement as independent human truth.
 
-Relevance metrics, confidence intervals on human relevance, threshold recalibration, final replacement selection, physical-mobile memory/thermal/energy/offline acceptance: **PENDING / NOT TESTED**, never passed by proxy. Baseline thresholds are recorded; no threshold was tuned to held-out draft judgments.
+Relevance metrics, confidence intervals on human relevance, threshold recalibration, physical-mobile memory/thermal/energy/offline acceptance: **PENDING / NOT TESTED**, never passed by proxy. Baseline thresholds are recorded; no threshold was tuned to held-out draft judgments.
 
 ## Provenance
 
@@ -36,4 +40,4 @@ DINOv2 upstream is Apache-2.0. The export repository has no license field in the
 
 ## Collection performance changes do not change model selection
 
-The exact incremental relationship cache and visible-card animation culling preserve the scoring formula, embedding spaces, evidence, tie order and accepted card geometry. They reduce repeated computation around local inference/capture; they are not new model-quality evidence and do not approve DINO or a conversion. Human-reviewed retrieval and physical-device gates remain open. Node and browser operation measurements are documented in MODEL_EVALUATION.md; they are not mobile inference p95.
+The exact incremental relationship cache and visible-card animation culling preserve the scoring formula, embedding spaces, evidence, tie order and accepted card geometry. They reduce repeated computation around local inference/capture; they are not new model-quality evidence. DINO selection is separately approved above; no conversion is introduced. Human-reviewed retrieval and physical-device gates remain open. Node and browser operation measurements are documented in MODEL_EVALUATION.md; they are not mobile inference p95.

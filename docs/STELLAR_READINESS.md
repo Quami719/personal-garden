@@ -1,3 +1,11 @@
+# Current status — 2026-12-06
+
+The owner approved the final stellar appearance on 2026-12-06: 8-second fresh reference interval, 20 meaningful starts/minute scene ceiling, two simultaneous prominent events, current halos, luminosity and doubled nova-ray brightness. Artistic approval is complete. Historical entries below record earlier stages and their then-open items; they do not override this status.
+
+Adaptive scheduling, persisted activity, Rediscovery/Thread illumination, Context, schema-3 preservation and full Thread restoration are implemented. The Apple simulator build and native unit tests passed in run 47579178861. Physical-device integration and final responsiveness/resource acceptance remain separate; see [release readiness](RELEASE_READINESS.md). Further significance-size redesign is not required by this approved appearance.
+
+---
+
 # Ascendant Arc and stellar activity â€” implementation record
 
 The 2026-12-04 objective in STELLAR_OBJECTIVE.md supersedes the previous active goal. Existing durability, capture, model and spatial work remains part of the application and must continue working. The user subsequently established Lumari as the application name, Atlas for the 3D graph and Garden for the weighted 2D collection; see TERMINOLOGY.md.

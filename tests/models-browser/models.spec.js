@@ -22,9 +22,9 @@ test('explicit installation, pinned provenance, automatic new content and offlin
  const calls=await servePinned(page);await page.goto('/');await expect(page.getByRole('button',{name:'Chart',exact:true})).toBeVisible();expect(calls).toHaveLength(0);const initialActivity=(await current(page)).sparks.filter(s=>s.stellarActivity).map(s=>[s.id,s.stellarActivity]);
  await page.getByRole('button',{name:'Lumari settings',exact:true}).click();await expect(page.getByText('Reading preservation details…',{exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Review restore',exact:true})).toHaveCount(1);await page.getByRole('button',{name:'Download & run text model',exact:true}).click();await expect.poll(async()=> (await current(page)).settings.textModelEnabled).toBe(true);
  await expect.poll(async()=> (await current(page)).sparks.filter(i=>i.textEmbedding?.modelRevision===MODELS.minilm.revision).length,{timeout:120000}).toBe(40);
- await page.getByRole('button',{name:'Download & run visual model',exact:true}).click();await expect.poll(async()=> (await current(page)).sparks.filter(i=>i.imageEmbedding?.modelRevision===MODELS.clip.revision).length,{timeout:120000}).toBe(9);
+ await page.getByRole('button',{name:'Download & run visual model',exact:true}).click();await expect.poll(async()=> (await current(page)).sparks.filter(i=>i.imageEmbedding?.modelRevision===MODELS.dino.revision).length,{timeout:120000}).toBe(9);
  expect((await current(page)).sparks.filter(s=>s.stellarActivity).map(s=>[s.id,s.stellarActivity])).toEqual(initialActivity);
- expect(calls.some(c=>c.file?.includes('text_model'))).toBe(false);expect(calls.filter(c=>c.file?.endsWith('.onnx')).map(c=>c.file)).toEqual(expect.arrayContaining([MODELS.minilm.artifact,MODELS.clip.artifact]));
+ expect(calls.some(c=>c.file?.includes('text_model'))).toBe(false);expect(calls.filter(c=>c.file?.endsWith('.onnx')).map(c=>c.file)).toEqual(expect.arrayContaining([MODELS.minilm.artifact,MODELS.dino.artifact]));
  await page.getByRole('button',{name:'Close dialog',exact:true}).click();await page.evaluate(async()=>{const {releaseModels}=await import('/src/models.js');await releaseModels();});const before=calls.length;await context.setOffline(true);
  await page.getByRole('button',{name:'Chart',exact:true}).click();await page.getByLabel('Title optional',{exact:true}).fill('Offline automatic embedding fixture');await page.getByRole('dialog').getByRole('button',{name:'Chart',exact:true}).click();
  await expect.poll(async()=> (await current(page)).sparks.find(i=>i.title==='Offline automatic embedding fixture')?.textEmbedding?.artifactChecksum,{timeout:120000}).toBe(MODELS.minilm.artifactChecksum);expect(calls.length).toBe(before);
@@ -35,6 +35,32 @@ test('corrupted cache is refused during automatic processing without a remote re
  const calls=await servePinned(page);await page.goto('/');await expect(page.getByRole('button',{name:'Chart',exact:true})).toBeVisible();
  const result=await page.evaluate(async descriptor=>{const {MODEL_CACHE,verifiedModelCache}=await import('/src/model-cache.js');const cache=await caches.open(MODEL_CACHE),url=`https://huggingface.co/${descriptor.id}/resolve/${descriptor.revision}/${descriptor.artifact}`;await cache.put(url,new Response('corrupt graph'));try{await verifiedModelCache(descriptor,{allowDownload:false});return 'unexpected success';}catch(e){return e.message;}},MODELS.minilm);
  expect(result).toContain('checksum');expect(calls.length).toBe(0);
+});
+
+test('approved visual replacement migrates actual CLIP collections without moving Sparks or manufacturing activity',async({page})=>{
+ await servePinned(page);await page.goto('/');await page.getByRole('button',{name:'Chart',exact:true}).waitFor();
+ const before=await page.evaluate(async()=>{
+  const {readCollection,writeCollection}=await import('/src/storage.js');
+  const {MODELS}=await import('/src/model-registry.js');
+  const {descriptorMetadata}=await import('/src/embedding-metadata.js');
+  const {embeddingKey}=await import('/src/embedding-state.js');
+  const {sha256}=await import('/src/preservation.js');
+  const collection=await readCollection();
+  for(const spark of collection.sparks.filter(s=>s.image)){
+   spark.imageVector=Array(512).fill(0);spark.imageVector[0]=1;
+   spark.imageEmbedding=descriptorMetadata(MODELS.clip,await sha256(spark.image));
+   spark.imageEmbeddingKey=embeddingKey(spark,'visual');
+  }
+  await writeCollection(collection);return collection;
+ });
+ await page.reload();await page.getByRole('button',{name:'Lumari settings',exact:true}).click();
+ await page.getByRole('button',{name:'Download & run visual model',exact:true}).click();
+ await expect.poll(async()=> (await current(page)).sparks.filter(s=>s.imageEmbedding?.modelRevision===MODELS.dino.revision).length,{timeout:120000}).toBe(9);
+ const after=await current(page);
+ expect(after.sparks.map(s=>[s.id,s.position,s.stellarActivity])).toEqual(before.sparks.map(s=>[s.id,s.position,s.stellarActivity]));
+ expect(after.sparks.filter(s=>s.image).every(s=>s.imageVector.length===384&&!s.pendingImageEmbedding)).toBe(true);
+ expect(after.sparks.filter(s=>s.image).every(s=>Math.abs(Math.hypot(...s.imageVector)-1)<1e-5)).toBe(true);
+ await page.reload();expect((await current(page)).sparks.filter(s=>s.imageEmbedding?.modelRevision===MODELS.dino.revision)).toHaveLength(9);
 });
 
 test('single-item pinned model initialization',async({page})=>{
