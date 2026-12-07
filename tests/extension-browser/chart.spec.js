@@ -27,9 +27,14 @@ test('the installed browser action grants activeTab and captures page metadata f
  const server=http.createServer((_request,response)=>{response.writeHead(200,{'Content-Type':'text/html'});response.end('<!doctype html><title>One-action source</title><meta name="description" content="Metadata read through the real activeTab grant"><p>Explicitly authorized chart fixture.</p>');});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const sourceURL=`http://127.0.0.1:${server.address().port}/page`;
  try{
-  context=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,args:['--enable-unsafe-extension-debugging',`--disable-extensions-except=${extension}`,`--load-extension=${extension}`]});
+  context=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:!(process.env.CI&&process.platform==='linux'),args:['--enable-unsafe-extension-debugging',`--disable-extensions-except=${extension}`,`--load-extension=${extension}`]});
   const sw=context.serviceWorkers()[0]||await context.waitForEvent('serviceworker'),extensionID=new URL(sw.url()).host;
   const source=await context.newPage();await source.goto(sourceURL);await source.bringToFront();
+  // A service-worker target can be reported before its module imports register
+  // the action listener. Exercise the action only after the installed browser
+  // has a live handler and the source really is its active, focused tab.
+  await expect.poll(()=>sw.evaluate(()=>chrome.action.onClicked.hasListeners())).toBe(true);
+  await expect.poll(()=>source.evaluate(()=>document.hasFocus())).toBe(true);
   const browserSession=await context.browser().newBrowserCDPSession(),{targetInfos}=await browserSession.send('Target.getTargets',{filter:[{type:'tab',exclude:false}]}),targetInfo=targetInfos.find(target=>target.url===sourceURL);expect(targetInfo,'The source must be a browser tab target').toBeTruthy();
   // Chromium dispatches the installed default action, including its user
   // gesture/activeTab grant. No chart function or queue entry is injected.

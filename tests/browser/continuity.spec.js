@@ -14,7 +14,35 @@ test('selection and detail resizing retain renderer, nodes and GPU geometry with
  const result=await page.evaluate(()=>{const p=window.__sceneProbe;p.live=false;return {sameCanvas:p.canvas===document.querySelector(".atlas-canvas canvas"),sameLabels:[...p.labels].every(([id,element])=>document.querySelector(`.spark-label[data-spark-id="${id}"]`)===element),disposals:p.disposals,frames:p.frames,emptyFrames:p.emptyFrames};});expect(result.sameCanvas).toBe(true);expect(result.sameLabels).toBe(true);expect(result.disposals).toBe(0);expect(result.frames).toBeGreaterThan(10);expect(result.emptyFrames).toBe(0);
 });
 
-test('an immediate pointer move and click selects the visible node without waiting for a scene rebuild',async({page})=>{
- await page.goto('/');await page.getByRole('button',{name:'Chart',exact:true}).waitFor();const point=await page.evaluate(async runtimeURL=>{const THREE=await import(runtimeURL),{createCollectionStorage}=await import('/src/preservation.js');const storage=createCollectionStorage();let collection;try{collection=await storage.read();}finally{await storage.close();}const {atlasOverviewDistance}=await import('/src/spatial-layout.js');const rect=document.querySelector(".atlas-canvas").getBoundingClientRect(),camera=new THREE.PerspectiveCamera(45,rect.width/rect.height,.1,2000);camera.position.set(0,0,atlasOverviewDistance(collection.sparks,camera.aspect));camera.lookAt(0,0,0);camera.updateMatrixWorld();return collection.sparks.map(spark=>{const projected=new THREE.Vector3(...spark.position).project(camera);return {title:spark.title,x:rect.left+(projected.x+1)*rect.width/2,y:rect.top+(1-projected.y)*rect.height/2};}).find(point=>point.x>rect.left+rect.width*.5&&point.y>rect.top+rect.height*.35&&point.y<rect.bottom-100&&document.elementFromPoint(point.x,point.y)?.tagName==='CANVAS');},await runtimeImportURL(page,'/src/Atlas.jsx','/three.js'));
- await page.mouse.click(point.x,point.y);await expect(page.getByRole('complementary',{name:'Selected Spark'})).toBeVisible();
+test('an immediate pointer move and click selects the visible node without waiting for a scene rebuild',async({page},info)=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/');await page.locator('.constellation-label:visible').first().waitFor();
+ // Observe the actual rendered camera and meshes, rather than constructing a
+ // second camera from persisted data while responsive layout may still settle.
+ await page.evaluate(async runtimeURL=>{
+  const THREE=await import(runtimeURL),original=THREE.Object3D.prototype.updateMatrixWorld;
+  const probe=window.__clickScene={nodes:new Map(),camera:null,events:[]};
+  THREE.Object3D.prototype.updateMatrixWorld=function(...args){
+   if(this.isPerspectiveCamera)probe.camera=this;
+   if(this.isMesh&&this.userData.spark)probe.nodes.set(this.userData.spark.id,this);
+   return original.apply(this,args);
+  };
+  probe.restore=()=>{THREE.Object3D.prototype.updateMatrixWorld=original;};
+  const canvas=document.querySelector('.atlas-canvas canvas');
+  for(const type of ['pointermove','pointerdown','pointerup'])canvas.addEventListener(type,event=>probe.events.push({type,x:event.clientX,y:event.clientY,isPrimary:event.isPrimary}));
+ },await runtimeImportURL(page,'/src/Atlas.jsx','/three.js'));
+ await page.waitForFunction(()=>window.__clickScene.camera&&window.__clickScene.nodes.size===40);
+ const target=await page.evaluate(()=>{
+  const probe=window.__clickScene;probe.restore();const canvas=document.querySelector('.atlas-canvas canvas'),rect=canvas.getBoundingClientRect(),camera=probe.camera;
+  camera.updateMatrixWorld();
+  const point=[...probe.nodes.values()].map(node=>{
+   const p=node.getWorldPosition(node.position.clone()).project(camera);
+   return {title:node.userData.spark.title,x:rect.left+(p.x+1)*rect.width/2,y:rect.top+(1-p.y)*rect.height/2,depth:p.z};
+  }).find(p=>p.depth>=-1&&p.depth<=1&&p.x>rect.left+10&&p.x<rect.right-10&&p.y>rect.top+10&&p.y<rect.bottom-10&&document.elementFromPoint(p.x,p.y)===canvas);
+  return {point,camera:camera.position.toArray(),aspect:camera.aspect};
+ });
+ expect(target.point,'A displayed Spark must be available for the immediate-click check').toBeTruthy();
+ // mouse.click dispatches its move/down/up without an intervening scene wait.
+ try{await page.mouse.click(target.point.x,target.point.y);await expect(page.getByRole('complementary',{name:'Selected Spark'})).toBeVisible();}
+ finally{await info.attach('actual-scene-click',{body:JSON.stringify({...target,events:await page.evaluate(()=>window.__clickScene.events)},null,2),contentType:'application/json'});}
 });

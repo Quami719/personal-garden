@@ -29,7 +29,7 @@ try{
   console.log('Measuring browser model',key,backend);
   if(backend==='webgpu'&&!result.capabilities.webgpuAdapter){result.models.push({key,status:'NOT_AVAILABLE',reason:'No WebGPU adapter exposed by this browser/environment.'});continue;}
   try{const measurement=await page.evaluate(async({descriptor,manifest,backend,proxy})=>{
-   const {pipeline,env,RawImage}=await import(await fetch('/src/models.js').then(r=>r.text()).then(code=>{const match=code.match(/from\s*["']([^"']*huggingface_transformers[^"']*)["']/);if(!match)throw Error('Model runtime import missing');return match[1];}));const {rasterModelImage}=await import('/src/model-image.js');const {verifiedModelCache}=await import('/src/model-cache.js');
+   const {pipeline,env,RawImage}=await import(await fetch('/src/model-engine.js').then(r=>r.text()).then(code=>{const match=code.match(/from\s*["']([^"']*huggingface_transformers[^"']*)["']/);if(!match)throw Error('Model runtime import missing');return match[1];}));const {rasterModelImage}=await import('/src/model-image.js');const {verifiedModelCache}=await import('/src/model-cache.js');
    env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=proxy;env.useCustomCache=true;env.allowLocalModels=true;env.allowRemoteModels=false;
    let measuring=true,lastFrame=performance.now();const frameGaps=[];function frame(t){if(measuring){frameGaps.push(t-lastFrame);lastFrame=t;requestAnimationFrame(frame);}}requestAnimationFrame(frame);
    const start=performance.now();env.customCache=await verifiedModelCache(descriptor,{allowDownload:true,onProgress:()=>{}});const cacheInstallMs=performance.now()-start;

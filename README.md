@@ -23,7 +23,7 @@ npm ci
 npm run dev
 ```
 
-Open the printed local URL, normally `http://127.0.0.1:5173/`. Preview the public introduction at `http://127.0.0.1:5173/?about=1`. The app remains available without optional model downloads. Human relevance review is prepared at `http://127.0.0.1:5173/benchmarks/review.html`; model approval stays pending until exported labels are reviewed.
+Open the printed local URL, normally `http://127.0.0.1:5173/`. Preview the public introduction at `http://127.0.0.1:5173/?about=1`. The app remains available without optional model downloads. Human relevance review is prepared at `http://127.0.0.1:5173/benchmarks/review.html`; replacement-model selection is approved; reviewed exports are still needed to measure human relevance.
 
 ```sh
 npm test
@@ -85,9 +85,9 @@ See [extension/README.md](./extension/README.md) for loading, permissions and te
 
 ## Optional local intelligence
 
-Lightweight lexical overlap and a 64-bin color histogram work immediately. Optional pinned MiniLM q8 (384D) and CLIP vision-only q8 (512D) run locally through Transformers.js/WASM. Explicit download consent is required. New items process automatically after enabling a model; cache-only automatic runs never silently redownload missing/corrupt weights. Hidden-page work pauses, stale results are rejected, and resumable migrations retain active embeddings until the full new space is ready. Model provenance and full-content fingerprints are exported; incompatible spaces are never compared.
+Lightweight lexical overlap and a 64-bin color histogram work immediately. Optional pinned MiniLM q8 (384D) and DINOv2 Small q8 (384D CLS) run locally through Transformers.js/WASM. Explicit download consent is required. New items process automatically after enabling a model; cache-only automatic runs never silently redownload missing/corrupt weights. Hidden-page work pauses, stale results are rejected, and resumable migrations retain active embeddings until the full new space is ready. Model provenance and full-content fingerprints are exported; incompatible spaces are never compared. Inference uses an owned local runtime that is removed after 30 idle seconds or when the app is hidden, releasing its worker/heap rather than retaining the largest model allocation. Verified model downloads stay in the app cache for offline reuse.
 
-MiniLM + CLIP remain the existing baseline, despite exceeding the preferred compact-weight target. DINOv2 Small is experimental: its smaller size does not override failed agreement gates or pending human quality review. MobileCLIP2 was researched but excluded from product packaging under its checked research-only license. No production replacement or iOS intelligence approval is claimed.
+The owner approved the DINOv2 visual replacement on 2026-12-06. Combined text/visual weights are about 47.4 MB, compared with 112.1 MB previously. Existing CLIP embeddings remain active until all replacement visual embeddings are ready; interrupted work resumes safely. Historical agreement results and unmeasured human relevance remain disclosed in [model selection](docs/MODEL_SELECTION.md). MobileCLIP2 remains excluded. Physical iOS intelligence acceptance is separate from model selection.
 
 See [model decision](./docs/MODEL_SELECTION.md), [evaluation instructions](./docs/MODEL_EVALUATION.md), [corpus/review](./benchmarks/README.md) and permanent JSON/CSV/Markdown [run history](./benchmarks/results/runs/).
 
@@ -107,7 +107,7 @@ Content stays in browser IndexedDB, or app-managed native files when running ins
 
 ## Verification tiers and limits
 
-Fast tests avoid model downloads. Browser tests cover Chromium, Firefox and desktop WebKit; these are not physical Safari tests. Cached model smoke and full benchmarks are separate commands/workflows. Human relevance, peak mobile memory, energy/thermal behavior and physical iOS acceptance remain pending. CI files were prepared locally; remote runs are not claimed.
+Fast tests avoid model downloads. Browser tests cover Chromium, Firefox and desktop WebKit; these are not physical Safari tests. Cached model smoke and full benchmarks are separate commands/workflows. Human-labeled relevance measurements, peak mobile memory, energy/thermal behavior and physical iOS acceptance remain unmeasured. Replacement-model selection and final stellar appearance are owner-approved. GitHub Pages publication and Apple simulator build/unit execution passed on the published revision. Cross-browser release verification and physical-device checks are tracked in [release readiness](docs/RELEASE_READINESS.md).
 
 Collections are capped at 1,000 items. Relationship scoring remains quadratic; large dense collections have measured responsiveness limits. Browser storage is not encryption, and no cross-device synchronization or simultaneous-edit merge is provided. The complete requested objective is retained in [docs/OBJECTIVE.md](./docs/OBJECTIVE.md).
 

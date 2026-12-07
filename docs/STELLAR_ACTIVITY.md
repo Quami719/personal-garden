@@ -51,6 +51,6 @@ Desktop [comparison measurements](evidence/stellar-adaptive-comparison.json) and
 
 See the current entry in [ACCEPTANCE.md](../ACCEPTANCE.md) for executed checks and observed results.
 
-The 8-second / 20-per-minute trial changes frequency only. Existing recorded clips and CPU figures document the earlier 12-second / 15-per-minute configuration; use the live laboratory for the current trial. Brightness, halos, duration, decay and concurrency are unchanged.
+The owner approved the 8-second / 20-per-minute configuration on 2026-12-06. This frequency adjustment changes timing only. Existing recorded clips and CPU figures document the earlier 12-second / 15-per-minute configuration; use the live laboratory for the approved configuration. Brightness, halos, duration, decay and concurrency are unchanged.
 
-The current visual trial applies `novaBrightness: 2` to the existing nova sprite, with opacity capped at one. This boosts the rays without altering stellar core luminosity, halos, geometry, age/distance/density factors or the 8-second / 20-per-minute timing. Existing recorded comparison clips precede this brightness adjustment.
+The owner-approved appearance applies `novaBrightness: 2` to the existing nova sprite, with opacity capped at one. This boosts the rays without altering stellar core luminosity, halos, geometry, age/distance/density factors or the 8-second / 20-per-minute timing. Existing recorded comparison clips precede this brightness adjustment.

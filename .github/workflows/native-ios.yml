@@ -47,6 +47,6 @@ jobs:
             native/ios/toolchain.txt
             native/ios/simulator-selection.json
           retention-days: 30
-# Prepared workflow only: no execution has been observed from this Windows host.
+# Simulator build/unit execution observed successfully in run 47579178861.
 # Unsigned simulator unit tests do not prove Safari/App Group signing, native UI,
 # Files/share-sheet integration, or physical iPhone memory/thermal readiness.

@@ -59,7 +59,7 @@ export const MODELS = {
     "artifactChecksum": "3afdc8bc63b50558d6e5770f5b799bb82455c2311183a2de43803f343a29d917",
     "artifactBytes": 24451943,
     "quantization": "q8",
-    "preprocessingVersion": "dinov2-cls-rgb224-l2-v1",
+    "preprocessingVersion": "dinov2-dom-canvas-cls224-l2-v2",
     "dimension": 384,
     "embeddingSchema": 1,
     "license": "apache-2.0-upstream",
@@ -75,4 +75,4 @@ export const MODELS = {
     }
   }
 };
-export const PRODUCTION_MODELS = {text:MODELS.minilm,visual:MODELS.clip};
+export const PRODUCTION_MODELS = {text:MODELS.minilm,visual:MODELS.dino};

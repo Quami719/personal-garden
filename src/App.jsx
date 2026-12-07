@@ -943,7 +943,7 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [collection, modelBusy, pageVisible]);
   useEffect(()=>{
-    const hidden=()=>{setPageVisible(!document.hidden);if(document.hidden)modelAbort.current?.abort();};
+    const hidden=()=>{setPageVisible(!document.hidden);if(document.hidden){modelAbort.current?.abort();import('./models').then(m=>m.releaseModels()).catch(()=>{});}};
     document.addEventListener('visibilitychange',hidden);return()=>document.removeEventListener('visibilitychange',hidden);
   },[]);
   useEffect(()=>{
@@ -1810,7 +1810,7 @@ export default function App() {
             <p className="subtle">
               Lightweight scoring is already active. For richer similarity,
               download free AI models from Hugging Face. Text is about 24 MB;
-              visual analysis about 89 MB. Downloads can take a few minutes. Inference
+              visual analysis about 25 MB. Downloads can take a few minutes. Inference
               runs on this device; your content is not uploaded. Models are
               cached by your browser when supported.
             </p>
