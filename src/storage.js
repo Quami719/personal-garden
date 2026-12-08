@@ -1,14 +1,18 @@
 import {hasLegacyNativeHost,blockedLegacyNativeStorage} from './legacy/native-host-v1.js';
 import { createCollectionStorage } from './preservation.js';
 import {createNativeStorage} from './native-storage.js';
+import {DERIVED_THREAD_KEY,preserveAfterCacheEviction} from './derived-threads.js';
 export const nativeStorage = !!globalThis.window?.webkit?.messageHandlers?.lumariStorage;
 const legacyHost=!nativeStorage&&hasLegacyNativeHost(globalThis.window);
 const storage = legacyHost?blockedLegacyNativeStorage():nativeStorage?createNativeStorage(window.webkit.messageHandlers.lumariStorage):createCollectionStorage();
 export const readCollection = () => storage.read();
-export const writeCollection = (value, options) => storage.write(value, options);
+let preserving=0;
+export const writeCollection = async(value,options)=>{preserving++;try{return await preserveAfterCacheEviction(()=>storage.write(value,options),async()=>{if(nativeStorage)throw new Error('Native preservation requires host recovery.');await storage.setting(DERIVED_THREAD_KEY,null);});}finally{preserving--;}};
 export const listRecovery = () => storage.list();
 export const restoreRecovery = (id, options) => storage.restore(id, options);
 export const storageSettings = (key, value) => storage.setting(key, value);
+// Native hosts keep the replaceable graph separate from frequently read settings.
+export const derivedThreadStorage = value => {if(value&&preserving)return Promise.reject(new DOMException('Preservation has priority.','AbortError'));return nativeStorage?storage.derivedThreads(value):storage.setting(DERIVED_THREAD_KEY,value);};
 export const chartReceipt = (id) => storage.receipt(id);
 export async function storageDetails() {
   if(legacyHost)return storage.read();

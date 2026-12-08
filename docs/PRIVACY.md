@@ -35,7 +35,7 @@ Content's eligibility flag has no effect while visibility is private. Metadata m
 
 Schema 1 and 2 import adapters force every Spark private; those older formats cannot provide disclosure consent. Context, original content, IDs, coordinates, visits, images, relationships, activity timestamps and model provenance are preserved. Canonical schema 3 backups retain explicit valid preferences. Browser recovery verifies original checksummed snapshot and asset bytes before translating old documents in memory. Old checkpoint bytes are not rewritten by reading them. Older database-version writers cannot reopen the upgraded store, and older schema importers reject new backups rather than silently stripping privacy fields. Existing native identities/containers remain unchanged by this privacy update.
 
-Native source normalizes privacy on read/write/recovery and upgrades schema 2 reads. The storage bridge rejects older protocol requests; nested Chart messages remain protocol 2. Native source still requires Apple compilation/execution; Windows JavaScript tests are not that evidence.
+Native source normalizes privacy on read/write/recovery and upgrades schema 2 reads. The storage bridge rejects older protocol requests; nested Chart messages remain protocol 2. The privacy foundation has Apple simulator unit evidence recorded below; later native source changes require their own Apple compilation/execution. Windows JavaScript tests are not that evidence.
 
 ## Internal disclosure boundary
 
@@ -79,6 +79,12 @@ Backups are unencrypted and may contain sensitive information. User-authorized b
 Local evidence: .test-data/privacy-final-unit.log; privacy-full-browser.log; privacy-final-harness.log; privacy-browser-verified.log; privacy-header-verified.log; privacy-lifecycle.log; privacy-models.log; privacy-production.log; privacy-extension.log; privacy-native-prepare.log. These files contain test-environment records and are not committed. Browser captures live under test-results/ and are likewise local/CI artifacts.
 
 ## Objective audit
+
+### Subsequent exact-cache and Garden integration — 7 December 2026
+
+The approved execution improvements add a private, disposable exact-Thread cache and windowed Garden presentation. The cache is separate from authoritative collection checkpoints, receipt ledgers, complete owner backups and sanitized disclosure documents. Browser storage uses a dedicated binary record; native source uses a separate atomic file and utility queue. Cache corruption, incompatibility or its 16 MiB binary budget causes exact recalculation, never relationship pruning or replacement of an invalid collection. Browser quota recovery may evict the optional cache before retrying an aborted authoritative write once.
+
+Bulk privacy continues to use the complete filtered logical collection, independent of mounted cards. Owner graph caches, scores and layout do not cross the disclosure boundary. The current unit suite passes 236 checks; targeted three-engine integration results are recorded in the current acceptance entry. Earlier privacy/model/offline/native results above retain their original scope and are not silently presented as new runs. The new native derived-cache test still requires fresh Apple execution; no physical-device or resource acceptance is claimed. See [delivery details](DESIGN_PRESERVING_DELIVERY.md).
 
 | Goal sections | Implemented safeguard and evidence |
 | --- | --- |

@@ -14,7 +14,7 @@ A bundled WKWebView is the smallest shared-code path for this independent app. T
 
 
 
-`native/ios/Sources` contains SwiftUI/WKWebView hosting, serialized native storage, six checksummed checkpoints with shared content-addressed images and an App Group inbox. `SafariExtension` contains a native Safari web-extension request handler. The web app selects native storage when this host bridge exists and fails closed on native errors. The native inbox is consumed on launch/foreground, with chunk checks and the same browser capture receiver. An extension `queued` response never deletes its durable copy: only a receipt from the containing app's committed ledger does. Safari receipt cleanup resumes when its background next runs. An optional Share Extension is deferred; Safari Plant is the prepared capture path.
+`native/ios/Sources` contains SwiftUI/WKWebView hosting, serialized native storage, six checksummed checkpoints with shared content-addressed images and an App Group inbox. `SafariExtension` contains a native Safari web-extension request handler. The web app selects native storage when this host bridge exists and fails closed on native errors. The native inbox is consumed on launch/foreground, with chunk checks and the same browser capture receiver. An extension `queued` response never deletes its durable copy: only a receipt from the containing app's committed ledger does. Safari receipt cleanup resumes when its background next runs. An optional Share Extension is deferred; Safari Chart is the prepared capture path.
 
 
 
@@ -36,7 +36,7 @@ npm run prepare:ios
 
 
 
-This builds production web assets and a production-origin Plant package and copies them to ignored `native/ios/Web` and `native/ios/SafariResources`. It does not build an IPA. Refresh both directories from clean source before release; never ship development-origin extension builds. Model weights are not included by default.
+This builds production web assets and a production-origin Chart package and copies them to ignored `native/ios/Web` and `native/ios/SafariResources`. It does not build an IPA. Refresh both directories from clean source before release; never ship development-origin extension builds. Model weights are not included by default.
 
 
 
@@ -52,7 +52,7 @@ This builds production web assets and a production-origin Plant package and copi
 
 4. Run the Lumari scheme and native unit tests in a simulator. Fix all compiler/test failures before claiming native functionality. Verify local ES module loading, file-origin fetch, WebAssembly asset loading, crypto, canvas/Three.js and model Cache API behavior specifically in WKWebView. These are release blockers until observed; desktop WebKit is insufficient.
 
-5. Archive a signed device build. Enable Plant in Safari's extension settings, grant only the requested Garden origin access and exercise explicit toolbar/context capture. Safari's iOS UI/permissions differ from desktop; do not claim parity from a shared manifest alone.
+5. Archive a signed device build. Enable Chart in Safari's extension settings, grant only the requested Lumari origin access and exercise explicit toolbar/context capture. Safari's iOS UI/permissions differ from desktop; do not claim parity from a shared manifest alone.
 
 
 
@@ -76,7 +76,7 @@ These are source preparations. The 9 desktop browser native-adapter cases use a 
 
 | Bundled native host / durable files | Xcode build and simulator unit checks PASS; JS bridge tests | Physical device termination/quota/corruption tests and native UI integration |
 
-| Safari iOS/macOS Plant | Prepared manifest, native messaging and App Group source | Independently signed/installed/activated captures and restart tests |
+| Safari iOS/macOS Chart | Prepared manifest, native messaging and App Group source | Independently signed/installed/activated captures and restart tests |
 
 | Touch/layout | Automated 390 px browser viewport | Physical iPhone pan/pinch/select/gallery/keyboard/safe areas/rotation/VoiceOver |
 

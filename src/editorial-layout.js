@@ -1,4 +1,5 @@
 const clamp=(value,low,high)=>Math.max(low,Math.min(high,value));
+export const EDITORIAL_LAYOUT_VERSION=2;
 export function editorialColumns(width){return width<520?1:width<760?2:width<1040?3:4;}
 const templateCache=new Map();
 // A spread is composed as a whole. Every rectangle meets a shared row or
@@ -36,7 +37,9 @@ function evaluate(cards,index,slots,config){
    if(card.tier>=3&&slot.span===1)cost+=1.4;
    const imageArea=Math.max(50,h-88),ratio=width/imageArea;
    cost+=Math.abs(Math.log(ratio/(card.aspect||1.45)))*.22;
-  }else if(slot.rowSpan>1&&slot.span===1)cost+=.7;
+  // Owner-approved compact text treatment: a strong note may be wide, while
+  // additional vertical space must earn its place in the complete spread.
+  }else if(slot.rowSpan>1)cost+=2.4;
   const natural=card.sizes[slot.span].height;blank+=Math.max(0,h-natural)*width;
   return {id:card.id,x:slot.column*(unit+gap),y:slot.row*(height+gap),width,height:h,area:width*h,tier:card.tier,score:card.score};
  });

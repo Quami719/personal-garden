@@ -9,10 +9,13 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Atlas from "./Atlas";
 import {createNativeBackups} from './native-backup.js';
 import {createThreadCache} from "./thread-cache.js";
+import {createDerivedThreadPersistence} from './derived-threads.js';
 import {useChartDelivery} from "./chart-capture";
 import Preservation, {RecoveryPanel,maintainExternalBackup} from './PreservationSettings.jsx';
 import {backupBlob,readBackup} from './backup';
-import Garden, {clearGardenTransitions} from "./Garden";
+import {clearGardenTransitions} from './Garden';
+import Garden from './WindowedGarden.jsx';
+import {createGardenPlanCache} from './garden-presentation.js';
 import { gardenWeights } from "./garden-composition";
 import { optimizeImage } from "./images";
 import { storageRoom } from "./image-policy";
@@ -29,7 +32,7 @@ import {
   validateCollection,
   deleteSpark,
 } from "./engine";
-import { readCollection, writeCollection, imageColors, requestPersistentStorage, storageSettings, nativeStorage } from "./storage";
+import { readCollection, writeCollection, imageColors, requestPersistentStorage, storageSettings, derivedThreadStorage, nativeStorage } from "./storage";
 import { exampleCollection,refreshExampleLayout,refreshExampleActivity } from "./examples";
 import "./style.css";
 const nativeBackups=nativeStorage?createNativeBackups(window.webkit.messageHandlers.lumariStorage):null;
@@ -636,7 +639,9 @@ export default function App() {
         if(refreshed!==data){data=refreshed;await writeCollection(data);}
         const migrated=finalizeEmbeddings(finalizeEmbeddings(data,'text',PRODUCTION_MODELS.text),'visual',PRODUCTION_MODELS.visual);
         if(migrated!==data){data=migrated;await writeCollection(data);}
+        const restoredThreads=await derivedThreads.current.load(data);
         if (live) {
+          if(restoredThreads)threadCache.current.restore(data,restoredThreads);
           current.current = data;
           setCollection(data);
           (async()=>{if(!await storageSettings('persistentStorageRequested')) {
@@ -707,8 +712,17 @@ export default function App() {
     collectionEpoch.current++;contextDrafts.current.clear();modelAbort.current?.abort();current.current=data;setCollection(data);setFatal('');resetScope();setModal(null);tell('Collection restored from the selected recovery point.');
   }
   const threadCache=useRef();if(!threadCache.current)threadCache.current=createThreadCache();
+  const gardenPlans=useRef();if(!gardenPlans.current)gardenPlans.current=createGardenPlanCache();
+  const derivedThreads=useRef();if(!derivedThreads.current)derivedThreads.current=createDerivedThreadPersistence((_key,value)=>derivedThreadStorage(value),{encoding:nativeStorage?'base64':'array-buffer'});
   useChartDelivery({ready:!!collection,current:()=>current.current,commit,onError:tell,threadsForCollection:g=>threadCache.current(g)});
   const threads = useMemo(() => threadCache.current(collection), [collection]);
+  useEffect(()=>{
+    if(!collection)return;const task=new AbortController();let timer,idle;
+    const save=()=>derivedThreads.current.save(collection,threads,{signal:task.signal});
+    const schedule=()=>{clearTimeout(timer);if(document.hidden)return;timer=setTimeout(()=>{if(globalThis.requestIdleCallback)idle=requestIdleCallback(save,{timeout:5000});else save();},1500);};
+    const visibility=()=>{if(document.hidden){clearTimeout(timer);if(idle!==undefined)globalThis.cancelIdleCallback?.(idle);}else schedule();};
+    document.addEventListener('visibilitychange',visibility);schedule();return()=>{task.abort();clearTimeout(timer);if(idle!==undefined)globalThis.cancelIdleCallback?.(idle);document.removeEventListener('visibilitychange',visibility);};
+  },[collection,threads]);
   const constellations = useMemo(
     () => (collection ? buildConstellations(collection.sparks, threads) : []),
     [collection?.sparks, threads],
@@ -1329,6 +1343,8 @@ export default function App() {
             <Garden
               ref={gardenLayout}
               initialScroll={gardenScroll.current}
+              selectedId={selected}
+              planCache={gardenPlans.current}
               layoutKey={collectionSignature}
               weights={weights}
               transition={transition}

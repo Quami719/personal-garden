@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import {test,expect} from '@playwright/test';
 async function open(page){await page.goto('/');await page.getByRole('banner').getByRole('button',{name:'Chart',exact:true}).waitFor();await page.locator('.constellation-label:visible').first().waitFor();}
-async function wholeGarden(page){await page.getByRole('button',{name:'Garden',exact:true}).click();await expect(page.locator('.garden-content .content-card')).toHaveCount(40);}
+async function wholeGarden(page){await page.getByRole('button',{name:'Garden',exact:true}).click();await expect(page.locator('.garden-content .masonry')).toHaveAttribute('data-spark-count','40');}
 async function selectSpark(page){const title=await page.evaluate(async()=>{const {readCollection}=await import('/src/storage.js');return (await readCollection()).sparks.find(s=>s.type==='note').title;});await page.getByLabel('Search your Sparks',{exact:true}).fill(title);await page.locator('.search-results').getByRole('button',{name:title,exact:true}).click();await page.getByLabel('Search your Sparks',{exact:true}).fill('');await expect(page.getByRole('complementary',{name:'Selected Spark'})).toBeVisible();}
 
 test('Reset clears a constellation focus and restores the full collection and original Atlas rendering',async({page})=>{

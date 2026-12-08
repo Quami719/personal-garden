@@ -1,3 +1,7 @@
+## Required human performance review
+
+Performance acceptance remains **PENDING human review** of the report package. Record the reviewer, date, evidence and scope decision using [the review record](docs/PERFORMANCE_REVIEW.md). Automated passes and prior model/appearance approvals are separate from this requirement.
+
 ## 2026-12-06 - approved models, release validation and measured limits
 
 The owner approved MiniLM + DINOv2 replacement selection and the final stellar appearance. Optional pinned weights total 47,424,313 bytes; CLIP vectors remain active until atomic staged replacement completes. Human relevance metrics are not invented from that approval. Runtime disposal preserves the parent's verified offline cache; cancellation/failure/retry checks and complete built offline reloads pass.
@@ -220,3 +224,15 @@ Persisted Chart activity, twinkling, Rediscovery/Thread illumination and Context
 
 
 User direction: prioritize completing the application. Do not run further resource calculations during implementation unless requested; the earlier baseline is sufficient for now.
+
+## Approved exact delivery and compact Garden — 7 December 2026
+
+The owner approved exact pair updates, private durable derived-Thread storage and windowed presentation of the complete personalized Garden. The owner then explicitly selected the compact text-card draft. Layout version 2 favors single-row text placements while preserving raw relationship scores, weighting tiers, image treatment and the existing editorial search. Atlas rendering, models, discovery criteria, saved coordinates and the 1,000-Spark safeguard remain unchanged.
+
+Current verification: **236 unit checks and 51 targeted application cases pass** across Chromium, Firefox and Windows WebKit. Coverage includes complete composition/pixel comparison in both themes at 1200/820/390 pixels; full logical keyboard traversal with bounded mounted cards; unchanged-plan return without card measurements; offscreen selection; scroll return/resize; privacy scope and fail-closed migrations; cache reload/corruption; exact large-collection placement; and Reset/blank-space deselection. The actual 1440-pixel desktop captures show the approved compact sizing; they are not labeled unchanged against the earlier oversized composition. The original full-suite Firefox SVG raster discrepancy and passing repeated-original control are retained in local verification evidence.
+
+The optional cache never truncates the understood graph. It is separate from personal backup serialization and sanitized disclosure, is skipped beyond its budget and cannot acknowledge capture. The first unknown Garden still needs full measurement; graph memory and original assets are not yet fully bounded. See [implementation details](docs/DESIGN_PRESERVING_DELIVERY.md).
+
+The new native cache source/test requires fresh Apple execution. Earlier simulator/model/extension evidence keeps its original scope. Human production-performance acceptance, physical installed-host/device checks and larger-than-1,000 readiness remain pending. No new broad resource measurements were made.
+
+The refreshed public sample passes **12 browser cases**, including isolated selection, both themes, phone layout, WebGL fallback and preservation of an existing personal collection. The production shell passes **three offline full-page reload cases** across the browser engines. Both Pages and application builds pass the deployment privacy audit. These shell checks are separate from the earlier full offline model-inference runs. A first offline test invocation selected no tests because npm consumed the filter option; its log is retained and the corrected direct Playwright invocation passed all three selected cases.

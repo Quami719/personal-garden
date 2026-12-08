@@ -8,3 +8,5 @@
 .packed.weighted.editorial .image h2{font-size:1.1rem;margin-bottom:0}
 .packed.weighted.editorial .image p,.packed.weighted.editorial .card-weight,.packed.weighted.editorial .card-date,.packed.weighted.editorial .card-kind{display:none}
 @media(max-width:520px){.packed.weighted.editorial .content-card .card-copy{padding:18px}.packed.weighted.editorial .content-card h2{font-size:1.2rem}.packed.weighted.editorial .content-card[data-tier="4"] h2{font-size:1.4rem}}
+.garden-reader-navigation{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;padding:0}
+.garden-reader-navigation:focus-visible{position:fixed;z-index:20;top:100px;left:24px;width:auto;height:auto;clip:auto;clip-path:none;padding:12px;background:var(--panel);border:1px solid var(--line)}

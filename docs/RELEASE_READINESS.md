@@ -23,6 +23,8 @@ A later rendering refinement avoids rewriting settled label styles during statio
 
 ## Resource acceptance — still open at dense scale
 
+**Human review of the performance reports is required and remains PENDING.** Complete the [performance review record](PERFORMANCE_REVIEW.md) with reviewer, date, evidence, decision and accepted scope. Automated checks and the owner's model/appearance approvals do not waive this gate.
+
 Final observation `2026-12-07T04-49-55-732Z-resources-4c76174b` used a fresh synthetic collection, a 402 x 874 desktop Chromium viewport at DPR 3, and explicitly verified D3D11 hardware rendering. No sampling errors occurred. Detailed hardware, process samples, raw files and mobile assumptions remain in the local performance-review package.
 
 - Forty-Spark Atlas: p95 animation-frame gap 16.8 ms, mean sampled CPU about 1.0% of the workstation's total logical capacity.
@@ -34,6 +36,8 @@ Final observation `2026-12-07T04-49-55-732Z-resources-4c76174b` used a fresh syn
 Earlier default headless Chromium used SwiftShader software graphics; Windows WebKit reports a synthetic Apple GPU string. Those runs are retained as diagnostics and are not hardware-GPU or phone measurements. Mobile throughput/memory ranges are disclosed planning assumptions, not calibrated device results. No battery/thermal conclusion or validated minimum phone specification is claimed.
 
 ## Checks requiring physical Apple hardware or a signing identity
+
+Native distribution is not complete: there are no published Windows installers, macOS application packages or signed iOS downloads. The currently usable delivery is the hosted web app, configured for browser installation with a standalone manifest and cached shell. Users do not need Node.js or other developer tools for hosted use. Optional models download in-app; browser-wide Chart capture uses a separate extension. Actual installed-app behavior on each platform remains a validation gate, separate from browser-engine tests.
 
 1. iPhone/iPad Safari and installed PWA: touch pan/pinch/select, blank-space deselection, reset, keyboard/VoiceOver, safe areas, rotation and offline reopening.
 2. Signed native app and Safari extension: activation, toolbar/context capture, App Group delivery, app termination/retry, backup import/export and share cancellation with real Files providers.

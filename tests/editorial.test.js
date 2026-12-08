@@ -16,6 +16,9 @@ test('All Threads uses the same visual hierarchy as Behavior for equal scores',(
  const all=gardenWeights(sparks,threads),behavior=gardenWeights(sparks,threads,{dimension:'behavioral'});
  for(const spark of sparks){assert.ok(Math.abs(all.get(spark.id).score-behavior.get(spark.id).score)<1e-10);assert.equal(all.get(spark.id).tier,behavior.get(spark.id).tier);}
 });
+test('approved compact text cards avoid two-row whitespace while keeping weights and media roles',()=>{
+ const input=Array.from({length:12},(_,i)=>({id:'compact-'+i,type:i%5===0?'image':'note',tier:4,score:.85,aspect:1.45,sizes:{1:{height:130,minHeight:110},2:{height:110,minHeight:90}}})),before=structuredClone(input),result=composeEditorial(input,{width:1320,columns:4,gap:20});assert.deepEqual(input,before);assert.deepEqual(result.rectangles.map(r=>r.id),input.map(r=>r.id));const text=result.rectangles.filter(r=>input.find(c=>c.id===r.id).type==='note');assert.ok(text.every(r=>r.height<300));assert.ok(result.rectangles.some(r=>input.find(c=>c.id===r.id).type==='image'&&r.height>300));
+});
 
 import {layoutMetrics} from '../benchmarks/design/layout-metrics.js';
 test('layout evidence distinguishes internal holes from gutters and deliberate incomplete tails',()=>{

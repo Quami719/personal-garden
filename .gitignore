@@ -39,3 +39,11 @@ native/ios/simulator-selection.json
 /scripts/review-organic-placement.mjs
 /scripts/review-saved-spatial.mjs
 /scripts/summarize-design-review.mjs
+
+/reports/
+
+/PROJECT_HOME.local.md
+
+# Owner-local architecture/performance evidence is not a public source artifact.
+/outputs/architecture-audit/
+/outputs/design-preserving-optimization/
