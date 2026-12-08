@@ -150,3 +150,8 @@ The user requires matching terminology throughout the code. The target, scheme, 
 ## Privacy source revision
 
 Collection schema 3 and native storage/backup bridge protocol 3 protect privacy preferences and Context from older writers. Existing schema-2 files hydrate privately after integrity checks; canonical permissions normalize on read/write/recovery. Nested Chart capture/inbox protocol 2 remains unchanged. The native XCTest source now checks private defaults, malformed-permission rejection, independent Context permissions and restore preservation. Bundled web/Safari resources are regenerated. This is prepared source and JavaScript adapter evidence; it is not Xcode compilation or Apple execution.
+
+
+## Current private-cache validation
+
+[Apple run 47957003357](https://github.com/Quami719/personal-garden/actions/runs/47957003357) builds source `d553502` using Xcode 26.6 and an iPhone 17 simulator on iOS 26.2. All 15 storage/file-transfer tests pass, including privacy defaults/recovery and the new private derived-cache separation test. Later visual-test/documentation edits do not alter native/bundled application inputs. Artifact `native-simulator-evidence` contains the result bundle and selected toolchain/simulator record. This does not validate signed installation, native UI, Safari activation, Files providers, physical memory, battery or thermals.

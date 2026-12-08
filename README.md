@@ -135,3 +135,6 @@ Atlas navigation: click empty space to dismiss Spark details; double-click empty
 Human review of the performance report package is required. Sign-off is PENDING; complete the [review record](docs/PERFORMANCE_REVIEW.md) before accepting a stated performance scope. Automated passes and model/appearance approvals do not close this gate.
 
 The [approved design-preserving delivery changes](docs/DESIGN_PRESERVING_DELIVERY.md) add exact pair updates, private compact Thread persistence, and viewport-aware presentation of the complete Garden. The owner also approved compact text-card sizing. Discovery criteria, relationship scores, Atlas appearance and the 1,000-Spark safeguard remain intact. Local investigation/review evidence lives in `outputs/design-preserving-optimization/`; it is excluded from publication. Production-performance acceptance remains pending.
+
+
+Current privacy verification and requirement coverage are recorded in [the privacy acceptance audit](docs/PRIVACY_ACCEPTANCE.md): 236 unit checks, 51 targeted three-engine application cases, fresh local-model/extension/visual checks and 15 Apple simulator storage/file-transfer tests. Full remote regression outcomes are available in [draft PR #3 checks](https://github.com/Quami719/personal-garden/pull/3/checks). Signed physical-device integration and human performance acceptance remain separate.
