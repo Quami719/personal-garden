@@ -113,4 +113,21 @@ final class CollectionFilesTests: XCTestCase {
         XCTAssertEqual(restored[1]["context"] as? String, "Synthetic personal thought")
     }
 
+    func testDerivedThreadsRemainSeparateFromSettingsAndAuthoritativeCheckpoints() throws {
+        let files = try CollectionFiles(root: root)
+        _ = try files.write(collection(), expected: 0, chart: nil)
+        _ = try files.setting("theme", value: "light")
+        let packet: [String: Any] = ["version": 1, "encoding": "base64", "data": "fixture-only", "checksum": "fixture-only"]
+        _ = try files.derivedThreads(packet)
+        let reopened = try CollectionFiles(root: root)
+        XCTAssertEqual((try reopened.derivedThreads(nil) as? [String: Any])?["data"] as? String, "fixture-only")
+        XCTAssertEqual(try reopened.setting("theme", value: nil) as? String, "light")
+        XCTAssertEqual(try reopened.list().count, 1)
+        XCTAssertEqual(try reopened.read()["revision"] as? Int, 1)
+        try Data("damaged".utf8).write(to: root.appendingPathComponent("derived-threads-v1.json"))
+        XCTAssertThrowsError(try reopened.derivedThreads(nil))
+        XCTAssertEqual(try reopened.read()["revision"] as? Int, 1)
+        _ = try reopened.derivedThreads(NSNull())
+        XCTAssertTrue(try reopened.derivedThreads(nil) is NSNull)
+    }
 }

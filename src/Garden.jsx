@@ -3,6 +3,11 @@ import {composeEditorial,editorialColumns,measureEditorial,fitEditorialExcerpts}
 import './editorial.css';
 const ghosts=new Set();
 export function clearGardenTransitions(){for(const root of ghosts){for(const animation of root.getAnimations({subtree:true}))animation.cancel();root.remove();}ghosts.clear();}
+export function collapseGarden(el,p){
+ if(p.reducedMotion||!el)return;clearGardenTransitions();const root=document.createElement('div');root.className=el.className+' garden-transitions';root.setAttribute('aria-hidden','true');root.inert=true;Object.assign(root.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',zIndex:'6',pointerEvents:'none',margin:'0'});document.body.append(root);ghosts.add(root);const animations=[];
+ for(const node of el.querySelectorAll('.content-card')){const rect=node.getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight||rect.right<0||rect.left>innerWidth)continue;const point=p.project(node.dataset.id);if(!point)continue;const clone=node.cloneNode(true);clone.disabled=true;Object.assign(clone.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',margin:'0',transformOrigin:'center',pointerEvents:'none'});root.append(clone);for(const content of clone.children)animations.push(content.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}));const diameter=Math.max(.1,(point.radius||2)*2),target=`translate(${point.x-rect.left-rect.width/2}px,${point.y-rect.top-rect.height/2}px) scale(${diameter/rect.width},${diameter/rect.height})`;animations.push(clone.animate([{transform:'none',opacity:1},{transform:target,borderRadius:'50%',backgroundColor:getComputedStyle(document.documentElement).getPropertyValue('--text'),opacity:0}],{duration:480,easing:'cubic-bezier(.22,.7,.2,1)',fill:'forwards'}));}
+ Promise.allSettled(animations.map(a=>a.finished)).then(()=>{root.remove();ghosts.delete(root);});
+}
 const Garden=forwardRef(function Garden({children,weights,transition,reducedMotion,project,initialScroll=0,layoutKey=''},ref){
  const host=useRef(),latest=useRef(),oldLayout=useRef(new Map()),oldKey=useRef(),lastWidth=useRef(0),lastWeights=useRef(),animated=useRef(new WeakSet());latest.current={weights,transition,reducedMotion,project,initialScroll};
  const signature=layoutKey+'|'+Children.toArray(children).map(child=>child.key).join(',');

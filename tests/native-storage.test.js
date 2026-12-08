@@ -1,6 +1,7 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
 import {createNativeStorage} from '../src/native-storage.js';
 const collection={schema:3,sparks:[],manualThreads:[],dismissedThreads:[],settings:{}};
+test('optional native derived cache uses a separate host action without changing collection revisions',async()=>{const calls=[],storage=createNativeStorage({postMessage:async m=>{calls.push(m);return m.action==='read'?{revision:3,collection}:null;}});await storage.read();await storage.derivedThreads({version:1,data:'isolated'});await storage.derivedThreads();assert.deepEqual(calls.slice(1).map(m=>m.action),['derived-threads','derived-threads']);assert.equal(calls[1].value.data,'isolated');assert.equal('value' in calls[2],false);});
 test('native bridge waits for durable host acknowledgement and carries the revision and chart receipt atomically',async()=>{
  const calls=[];let finish;const storage=createNativeStorage({postMessage:async message=>{calls.push(message);if(message.action==='read')return {revision:9,collection};if(message.action==='write')return new Promise(resolve=>finish=resolve);}});
  await storage.read();let settled=false;const operation=storage.write(collection,{chart:{id:'native-chart-00001',sparkId:'item'}}).then(()=>settled=true);await Promise.resolve();await Promise.resolve();assert.equal(settled,false);assert.equal(calls[1].revision,9);assert.equal(calls[1].chart.id,'native-chart-00001');finish({revision:10});await operation;assert.equal(settled,true);

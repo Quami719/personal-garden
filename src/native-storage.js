@@ -20,6 +20,7 @@ export function createNativeStorage(handler) {
     list:()=>call('list'),
     async restore(id,{confirmed=false}={}){if(!confirmed)throw new Error('Confirm before restoring an older collection, which may contain deleted items.');const result=await call('restore',{id,confirmed,revision});if(!Number.isSafeInteger(result?.revision)||result.revision<1||!result.collection){revision=undefined;throw Error('Native restore response is incomplete. Reopen the collection before writing.');}const collection=importCollection(result.collection),quiet=quietCollectionActivity(collection);revision=result.revision;if(quiet!==collection){const saved=await call('write',{collection:quiet,revision,chart:null});if(!Number.isSafeInteger(saved?.revision)||saved.revision<=revision){revision=undefined;throw Error('Native activity suppression was not acknowledged. Reopen the collection before writing.');}revision=saved.revision;}return quiet;},
     setting:(key,value)=>call('setting',{key,...(value===undefined?{}:{value})}),
+    derivedThreads:value=>call('derived-threads',value===undefined?{}:{value}),
     receipt:id=>call('receipt',{id}),
   };
 }

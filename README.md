@@ -16,6 +16,8 @@ Meaning grows through attention. The Atlas offers an expansive space to explore;
 
 ## Run and review
 
+Use this repository folder as the independent Lumari project root; it does not depend on a Codex workspace. Run the commands below from this folder. Local review packages live in `reports/`, with the performance report at `reports/performance-review/index.html` and its pending human review record at `reports/performance-review/HUMAN_REVIEW.md`. Reports and machine-specific evidence are excluded from Git and app builds.
+
 Node.js 22 or newer (Lumari 0.2.0, Collection schema 3 / Chart protocol 2 / native storage protocol 3):
 
 ```sh
@@ -103,7 +105,7 @@ An internal allowlisted boundary can construct sanitized local content; graph-de
 
 Content stays in browser IndexedDB, or app-managed native files when running inside the prepared iOS host. Optional model installation contacts Hugging Face/CDNs for public artifacts. The inference runtime is bundled with the app and runs in a local worker; it does not require a runtime CDN. Installed models support offline relaunch while browser caches remain available. Page-details retrieval contacts only an explicitly entered source without credentials/referrer. The PWA caches its shell after a successful load; cache availability and eviction remain browser-controlled.
 
-`npm run prepare:ios` prepares a bundled SwiftUI/WKWebView app and Safari App Group capture source. Xcode compilation, signing, simulator and physical-device checks are NOT TESTED here. This is not a ready App Store/TestFlight release. See [iOS readiness](./docs/IOS_READINESS.md) and [privacy/storage](./docs/PRIVACY_AND_STORAGE.md).
+`npm run prepare:ios` prepares a bundled SwiftUI/WKWebView app and Safari App Group capture source. Xcode compilation and native simulator units have passed in CI. Signing, installed Safari integration and physical-device acceptance remain unverified. No signed App Store/TestFlight download is provided. See [iOS readiness](./docs/IOS_READINESS.md) and [privacy/storage](./docs/PRIVACY_AND_STORAGE.md).
 
 ## Verification tiers and limits
 
@@ -127,3 +129,12 @@ The header Chart button is icon-only and square (44 by 44 pixels), retaining its
 
 
 Atlas navigation: click empty space to dismiss Spark details; double-click empty space to clear the Spark/Constellation selection and orbit pivot. Reset clears the current focus and filters and returns to the full Atlas, including normal visibility of all Sparks and Threads.
+
+## Human performance acceptance
+
+Human review of the performance report package is required. Sign-off is PENDING; complete the [review record](docs/PERFORMANCE_REVIEW.md) before accepting a stated performance scope. Automated passes and model/appearance approvals do not close this gate.
+
+The [approved design-preserving delivery changes](docs/DESIGN_PRESERVING_DELIVERY.md) add exact pair updates, private compact Thread persistence, and viewport-aware presentation of the complete Garden. The owner also approved compact text-card sizing. Discovery criteria, relationship scores, Atlas appearance and the 1,000-Spark safeguard remain intact. Local investigation/review evidence lives in `outputs/design-preserving-optimization/`; it is excluded from publication. Production-performance acceptance remains pending.
+
+
+Current privacy verification and requirement coverage are recorded in [the privacy acceptance audit](docs/PRIVACY_ACCEPTANCE.md): 236 unit checks, 51 targeted three-engine application cases, fresh local-model/extension/visual checks and 15 Apple simulator storage/file-transfer tests. Full remote regression outcomes are available in [draft PR #3 checks](https://github.com/Quami719/personal-garden/pull/3/checks). Signed physical-device integration and human performance acceptance remain separate.

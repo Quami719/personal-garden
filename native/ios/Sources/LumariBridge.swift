@@ -3,6 +3,7 @@ import WebKit
 
 final class LumariBridge: NSObject, WKScriptMessageHandlerWithReply {
     private let queue = DispatchQueue(label: "personal-collection.durable-files")
+    private let derivedQueue = DispatchQueue(label: "lumari.derived-threads", qos: .utility)
     private let files: CollectionFiles
     private let inbox: ChartInbox
     private let backups: CollectionBackupBridge
@@ -12,6 +13,13 @@ final class LumariBridge: NSObject, WKScriptMessageHandlerWithReply {
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage, replyHandler: @escaping (Any?, String?) -> Void) {
         guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.protocol == "file", let body = message.body as? [String: Any], body["version"] as? Int == 3, let action = body["action"] as? String else { replyHandler(nil, "Untrusted storage request."); return }
         if action.hasPrefix("backup-") { backups.handle(body, reply: replyHandler); return }
+        if action == "derived-threads" {
+            derivedQueue.async {
+                do { replyHandler(try self.files.derivedThreads(body["value"]), nil) }
+                catch { replyHandler(["error": error.localizedDescription, "name": "DerivedCacheUnavailable"], nil) }
+            }
+            return
+        }
         queue.async {
             do {
                 func value<T>(_ key: String) throws -> T {

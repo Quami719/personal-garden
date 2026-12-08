@@ -2,7 +2,8 @@ import Foundation
 import CoreFoundation
 import CryptoKit
 
-// All calls are serialized by LumariBridge. The head replacement is the commit
+// Authoritative calls are serialized by LumariBridge; its independent derived
+// file has a separate utility queue. The head replacement is the commit
 // point; acknowledgment additionally requires the committed receipt ledger.
 // Pre-publication failure leaves the previous head authoritative. No auto-restore.
 final class CollectionFiles {
@@ -202,6 +203,23 @@ final class CollectionFiles {
         let ledger = try committedReceipts()
         let result = try write(collection, expected: expected ?? currentRevision, chart: nil, inheritedReceipts: ledger, recoveryRevision: currentRevision)
         return result.merging(["collection": collection]) { _, new in new }
+    }
+    // Optional, replaceable data; never included in collection checkpoints or
+    // receipts. Atomic publication cannot compromise authoritative preservation.
+    func derivedThreads(_ value: Any?) throws -> Any {
+        let url = root.appendingPathComponent("derived-threads-v1.json")
+        if let value = value {
+            if value is NSNull { if fm.fileExists(atPath: url.path) { try fm.removeItem(at: url) }; return NSNull() }
+            guard value is [String: Any] else { throw failure("Invalid derived cache.") }
+            let data = try bytes(value)
+            guard data.count <= 24 * 1024 * 1024 else { throw failure("Derived cache exceeds its budget.") }
+            try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            return NSNull()
+        }
+        guard fm.fileExists(atPath: url.path) else { return NSNull() }
+        let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+        guard size <= 24 * 1024 * 1024 else { throw failure("Derived cache exceeds its budget.") }
+        return try json(url)
     }
     func setting(_ key: String, value: Any?) throws -> Any {
         guard key.count <= 100 else { throw failure("Invalid setting key.") }

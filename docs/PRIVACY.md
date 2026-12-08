@@ -1,6 +1,6 @@
 # Lumari privacy foundation
 
-The local implementation is verified in the supported browser test environment. Native Apple execution remains a separate outstanding gate; prepared source and Windows WebKit are not evidence of an Apple run.
+The local privacy foundation has current browser, model, installed-extension and Apple simulator unit evidence. Signed native UI, Safari activation and physical-device integration remain separate release gates. See [the requirement audit](PRIVACY_ACCEPTANCE.md).
 
 ## Principles and controls
 
@@ -35,7 +35,7 @@ Content's eligibility flag has no effect while visibility is private. Metadata m
 
 Schema 1 and 2 import adapters force every Spark private; those older formats cannot provide disclosure consent. Context, original content, IDs, coordinates, visits, images, relationships, activity timestamps and model provenance are preserved. Canonical schema 3 backups retain explicit valid preferences. Browser recovery verifies original checksummed snapshot and asset bytes before translating old documents in memory. Old checkpoint bytes are not rewritten by reading them. Older database-version writers cannot reopen the upgraded store, and older schema importers reject new backups rather than silently stripping privacy fields. Existing native identities/containers remain unchanged by this privacy update.
 
-Native source normalizes privacy on read/write/recovery and upgrades schema 2 reads. The storage bridge rejects older protocol requests; nested Chart messages remain protocol 2. Native source still requires Apple compilation/execution; Windows JavaScript tests are not that evidence.
+Native source normalizes privacy on read/write/recovery and upgrades schema 2 reads. The storage bridge rejects older protocol requests; nested Chart messages remain protocol 2. The privacy foundation has Apple simulator unit evidence recorded below; later native source changes require their own Apple compilation/execution. Windows JavaScript tests are not that evidence.
 
 ## Internal disclosure boundary
 
@@ -65,7 +65,7 @@ Personal backup files retain the complete owner collection: Only me Sparks, orig
 
 Backups are unencrypted and may contain sensitive information. User-authorized backup folders and operating-system Files/share destinations may have their own synchronization or transmission behavior. Browser-local storage is not encryption and does not protect against another person using the same browser profile, compromised same-origin code, profile loss, device access, browser clearing/eviction or native app deletion. Local checksums detect corruption; they are not authentication against a hostile actor controlling the device.
 
-## Verification status
+## Earlier privacy checkpoint evidence
 
 - **209 unit checks pass.** Coverage includes defaults/malformed metadata; schema 1/2 conversion; preserved checksum-validated records; older-writer rejection; independent permissions; explicit bulk confirmation; unchanged owner graph/significance; complete backup/recovery; and private-input noninterference even when the owner graph changes.
 - **147 distinct application browser cases are covered across Chromium, Firefox and Windows WebKit.** The broad run passed 139/147. Eight failures exposed two test assumptions: the demo now intentionally twinkles, and the request guard assumed a fixed test port. The established-star fixture is now explicitly quiet and the guard uses the actual origin. All nine targeted reruns pass, covering every affected case. The broad suite also covers Context, Garden composition, navigation, images, legacy migration, native backup adapters, Rediscovery and stellar rendering.
@@ -78,7 +78,19 @@ Backups are unencrypted and may contain sensitive information. User-authorized b
 
 Local evidence: .test-data/privacy-final-unit.log; privacy-full-browser.log; privacy-final-harness.log; privacy-browser-verified.log; privacy-header-verified.log; privacy-lifecycle.log; privacy-models.log; privacy-production.log; privacy-extension.log; privacy-native-prepare.log. These files contain test-environment records and are not committed. Browser captures live under test-results/ and are likewise local/CI artifacts.
 
+## Current verification — 7 December 2026
+
+The current shared/browser unit suite passes **236 tests** and the targeted three-engine integration suite passes **51 cases**. Three fresh real-model cases verify pinned local inference and unchanged vectors/provenance after a Public preference change with model downloads unavailable. Four fresh installed Chromium extension cases verify durable/legacy private capture delivery. Three corrected visual/privacy reruns explicitly wait for the applied Ink theme and light background before capture; both visibility states are also inspected at desktop and phone widths in both themes. The earlier mislabeled Ink capture is superseded, not counted as light-theme proof. Pages and application builds, 12 public-sample cases, three built-shell offline reload cases and all three deployment-package privacy audits pass.
+
+Apple simulator run [47957003357](https://github.com/Quami719/personal-garden/actions/runs/47957003357) builds and executes **15 tests with zero failures** at source `d553502`, including private defaults, recovery, disposable-cache separation and file transfers. Subsequent changes to the visual test/documentation do not modify native or bundled application inputs. Raw current evidence remains local in `.test-data/privacy-current-model.log`, `privacy-current-extension.log`, `privacy-current-visual.log`, `privacy-current-native.log`, `privacy-current-native/` and `privacy-verified-visuals/`. The complete remote browser suite runs against the review branch; current outcomes are available in [draft PR #3 checks](https://github.com/Quami719/personal-garden/pull/3/checks). This is distinct from human performance and signed physical-device acceptance.
+
 ## Objective audit
+
+### Subsequent exact-cache and Garden integration — 7 December 2026
+
+The approved execution improvements add a private, disposable exact-Thread cache and windowed Garden presentation. The cache is separate from authoritative collection checkpoints, receipt ledgers, complete owner backups and sanitized disclosure documents. Browser storage uses a dedicated binary record; native source uses a separate atomic file and utility queue. Cache corruption, incompatibility or its 16 MiB binary budget causes exact recalculation, never relationship pruning or replacement of an invalid collection. Browser quota recovery may evict the optional cache before retrying an aborted authoritative write once.
+
+Bulk privacy continues to use the complete filtered logical collection, independent of mounted cards. Owner graph caches, scores and layout do not cross the disclosure boundary. The current unit suite passes 236 checks; targeted three-engine integration results are recorded in the current acceptance entry. Earlier privacy/model/offline/native results above retain their original scope and are not silently presented as new runs. Fresh Apple run [47957003357](https://github.com/Quami719/personal-garden/actions/runs/47957003357) passes all 15 native storage/file-transfer tests, including the new derived-cache separation and existing privacy/recovery cases. It uses Xcode 26.6 and an iPhone 17 simulator running iOS 26.2, with no physical-device or resource acceptance claim. See [delivery details](DESIGN_PRESERVING_DELIVERY.md).
 
 | Goal sections | Implemented safeguard and evidence |
 | --- | --- |
