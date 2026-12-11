@@ -18,6 +18,8 @@ import Garden from './garden/OrganicGarden.jsx';
 import {gardenPreferences} from './garden/preferences.js';
 import {createGardenReadingState} from './garden/reading-state.js';
 import {atlasPreferences} from './atlas-preferences.js';
+import SettingsSwitch from './SettingsSwitch.jsx';
+import SettingsSaturation from './SettingsSaturation.jsx';
 import {createGardenPlanCache} from './garden-presentation.js';
 import { gardenWeights } from "./garden-composition";
 import { optimizeImage } from "./images";
@@ -38,6 +40,7 @@ import {
 import { readCollection, writeCollection, imageColors, requestPersistentStorage, storageSettings, derivedThreadStorage, nativeStorage } from "./storage";
 import { exampleCollection,refreshExampleLayout,refreshExampleActivity } from "./examples";
 import "./style.css";
+import './settings.css';
 const nativeBackups=nativeStorage?createNativeBackups(window.webkit.messageHandlers.lumariStorage):null;
 const dims = [
   ["all", "All Threads"],
@@ -169,7 +172,7 @@ function Icon({ name, size = 18, ...props }) {
     </svg>
   );
 }
-function Modal({ title, onClose, children, wide = false, hideTitle = false }) {
+function Modal({ title, onClose, children, wide = false, hideTitle = false, className = '' }) {
   const ref = useRef(),
     previous = useRef(document.activeElement);
   useEffect(() => {
@@ -184,7 +187,7 @@ function Modal({ title, onClose, children, wide = false, hideTitle = false }) {
     <dialog
       ref={ref}
       aria-label={title}
-      className={wide ? "modal wide" : "modal"}
+      className={(wide ? "modal wide" : "modal")+(className?' '+className:'')}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -606,7 +609,9 @@ export default function App() {
     [importError, setImportError] = useState(""),
     [exploring, setExploring] = useState(false),
     [relatedLimit, setRelatedLimit] = useState(8),
-    [pageVisible,setPageVisible] = useState(()=>!document.hidden);
+    [pageVisible,setPageVisible] = useState(()=>!document.hidden),
+    [saturationPreview,setSaturationPreview] = useState(null);
+  const liveAtlasSettings=useMemo(()=>saturationPreview===null?collection?.settings:{...collection?.settings,chromaticSaturation:saturationPreview},[collection?.settings,saturationPreview]);
   const current = useRef(),
     queue = useRef(Promise.resolve()),
     graph = useRef(),
@@ -702,6 +707,10 @@ export default function App() {
       if(e.name!=='DuplicateChart')tell(`Could not save: ${e.message}. Your previous collection is intact.`);
       throw e;
     });
+  }
+  function saveSaturation(chromaticSaturation){
+    commit(g=>atlasPreferences(g.settings).chromaticSaturation===chromaticSaturation?g:{...g,settings:{...g.settings,chromaticSaturation}})
+      .finally(()=>setSaturationPreview(value=>value===chromaticSaturation?null:value)).catch(()=>{});
   }
   useEffect(()=>{
     if(!collection)return;
@@ -1101,7 +1110,7 @@ export default function App() {
           selected={selected}
           focusedIds={focusIds}
           theme={collection.settings.theme}
-          settings={collection.settings}
+          settings={liveAtlasSettings}
           reducedMotion={reducedMotion}
           active={view === "atlas"}
           panMode={panMode}
@@ -1691,7 +1700,7 @@ export default function App() {
       )}
       {modal?.kind==='privacy'&&<Modal title="Manage visibility" onClose={()=>setModal(null)} wide><BulkPrivacy snapshot={modal.snapshot} onApply={saveBulkPrivacy} onClose={()=>setModal(null)}/></Modal>}
       {modal === "settings" && (
-        <Modal title="Lumari settings" onClose={() => setModal(null)} wide>
+        <Modal title="Lumari settings" onClose={() => setModal(null)} wide className="settings-modal">
           <section className="settings-section">
             <h3>A little atmosphere</h3>
             <div className="settings-row">
@@ -1704,6 +1713,7 @@ export default function App() {
                   <button
                     key={key}
                     className={collection.settings.theme === key ? "active" : ""}
+                    aria-pressed={collection.settings.theme === key}
                     onClick={() =>
                       commit((g) => ({
                         ...g,
@@ -1716,33 +1726,25 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <label className="checkbox">
-              <input
-                type="checkbox"
-                checked={!!reducedMotion}
-                disabled={systemMotion}
-                onChange={(e) => {
-                  const value = e.target.checked;
+            <SettingsSwitch id="settings-reduce-motion" label="Reduce motion" checked={!!reducedMotion} disabled={systemMotion} hint={systemMotion?'Enabled by your device':undefined}
+                onChange={(value) => {
                   commit((g) => ({
                     ...g,
                     settings: { ...g.settings, reducedMotion: value },
                   })).catch(() => {});
-                }}
-              />
-              Reduce motion{" "}
-              {systemMotion && <small>Enabled by your device</small>}
-            </label>
+                }}/>
           </section>
           <section className="settings-section">
             <h3>Atlas</h3>
-            <div className="settings-row"><label htmlFor="atlas-chromatic-preference">Chromatic affinity</label><select id="atlas-chromatic-preference" className="garden-appearance-select" aria-label="Chromatic affinity" value={atlasPreferences(collection.settings).chromaticAffinity?'on':'off'} onChange={event=>{const chromaticAffinity=event.target.value==='on';commit(g=>({...g,settings:{...g.settings,chromaticAffinity}})).catch(()=>{});}}><option value="on">On</option><option value="off">Off</option></select></div>
-            <div className="settings-row"><label htmlFor="atlas-label-preference">Label density</label><select id="atlas-label-preference" className="garden-appearance-select" aria-label="Label density" value={atlasPreferences(collection.settings).labelDensity} onChange={event=>{const labelDensity=event.target.value;commit(g=>({...g,settings:{...g.settings,labelDensity}})).catch(()=>{});}}><option value="minimal">Minimal</option><option value="adaptive">Adaptive</option><option value="expanded">Expanded</option></select></div>
-            <div className="settings-row"><label htmlFor="atlas-stellar-preference">Stellar activity</label><select id="atlas-stellar-preference" className="garden-appearance-select" aria-label="Stellar activity" value={atlasPreferences(collection.settings).stellarActivity} onChange={event=>{const stellarActivity=event.target.value;commit(g=>({...g,settings:{...g.settings,stellarActivity}})).catch(()=>{});}}><option value="subtle">Subtle</option><option value="standard">Standard</option><option value="enhanced">Enhanced</option></select></div>
+            <SettingsSwitch id="atlas-chromatic-preference" label="Chromatic affinity" checked={atlasPreferences(collection.settings).chromaticAffinity} onChange={chromaticAffinity=>{commit(g=>({...g,settings:{...g.settings,chromaticAffinity}})).catch(()=>{});}}/>
+            <SettingsSaturation value={atlasPreferences(liveAtlasSettings).chromaticSaturation} disabled={!atlasPreferences(collection.settings).chromaticAffinity} onPreview={setSaturationPreview} onSave={saveSaturation}/>
+            <div className="settings-row"><label htmlFor="atlas-label-preference">Label density</label><select id="atlas-label-preference" className="settings-select" aria-label="Label density" value={atlasPreferences(collection.settings).labelDensity} onChange={event=>{const labelDensity=event.target.value;commit(g=>({...g,settings:{...g.settings,labelDensity}})).catch(()=>{});}}><option value="minimal">Minimal</option><option value="adaptive">Adaptive</option><option value="expanded">Expanded</option></select></div>
+            <div className="settings-row"><label htmlFor="atlas-stellar-preference">Stellar activity</label><select id="atlas-stellar-preference" className="settings-select" aria-label="Stellar activity" value={atlasPreferences(collection.settings).stellarActivity} onChange={event=>{const stellarActivity=event.target.value;commit(g=>({...g,settings:{...g.settings,stellarActivity}})).catch(()=>{});}}><option value="subtle">Subtle</option><option value="standard">Standard</option><option value="enhanced">Enhanced</option></select></div>
           </section>
           <section className="settings-section">
             <h3>Garden</h3>
-            <div className="settings-row"><label htmlFor="garden-layout-preference">Layout</label><select id="garden-layout-preference" className="garden-appearance-select" aria-label="Garden layout" value={gardenPreferences(collection.settings).layout} onChange={event=>{const gardenLayout=event.target.value;commit(g=>({...g,settings:{...g.settings,gardenLayout}})).catch(()=>{});}}><option value="organic">Organic</option><option value="traditional">Traditional</option></select></div>
-            <div className="settings-row"><label htmlFor="garden-header-preference">Image titles</label><select id="garden-header-preference" className="garden-appearance-select" aria-label="Garden image headers" value={gardenPreferences(collection.settings).appearance} onChange={event=>{const gardenAppearance=event.target.value;commit(g=>({...g,settings:{...g.settings,gardenAppearance}})).catch(()=>{});}}><option value="on-focus">On Focus</option><option value="always-visible">Always Visible</option><option value="image-only">Image Only</option></select></div>
+            <div className="settings-row"><label htmlFor="garden-layout-preference">Layout</label><select id="garden-layout-preference" className="settings-select" aria-label="Garden layout" value={gardenPreferences(collection.settings).layout} onChange={event=>{const gardenLayout=event.target.value;commit(g=>({...g,settings:{...g.settings,gardenLayout}})).catch(()=>{});}}><option value="organic">Organic</option><option value="traditional">Traditional</option></select></div>
+            <div className="settings-row"><label htmlFor="garden-header-preference">Image titles</label><select id="garden-header-preference" className="settings-select" aria-label="Garden image headers" value={gardenPreferences(collection.settings).appearance} onChange={event=>{const gardenAppearance=event.target.value;commit(g=>({...g,settings:{...g.settings,gardenAppearance}})).catch(()=>{});}}><option value="on-focus">On Focus</option><option value="always-visible">Always Visible</option><option value="image-only">Image Only</option></select></div>
             <p className="fine">Thoughts, poems and notes always show their text. Complete content is available when you open a Spark.</p>
           </section>
           <section className="settings-section">
@@ -1758,20 +1760,13 @@ export default function App() {
               Clearing browser data removes both the collection and its local recovery points.
               External backups protect a separate copy. Other site addresses have separate collections.
             </p>
-            <label className="checkbox">
-              <input
-                type="checkbox"
-                checked={!!collection.settings.keepOriginal}
-                onChange={(e) => {
-                  const value = e.target.checked;
+            <SettingsSwitch id="settings-keep-original" label="Keep original image" checked={!!collection.settings.keepOriginal}
+                onChange={(value) => {
                   commit((g) => ({
                     ...g,
                     settings: { ...g.settings, keepOriginal: value },
                   })).catch(() => {});
-                }}
-              />
-              Keep original image
-            </label>
+                }}/>
             <p className="fine">
               Off by default. Display images and thumbnails are optimized
               locally. Animated images retain their animation. Originals use
@@ -1825,47 +1820,13 @@ export default function App() {
                 Download & run visual model
               </button>
             </div>
-            {["text", "visual"].map((kind) => (
-              <label className="checkbox" key={kind}>
-                <input
-                  type="checkbox"
-                  checked={
-                    !!collection.settings[
-                      kind === "text"
-                        ? "textModelEnabled"
-                        : "visualModelEnabled"
-                    ]
-                  }
-                  disabled={
-                    modelBusy ||
-                    !collection.settings[
-                      kind === "text"
-                        ? "textModelEnabled"
-                        : "visualModelEnabled"
-                    ]
-                  }
-                  onChange={(e) => {
-                    const value = e.target.checked;
-                    if (!value) modelAbort.current?.abort();
-                    commit((g) => ({
-                      ...g,
-                      settings: {
-                        ...g.settings,
-                        [kind === "text"
-                          ? "textModelEnabled"
-                          : "visualModelEnabled"]: value,
-                      },
-                    })).catch(() => {});
-                  }}
-                />
-                Automatic {kind} updates{" "}
-                {collection.settings[
-                  kind === "text" ? "textModelEnabled" : "visualModelEnabled"
-                ]
-                  ? "enabled"
-                  : "— run the model to enable"}
-              </label>
-            ))}
+            {["text", "visual"].map((kind) => {
+              const setting=kind==="text"?"textModelEnabled":"visualModelEnabled",enabled=!!collection.settings[setting];
+              return <SettingsSwitch key={kind} id={"settings-automatic-"+kind} label={"Automatic "+kind+" updates"} checked={enabled} disabled={modelBusy||!enabled} hint={enabled?undefined:"Run the model to enable"} onChange={value=>{
+                if(!value)modelAbort.current?.abort();
+                commit(g=>({...g,settings:{...g.settings,[setting]:value}})).catch(()=>{});
+              }}/>;
+            })}
             {modelStatus && (
               <p className="fine" role="status">
                 {modelStatus}
