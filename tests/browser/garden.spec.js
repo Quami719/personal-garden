@@ -30,7 +30,12 @@ test('themes, weighted dimensions, scroll context, reduced motion and mobile lay
  await page.getByRole('button',{name:'Garden',exact:true}).click();
  await expect(page.locator('.garden-content .masonry')).toHaveAttribute('data-spark-count','40');await page.getByRole('button',{name:'Visual',exact:true}).click();await expect(page.locator('.garden-content .masonry')).toHaveAttribute('data-spark-count','9');
  await page.getByRole('button',{name:'All Threads',exact:true}).click();await page.waitForTimeout(700);
- const overlap=await page.locator('.content-card').evaluateAll(ns=>ns.some((n,i)=>ns.slice(i+1).some(m=>{const a=n.getBoundingClientRect(),b=m.getBoundingClientRect();return a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1;})));expect(overlap).toBe(false);
+ // Complementary recesses intentionally have intersecting bounding boxes.
+ // Detect actual painted-path overlap, rather than rejecting valid shapes.
+ const overlap=await page.locator('.organic-spark').evaluateAll(nodes=>{
+  const ctx=document.createElement('canvas').getContext('2d'),cards=nodes.map(n=>({box:n.getBoundingClientRect(),path:new Path2D(n.style.clipPath.slice(6,-2))}));
+  for(let i=0;i<cards.length;i++)for(let j=i+1;j<cards.length;j++){const a=cards[i],b=cards[j],left=Math.max(a.box.left,b.box.left)+1,right=Math.min(a.box.right,b.box.right)-1,top=Math.max(a.box.top,b.box.top)+1,bottom=Math.min(a.box.bottom,b.box.bottom)-1;for(let y=top;y<bottom;y+=3)for(let x=left;x<right;x+=3)if(ctx.isPointInPath(a.path,x-a.box.left,y-a.box.top)&&ctx.isPointInPath(b.path,x-b.box.left,y-b.box.top))return true;}return false;
+ });expect(overlap).toBe(false);
  await page.locator(".garden-content").evaluate(el=>el.scrollTop=900);await page.getByRole('button',{name:'Atlas',exact:true}).click();await page.getByRole('button',{name:'Garden',exact:true}).click();await expect.poll(()=>page.locator(".garden-content").evaluate(el=>el.scrollTop)).toBe(900);
  await page.emulateMedia({reducedMotion:'reduce'});await expect(page.locator('html')).toHaveAttribute('data-motion','reduced');await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
  await page.screenshot({path:test.info().outputPath('mobile-ink.png')});await page.getByRole('button',{name:'Lumari settings',exact:true}).click();await page.getByRole('button',{name:'Night Sky',exact:true}).click();await page.getByRole('button',{name:'Close dialog',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.screenshot({path:test.info().outputPath('mobile-night.png')});

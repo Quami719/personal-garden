@@ -4,7 +4,7 @@ import {applyRediscoveries} from './rediscovery-state.js';
 import {prepareDiscoveryIntents,finishDiscoveryIntents,discoveryCause} from './discovery-intents.js';
 import SparkContext from './SparkContext.jsx';
 import {withContext,textInput} from './spark-text.js';
-import {chartActivity,quietCollectionActivity,stellarActivityDescription,currentStellarActivity} from './stellar-events.js';
+import {chartActivity,quietCollectionActivity,stellarActivityDescription,currentStellarActivity,acknowledgeStellarActivity} from './stellar-events.js';
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Atlas from "./Atlas";
 import {createNativeBackups} from './native-backup.js';
@@ -14,7 +14,10 @@ import {useChartDelivery} from "./chart-capture";
 import Preservation, {RecoveryPanel,maintainExternalBackup} from './PreservationSettings.jsx';
 import {backupBlob,readBackup} from './backup';
 import {clearGardenTransitions} from './Garden';
-import Garden from './WindowedGarden.jsx';
+import Garden from './garden/OrganicGarden.jsx';
+import {gardenPreferences} from './garden/preferences.js';
+import {createGardenReadingState} from './garden/reading-state.js';
+import {atlasPreferences} from './atlas-preferences.js';
 import {createGardenPlanCache} from './garden-presentation.js';
 import { gardenWeights } from "./garden-composition";
 import { optimizeImage } from "./images";
@@ -716,6 +719,9 @@ export default function App() {
   const derivedThreads=useRef();if(!derivedThreads.current)derivedThreads.current=createDerivedThreadPersistence((_key,value)=>derivedThreadStorage(value),{encoding:nativeStorage?'base64':'array-buffer'});
   useChartDelivery({ready:!!collection,current:()=>current.current,commit,onError:tell,threadsForCollection:g=>threadCache.current(g)});
   const threads = useMemo(() => threadCache.current(collection), [collection]);
+  const gardenReading=useRef();if(!gardenReading.current)gardenReading.current=createGardenReadingState();
+  const reading=gardenReading.current({collection,threads,view,dimension,scope,from,to,query});
+  const gardenThreads=view==='garden'?reading.threads:threads;
   useEffect(()=>{
     if(!collection)return;const task=new AbortController();let timer,idle;
     const save=()=>derivedThreads.current.save(collection,threads,{signal:task.signal});
@@ -740,7 +746,7 @@ export default function App() {
     if (scope.kind === "constellation") return scope.ids;
     return [
       scope.id,
-      ...threads
+      ...gardenThreads
         .filter(
           (e) =>
             (e.source === scope.id || e.target === scope.id) &&
@@ -748,13 +754,13 @@ export default function App() {
         )
         .map((e) => (e.source === scope.id ? e.target : e.source)),
     ];
-  }, [scope, threads, dimension]);
+  }, [scope, gardenThreads, dimension]);
   const visible = useMemo(() => {
     if (!collection) return [];
     let result = collection.sparks;
     if (scopeIds) result = result.filter((i) => scopeIds.includes(i.id));
-    if (dimension !== "all" && scope?.kind !== "node") {
-      const candidates = threads.filter(
+    if (dimension !== "all" && scope?.kind !== "spark") {
+      const candidates = gardenThreads.filter(
         (e) =>
           e[dimension] > 0.18 &&
           (!scopeIds ||
@@ -778,7 +784,7 @@ export default function App() {
         (i) => i.created <= new Date(`${to}T23:59:59.999`).getTime(),
       );
     return [...result].sort((a, b) => b.created - a.created);
-  }, [collection, scopeIds, dimension, query, from, to, threads, scope]);
+  }, [collection, scopeIds, dimension, query, from, to, gardenThreads, scope]);
   const focusIds = useMemo(
     () =>
       scope || query || from || to || dimension !== "all"
@@ -803,7 +809,7 @@ export default function App() {
         ...g,
         sparks: g.sparks.map((i) =>
           i.id === id
-            ? { ...i, visits: [...(i.visits || []), Date.now()].slice(-500) }
+            ? { ...acknowledgeStellarActivity(i), visits: [...(i.visits || []), Date.now()].slice(-500) }
             : i,
         ),
       }),{discovery:discoveryCause('visit',[id])});
@@ -814,7 +820,7 @@ export default function App() {
     setSelected(null);
     setScope({ kind: "constellation", ids: constellation.ids, label: constellation.label });
     setDimension("all");
-    graph.current?.focus(constellation.position);
+    graph.current?.focus(constellation.position,constellation.ids);
     tell(`${constellation.label} · ${constellation.ids.length} connected Sparks`);
   }
   function switchView(next) {
@@ -965,12 +971,6 @@ export default function App() {
     const timer=setTimeout(()=>import('./models').then(m=>m.releaseModels()).catch(()=>{}),30000);
     return()=>clearTimeout(timer);
   },[modelBusy]);
-  const collectionSignature = collection?.sparks
-    .map(
-      (i) =>
-        `${i.id}:${i.created}:${i.title}:${i.body}:${i.image?.length || 0}`,
-    )
-    .join("|");
   useEffect(() => {
     if (view !== "garden") return;
     const frame = requestAnimationFrame(() => {
@@ -983,26 +983,20 @@ export default function App() {
     if (reducedMotion)
       document.getAnimations().forEach((animation) => animation.cancel());
   }, [reducedMotion]);
-  // Freeze weights during background visit/model writes; deliberate filters and collection edits refresh them.
+  // Freeze weights during background visit/model writes; deliberate filters,
+  // collection edits and manual Thread decisions refresh them.
   const weights = useMemo(
     () =>
-      gardenWeights(collection?.sparks || [], threads, {
+      gardenWeights(collection?.sparks || [], gardenThreads, {
         dimension,
-        anchor: scope?.kind === "node" ? scope.id : null,
+        anchor: scope?.kind === "spark" ? scope.id : null,
         time: from
           ? new Date(`${from}T12:00:00`).getTime()
           : to
             ? new Date(`${to}T12:00:00`).getTime()
             : null,
       }),
-    [
-      collectionSignature,
-      dimension,
-      scope,
-      from,
-      to,
-      query,
-    ],
+    [reading.key],
   );
   if (fatal)
     return (
@@ -1107,6 +1101,7 @@ export default function App() {
           selected={selected}
           focusedIds={focusIds}
           theme={collection.settings.theme}
+          settings={collection.settings}
           reducedMotion={reducedMotion}
           active={view === "atlas"}
           panMode={panMode}
@@ -1342,49 +1337,21 @@ export default function App() {
             )}
             <Garden
               ref={gardenLayout}
+              sparks={visible}
+              threads={gardenThreads}
+              dimension={dimension}
+              compositionKey={JSON.stringify([dimension,scope?.kind,scope?.id,scope?.ids,from,to,query])}
+              settings={collection.settings}
               initialScroll={gardenScroll.current}
               selectedId={selected}
               planCache={gardenPlans.current}
-              layoutKey={collectionSignature}
               weights={weights}
               transition={transition}
               reducedMotion={reducedMotion}
               project={(id) => graph.current?.project(id)}
-            >
-              {visible.map((i, n) => (
-                <button
-                  key={i.id}
-                  className={`content-card ${i.type} ${selected === i.id ? "selected" : ""}`}
-                  data-id={i.id}
-                  data-aspect={i.imageWidth&&i.imageHeight?i.imageWidth/i.imageHeight:1.45}
-                  title={weights.get(i.id)?.reason}
-                  onClick={() => select(i.id)}
-                >
-                  {i.image && (
-                    <img
-                      src={i.animated ? i.image : i.thumbnail || i.image}
-                      alt={i.title}
-                      loading="lazy"
-                      width={i.imageWidth || undefined}
-                      height={i.imageHeight || undefined}
-                    />
-                  )}
-                  <div className="card-copy">
-                    <span className="card-kind">
-                      <Icon name={i.type} size={13} />
-                      {i.type === "link"
-                        ? i.source
-                        : i.type === "note"
-                          ? "A thought"
-                          : (i.sourceURL?new URL(i.sourceURL).hostname:i.source||'')}
-                    </span>
-                    <h2>{i.title}</h2>
-                    {i.body && <p>{i.body}</p>}
-                    <span className="card-date">{date(i.created)}</span>
-                  </div>
-                </button>
-              ))}
-            </Garden>
+              onOpen={select}
+              onManageVisibility={(spark)=>openPrivacy([spark],spark.title||'Selected Spark')}
+            />
             {!visible.length && (
               <div className="empty-state">
                 <Icon name="ascendantArc" size={36} />
@@ -1765,6 +1732,18 @@ export default function App() {
               Reduce motion{" "}
               {systemMotion && <small>Enabled by your device</small>}
             </label>
+          </section>
+          <section className="settings-section">
+            <h3>Atlas</h3>
+            <div className="settings-row"><label htmlFor="atlas-chromatic-preference">Chromatic affinity</label><select id="atlas-chromatic-preference" className="garden-appearance-select" aria-label="Chromatic affinity" value={atlasPreferences(collection.settings).chromaticAffinity?'on':'off'} onChange={event=>{const chromaticAffinity=event.target.value==='on';commit(g=>({...g,settings:{...g.settings,chromaticAffinity}})).catch(()=>{});}}><option value="on">On</option><option value="off">Off</option></select></div>
+            <div className="settings-row"><label htmlFor="atlas-label-preference">Label density</label><select id="atlas-label-preference" className="garden-appearance-select" aria-label="Label density" value={atlasPreferences(collection.settings).labelDensity} onChange={event=>{const labelDensity=event.target.value;commit(g=>({...g,settings:{...g.settings,labelDensity}})).catch(()=>{});}}><option value="minimal">Minimal</option><option value="adaptive">Adaptive</option><option value="expanded">Expanded</option></select></div>
+            <div className="settings-row"><label htmlFor="atlas-stellar-preference">Stellar activity</label><select id="atlas-stellar-preference" className="garden-appearance-select" aria-label="Stellar activity" value={atlasPreferences(collection.settings).stellarActivity} onChange={event=>{const stellarActivity=event.target.value;commit(g=>({...g,settings:{...g.settings,stellarActivity}})).catch(()=>{});}}><option value="subtle">Subtle</option><option value="standard">Standard</option><option value="enhanced">Enhanced</option></select></div>
+          </section>
+          <section className="settings-section">
+            <h3>Garden</h3>
+            <div className="settings-row"><label htmlFor="garden-layout-preference">Layout</label><select id="garden-layout-preference" className="garden-appearance-select" aria-label="Garden layout" value={gardenPreferences(collection.settings).layout} onChange={event=>{const gardenLayout=event.target.value;commit(g=>({...g,settings:{...g.settings,gardenLayout}})).catch(()=>{});}}><option value="organic">Organic</option><option value="traditional">Traditional</option></select></div>
+            <div className="settings-row"><label htmlFor="garden-header-preference">Image titles</label><select id="garden-header-preference" className="garden-appearance-select" aria-label="Garden image headers" value={gardenPreferences(collection.settings).appearance} onChange={event=>{const gardenAppearance=event.target.value;commit(g=>({...g,settings:{...g.settings,gardenAppearance}})).catch(()=>{});}}><option value="on-focus">On Focus</option><option value="always-visible">Always Visible</option><option value="image-only">Image Only</option></select></div>
+            <p className="fine">Thoughts, poems and notes always show their text. Complete content is available when you open a Spark.</p>
           </section>
           <section className="settings-section">
             <h3>Privacy</h3>

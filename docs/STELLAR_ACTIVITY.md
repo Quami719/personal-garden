@@ -1,5 +1,11 @@
 # Adaptive stellar activity
 
+## 9 December Atlas refinement
+
+The production Atlas now extends this coordinator through `atlas-activity.js`; [the current implementation record](ATLAS_REFINEMENT.md) documents its parameters and pending acceptance. Enhanced is the default: fresh-visible initial opportunities, age-dependent 10–16 / 16–24 / 24–38 / 38–65 / 65–120 second intervals, bounded population-dependent concurrency, 80% halo gain, 35% radius gain and soft Ink pigment diffusion. Deliberate opening persists acknowledgment without resetting activity age. The collective renderer preserves weighted core radii, with visual compositing differences requiring review.
+
+The sections below describe the preceding adaptive reference and the raw `STELLAR` configuration retained by the existing laboratory. Their 8-second / 20-per-minute / two-pulse values are **not the new production Atlas defaults**. This reference was already faster than the original 28-second implementation. The refinement is not a universal recurrence-speed increase; its intended improvements are prominence, initial perceptibility and density-aware staggering. Existing event qualification, cooldown, deduplication, real-time decay, ambient isolation and reduced-motion safeguards continue to apply.
+
 The Atlas preserves durable Chart and qualifying Rediscovery timestamps. A viewport coordinator gives each eligible Spark an independent seeded phase and waiting period, while controlling the overall amount of light. No animation frame or deadline is saved into the collection. Existing node proportions, coordinates, relationship calculations, privacy and Garden weights are unchanged.
 
 ## Two independent layers

@@ -1,3 +1,5 @@
+import {preservedGardenPreferences} from './garden/preferences.js';
+import {preservedAtlasPreferences} from './atlas-preferences.js';
 import {normalizePrivacy} from './privacy.js';
 import {validateDiscoveryIntents,validateRediscoveryLedger} from './rediscovery-state.js';
 import {textInput,validateContext} from './spark-text.js';
@@ -199,12 +201,13 @@ export function layoutFreshCollection(sparks,threads){return freshSpatialLayout(
 export function prominenceIndex(threads) {
  const degrees=new Map();for(const thread of threads){degrees.set(thread.source,(degrees.get(thread.source)||0)+thread.strength);degrees.set(thread.target,(degrees.get(thread.target)||0)+thread.strength);}return degrees;
 }
+export const MAX_PROMINENCE=2.6;
 export function prominence(spark, threads, degrees) {
   const degree = degrees ? degrees.get(spark.id)||0 : threads
     .filter((e) => e.source === spark.id || e.target === spark.id)
     .reduce((sum, e) => sum + e.strength, 0);
   return Math.min(
-    2.6,
+    MAX_PROMINENCE,
     1 +
       Math.log1p((spark.visits || []).length) * 0.22 +
       Math.log1p(degree) * 0.23,
@@ -359,6 +362,8 @@ export function validateCollection(data) {
     manualThreads: pairs(data.manualThreads),
     dismissedThreads: pairs(data.dismissedThreads),
     settings: {
+      ...preservedGardenPreferences(data.settings),
+      ...preservedAtlasPreferences(data.settings),
       theme: data.settings?.theme === "light" ? "light" : "dark",
       reducedMotion: !!data.settings?.reducedMotion,
       ...Object.fromEntries(

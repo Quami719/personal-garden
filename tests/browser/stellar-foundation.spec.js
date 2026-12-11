@@ -6,7 +6,7 @@ test('actual Three scene applies bounded perspective, selective halos and equiva
  const result=await page.evaluate(async runtimeURL=>{
   const THREE=await import(runtimeURL),{createAtlasScene,updateAtlasScene,updateStellarAppearance,disposeAtlasScene}=await import('/src/atlas-scene.js');
   const host=document.createElement('div');host.style.cssText='position:fixed;width:800px;height:600px';document.body.append(host);
-  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,800/600,.01,2000),cache=createAtlasScene(scene,host),sparks=[{id:'ordinary',title:'Ordinary',type:'note',body:'',created:0,visits:[],position:[0,0,0]},{id:'neighbour',title:'Neighbour',type:'note',body:'',created:0,visits:[],position:[2,0,0]}],props={sparks,threads:[],constellations:[],theme:'dark',selected:'ordinary'};
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,800/600,.01,2000),cache=createAtlasScene(scene,host),sparks=[{id:'ordinary',title:'Ordinary',type:'note',body:'',created:0,visits:[],position:[0,0,0]},{id:'neighbour',title:'Neighbour',type:'note',body:'',created:0,visits:[],position:[2,0,0]}],props={sparks,threads:[],constellations:[],theme:'dark',selected:'ordinary',refinementConfig:{spatial:false}};
   const frames=[];
   for(const theme of ['dark','light'])for(const distance of [300,100,1]){
    updateAtlasScene(cache,{...props,theme},null,null);camera.position.set(0,0,distance);camera.lookAt(0,0,0);camera.updateMatrixWorld();updateStellarAppearance(cache,camera,600);

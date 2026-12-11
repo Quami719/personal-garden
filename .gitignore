@@ -47,3 +47,5 @@ native/ios/simulator-selection.json
 # Owner-local architecture/performance evidence is not a public source artifact.
 /outputs/architecture-audit/
 /outputs/design-preserving-optimization/
+/outputs/organic-garden/
+/outputs/atlas-refinement/

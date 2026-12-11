@@ -52,6 +52,7 @@ export function freshSpatialLayout(sparks,threads,seedFor){
  return new Map(ordered.map((spark,i)=>[spark.id,aligned[i].map(value=>value*scale)]));
 }
 function clampDensity(value){return Math.max(.7,Math.min(1.5,value));}
+export {axes as spatialPrincipalAxes};
 
 export function atlasOverviewDistance(sparks,aspect,fov=45){
  const tangent=Math.tan(fov*Math.PI/360),required=Math.max(0,...sparks.map(spark=>spark.position[2]+Math.max(Math.abs(spark.position[1])/tangent,Math.abs(spark.position[0])/(tangent*aspect))));return Math.min(1400,Math.max(255,235/aspect,required*1.06));

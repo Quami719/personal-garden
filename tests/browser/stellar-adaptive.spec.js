@@ -8,7 +8,7 @@ test('actual renderer uses viewport rates, screen density, independent envelopes
   const host=document.createElement('div');host.style.cssText='width:800px;height:600px';document.body.append(host);const rows=[],epoch=1800000000000;
   for(const theme of ['dark','light'])for(const overlapping of [false,true]){
    const sparks=Array.from({length:20},(_,i)=>({id:'render-'+i,title:'Synthetic',type:'note',body:'',created:epoch,visits:[],position:overlapping?[i*.001,0,i*.1]:[(i%5-2)*8,(Math.floor(i/5)-1.5)*8,0],stellarActivity:{version:1,type:'chart',eventId:'chart:render-'+i,at:epoch,initial:1}}));
-   const before=JSON.stringify(sparks),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,800/600,.1,2000),cache=api.createAtlasScene(scene,host),props={sparks,threads:[],constellations:[],theme,reducedMotion:false,stellarConfig:{...STELLAR,ambientEnabled:false}};
+   const before=JSON.stringify(sparks),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,800/600,.1,2000),cache=api.createAtlasScene(scene,host),props={sparks,threads:[],constellations:[],theme,reducedMotion:false,refinementConfig:{spatial:false},settings:{chromaticAffinity:false},stellarConfig:{...STELLAR,ambientEnabled:false}};
    api.updateAtlasScene(cache,props,null,null);camera.position.z=55;camera.lookAt(0,0,0);let starts=0,peak=0,maxHalo=0,firstPulse=null,restSize=null;
    for(let t=0;t<=60000;t+=50){api.updateStellarAppearance(cache,camera,600,1,epoch+t);const d=cache.stellarDiagnostic;starts+=d.started.length;peak=Math.max(peak,d.activeCount);
     for(const n of cache.renderedSparks.values()){const pixels=600/(2*Math.tan(Math.PI/8)*(camera.position.z-n.sphere.position.z));maxHalo=Math.max(maxHalo,n.sprite.scale.x*pixels/2);}

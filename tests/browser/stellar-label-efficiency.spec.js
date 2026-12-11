@@ -14,8 +14,8 @@ test('stationary stellar rendering leaves settled label styles alone and navigat
  await page.waitForTimeout(700);
  const resting=await page.evaluate(()=>({...window.__labelWork}));
  expect(resting.draws).toBeGreaterThan(0);expect(resting.mutations).toBe(0);
- const rect=await page.locator('.atlas-canvas canvas').boundingBox();
- await page.mouse.move(rect.x+rect.width*.4,rect.y+rect.height*.65);await page.mouse.down();
- await page.mouse.move(rect.x+rect.width*.55,rect.y+rect.height*.7,{steps:5});await page.mouse.up();
+ const point=await page.locator('.atlas-canvas canvas').evaluate(canvas=>{const r=canvas.getBoundingClientRect();for(const fx of [.8,.2,.6])for(const fy of [.75,.65,.5]){const x=r.x+r.width*fx,y=r.y+r.height*fy;if(document.elementFromPoint(x,y)===canvas)return {x,y,dx:r.width*.12,dy:r.height*.04};}throw Error('No unobstructed canvas drag target');});
+ await page.mouse.move(point.x,point.y);await page.mouse.down();
+ await page.mouse.move(point.x+point.dx,point.y+point.dy,{steps:5});await page.mouse.up();
  await expect.poll(()=>page.evaluate(()=>window.__labelWork.mutations)).toBeGreaterThan(0);
 });

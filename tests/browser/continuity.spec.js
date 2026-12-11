@@ -11,33 +11,34 @@ test('selection and detail resizing retain renderer, nodes and GPU geometry with
  const names=await page.evaluate(async()=>{const {createCollectionStorage}=await import('/src/preservation.js');const storage=createCollectionStorage();try{return (await storage.read()).sparks.filter(i=>i.type==='note').slice(0,3).map(i=>i.title);}finally{await storage.close();}});
  for(const name of names){await page.getByLabel('Search your Sparks',{exact:true}).fill(name);await page.getByRole('button',{name,exact:true}).click();await expect(page.getByRole('complementary',{name:'Selected Spark'})).toBeVisible();await page.getByLabel('Search your Sparks',{exact:true}).fill('');await page.getByRole('button',{name:'Close Spark details',exact:true}).click();}
  await page.getByRole('button',{name:'Reset camera to full Atlas',exact:true}).click();await page.waitForTimeout(400);
- const result=await page.evaluate(()=>{const p=window.__sceneProbe;p.live=false;return {sameCanvas:p.canvas===document.querySelector(".atlas-canvas canvas"),sameLabels:[...p.labels].every(([id,element])=>document.querySelector(`.spark-label[data-spark-id="${id}"]`)===element),disposals:p.disposals,frames:p.frames,emptyFrames:p.emptyFrames};});expect(result.sameCanvas).toBe(true);expect(result.sameLabels).toBe(true);expect(result.disposals).toBe(0);expect(result.frames).toBeGreaterThan(10);expect(result.emptyFrames).toBe(0);
+ const result=await page.evaluate(()=>{const p=window.__sceneProbe;p.live=false;return {sameCanvas:p.canvas===document.querySelector(".atlas-canvas canvas"),pooledLabelsBounded:document.querySelectorAll('.spark-label').length<=50,uniqueLabelIds:new Set([...document.querySelectorAll('.spark-label[data-spark-id]')].map(n=>n.dataset.sparkId)).size===document.querySelectorAll('.spark-label[data-spark-id]').length,disposals:p.disposals,frames:p.frames,emptyFrames:p.emptyFrames};});expect(result.sameCanvas).toBe(true);expect(result.pooledLabelsBounded).toBe(true);expect(result.uniqueLabelIds).toBe(true);expect(result.disposals).toBe(0);expect(result.frames).toBeGreaterThan(10);expect(result.emptyFrames).toBe(0);
 });
 
 test('an immediate pointer move and click selects the visible node without waiting for a scene rebuild',async({page},info)=>{
  await page.emulateMedia({reducedMotion:'no-preference'});
  await page.goto('/');await page.locator('.constellation-label:visible').first().waitFor();
- // Observe the actual rendered camera and meshes, rather than constructing a
+ // Observe the actual rendered camera and instanced centers, rather than constructing a
  // second camera from persisted data while responsive layout may still settle.
  await page.evaluate(async runtimeURL=>{
   const THREE=await import(runtimeURL),original=THREE.Object3D.prototype.updateMatrixWorld;
-  const probe=window.__clickScene={nodes:new Map(),camera:null,events:[]};
+  const probe=window.__clickScene={batch:null,camera:null,events:[]};
   THREE.Object3D.prototype.updateMatrixWorld=function(...args){
    if(this.isPerspectiveCamera)probe.camera=this;
-   if(this.isMesh&&this.userData.spark)probe.nodes.set(this.userData.spark.id,this);
+   if(this.isMesh&&this.geometry?.attributes.sparkCenter)probe.batch=this;
    return original.apply(this,args);
   };
   probe.restore=()=>{THREE.Object3D.prototype.updateMatrixWorld=original;};
   const canvas=document.querySelector('.atlas-canvas canvas');
   for(const type of ['pointermove','pointerdown','pointerup'])canvas.addEventListener(type,event=>probe.events.push({type,x:event.clientX,y:event.clientY,isPrimary:event.isPrimary}));
  },await runtimeImportURL(page,'/src/Atlas.jsx','/three.js'));
- await page.waitForFunction(()=>window.__clickScene.camera&&window.__clickScene.nodes.size===40);
+ await page.waitForFunction(()=>window.__clickScene.camera&&window.__clickScene.batch?.geometry.instanceCount>0);
  const target=await page.evaluate(()=>{
   const probe=window.__clickScene;probe.restore();const canvas=document.querySelector('.atlas-canvas canvas'),rect=canvas.getBoundingClientRect(),camera=probe.camera;
   camera.updateMatrixWorld();
-  const point=[...probe.nodes.values()].map(node=>{
-   const p=node.getWorldPosition(node.position.clone()).project(camera);
-   return {title:node.userData.spark.title,x:rect.left+(p.x+1)*rect.width/2,y:rect.top+(1-p.y)*rect.height/2,depth:p.z};
+  const points=probe.batch.geometry.attributes.sparkCenter;
+  const point=Array.from({length:probe.batch.geometry.instanceCount},(_,i)=>{
+   const p=probe.camera.position.clone().fromBufferAttribute(points,i).project(camera);
+   return {instance:i,x:rect.left+(p.x+1)*rect.width/2,y:rect.top+(1-p.y)*rect.height/2,depth:p.z};
   }).find(p=>p.depth>=-1&&p.depth<=1&&p.x>rect.left+10&&p.x<rect.right-10&&p.y>rect.top+10&&p.y<rect.bottom-10&&document.elementFromPoint(p.x,p.y)===canvas);
   return {point,camera:camera.position.toArray(),aspect:camera.aspect};
  });

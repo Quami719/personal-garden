@@ -1,0 +1,3 @@
+const labels=new Set(['minimal','adaptive','expanded']),activity=new Set(['subtle','standard','enhanced']);
+export function atlasPreferences(settings={}){return {chromaticAffinity:settings.chromaticAffinity!==false,labelDensity:labels.has(settings.labelDensity)?settings.labelDensity:'adaptive',stellarActivity:activity.has(settings.stellarActivity)?settings.stellarActivity:'enhanced'};}
+export function preservedAtlasPreferences(settings={}){return {...(typeof settings.chromaticAffinity==='boolean'?{chromaticAffinity:settings.chromaticAffinity}:{}),...(labels.has(settings.labelDensity)?{labelDensity:settings.labelDensity}:{}),...(activity.has(settings.stellarActivity)?{stellarActivity:settings.stellarActivity}:{})};}

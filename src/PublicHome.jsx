@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import Atlas from './Atlas.jsx';
-import Garden from './Garden.jsx';
+import Garden from './garden/OrganicGarden.jsx';
+import {createGardenPlanCache} from './garden-presentation.js';
 import {exampleCollection} from './examples.js';
 import {buildThreads,buildConstellations} from './engine.js';
 import {gardenWeights} from './garden-composition.js';
@@ -17,11 +18,12 @@ function useReducedMotion(){
 // delivery, model installation or backup APIs, and never reads an owner Atlas.
 function SampleCollection({theme}){
  const [collection]=useState(()=>exampleCollection()),[view,setView]=useState('atlas'),[selected,setSelected]=useState(null),[scope,setScope]=useState(null),[error,setError]=useState(''),[visible,setVisible]=useState(false);
- const atlas=useRef(),host=useRef(),reducedMotion=useReducedMotion();
+ const atlas=useRef(),host=useRef(),lastSelected=useRef(),plans=useRef(),reducedMotion=useReducedMotion();if(!plans.current)plans.current=createGardenPlanCache();
  const threads=useMemo(()=>buildThreads(collection),[collection]),constellations=useMemo(()=>buildConstellations(collection.sparks,threads),[collection,threads]);
  const weights=useMemo(()=>gardenWeights(collection.sparks,threads),[collection,threads]);
  const sparks=scope?collection.sparks.filter(s=>scope.ids.includes(s.id)):collection.sparks,spark=collection.sparks.find(s=>s.id===selected);
  useEffect(()=>{const observer=new IntersectionObserver(([entry])=>setVisible(entry.isIntersecting),{threshold:.01});observer.observe(host.current);return()=>observer.disconnect();},[]);
+ useEffect(()=>{if(selected)host.current.querySelector('.public-detail-top button')?.focus({preventScroll:true});else if(lastSelected.current)host.current.querySelector(`.organic-spark[data-id="${CSS.escape(lastSelected.current)}"]`)?.focus({preventScroll:true});lastSelected.current=selected;},[selected]);
  const reset=()=>{setSelected(null);setScope(null);atlas.current?.reset();};
  const select=id=>{setSelected(id);if(view==='atlas')atlas.current?.centerOn(id);};
  const selectConstellation=c=>{setSelected(null);setScope(c);atlas.current?.focus(c.position);};
@@ -29,9 +31,9 @@ function SampleCollection({theme}){
   <div className="public-preview-bar"><span className="public-sample-label">{sparks.length} sample Sparks</span><div className="public-view-switch" role="group" aria-label="Sample collection view"><button aria-pressed={view==='atlas'} disabled={!!error} onClick={()=>setView('atlas')}>Atlas</button><button aria-pressed={view==='garden'} onClick={()=>setView('garden')}>Garden</button></div><button className="public-reset" onClick={reset} aria-label="Reset sample collection">Reset <span aria-hidden="true">↗</span></button></div>
   <div className="public-preview-stage">
    {!error&&<Atlas ref={atlas} sparks={collection.sparks} threads={threads} constellations={constellations} selected={selected} focusedIds={scope?.ids??null} theme={theme} reducedMotion={reducedMotion} active={view==='atlas'&&visible} panMode={false} onSelect={select} onDismiss={()=>setSelected(null)} onClearSelection={reset} onConstellation={selectConstellation} onError={message=>{setError(message);setView('garden');}}/>}
-   {view==='garden'&&<div className="garden-content public-sample-garden"><Garden weights={weights} reducedMotion={reducedMotion} transition={false} layoutKey={scope?.id||'sample'}>{sparks.map(s=><button key={s.id} data-id={s.id} className={'content-card '+s.type+(selected===s.id?' selected':'')} onClick={()=>select(s.id)} aria-label={'Explore sample Spark: '+s.title}>{s.image&&<img src={s.image} alt={s.title} width="640" height="440" loading="lazy"/>}<div className="card-copy"><h2>{s.title}</h2><p>{s.body}</p></div></button>)}</Garden></div>}
+   {view==='garden'&&<div className="garden-content public-sample-garden"><Garden sparks={sparks} threads={threads} weights={weights} reducedMotion={reducedMotion} transition={false} selectedId={selected} planCache={plans.current} compositionKey={'sample|'+(scope?.label||'all')} project={()=>null} onOpen={select}/></div>}
    {scope&&!spark&&<div className="public-sample-scope"><span>{scope.label}</span><button onClick={reset} aria-label="Show all sample Sparks">Show all</button></div>}
-   {spark&&<aside className="public-spark-detail" aria-label="Sample Spark details"><div className="public-detail-top"><span>A sample Spark</span><button onClick={()=>setSelected(null)} aria-label="Close sample Spark details">×</button></div>{spark.image&&<img className="public-detail-image" src={spark.image} alt={spark.title}/>}<h3>{spark.title}</h3><p>{spark.body}</p><span className="public-detail-source">{spark.source}</span><p className="public-thread-note">Follow its illuminated Threads to see what it connects with.</p></aside>}
+   {spark&&<aside className="public-spark-detail" aria-label="Sample Spark details" onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();setSelected(null);}}}><div className="public-detail-top"><span>A sample Spark</span><button onClick={()=>setSelected(null)} aria-label="Close sample Spark details">×</button></div>{spark.image&&<img className="public-detail-image" src={spark.image} alt={spark.title}/>}<h3>{spark.title}</h3><p>{spark.body}</p><span className="public-detail-source">{spark.source}</span><p className="public-thread-note">Follow its illuminated Threads to see what it connects with.</p></aside>}
    {view==='atlas'&&!spark&&!scope&&<p className="public-orbit-hint">Drag to explore · Scroll or pinch to approach · Select a Spark</p>}
   </div>
   <div className="public-preview-caption"><span>This is an illustrative collection, separate from anything you save.</span>{error&&<span role="status">The Garden is available while 3D is unavailable.</span>}</div>

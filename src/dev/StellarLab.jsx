@@ -46,7 +46,7 @@ function Comparison({collection,config,options,playing,clock,report}){
   const entries=[['Previous 28-second schedule',legacy],['Adaptive schedule',adaptive]].map(([name,api],index)=>{
    const panel=host.current.children[index],canvasHost=panel.querySelector('.lab-canvas'),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(45,1,.1,2000),renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
    renderer.setPixelRatio(Math.min(devicePixelRatio,2));canvasHost.append(renderer.domElement);const cache=api.createAtlasScene(scene,canvasHost,collection.sparks.length);
-   api.updateAtlasScene(cache,{...collection,constellations:[],theme:options.theme,reducedMotion:options.reduced,stellarConfig:config},null,null);
+   api.updateAtlasScene(cache,{...collection,constellations:[],theme:options.theme,reducedMotion:options.reduced,stellarConfig:config,refinementConfig:{spatial:false},settings:{chromaticAffinity:false}},null,null);
    camera.position.set(0,0,options.distance);camera.lookAt(0,0,0);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.minDistance=20;controls.maxDistance=450;
    renderer.setClearColor(options.theme==='dark'?0x0b0c0e:0xf9f9f7);scene.fog.near=options.distance*.8;scene.fog.far=options.distance+350;
    return {name,api,scene,camera,renderer,cache,controls,canvasHost,starts:[],frames:[],peak:0,nextAt:0,animating:false,dirty:true,previousActive:new Set()};

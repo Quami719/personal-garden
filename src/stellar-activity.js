@@ -174,12 +174,13 @@ export function stellarAppearance({distance,depth,height,fov=45,worldRadius=1,sc
  const haloSignal=Number.isFinite(activityHalo)?clamp(activityHalo):0;
  const signal=Number.isFinite(activity)?clamp(activity):0,effectVisibility=Math.sqrt(falloff);
  const coreOpacity=bright?clamp((dark?intrinsic:.82+.18*intrinsic)*(config.minimumDistanceLuminosity+(1-config.minimumDistanceLuminosity)*falloff)+intrinsic*config.maximumTransientLuminosity*signal*effectVisibility):.12;
- const ambientRadiusPx=ambient?Math.min(config.haloRadiusPx,Math.max(0,ambientWorldRadius)*pixelsPerWorld)*(.75+.25*falloff):projected.haloRadiusPx;
- const haloRadiusPx=visible?Math.min(config.haloRadiusPx,selected?Math.max(projected.coreRadiusPx*2.6,config.selectedHaloRadiusPx*(.5+.5*effectVisibility)):Math.max(ambientRadiusPx,signal>0?Math.max(projected.coreRadiusPx*2.6,config.transientHaloRadiusPx*(.4+.6*effectVisibility)):0)):0;
+ const steadyHaloLimit=config.baselineHaloRadiusPx??config.haloRadiusPx;
+ const ambientRadiusPx=ambient?Math.min(steadyHaloLimit,Math.max(0,ambientWorldRadius)*pixelsPerWorld)*(.75+.25*falloff):Math.min(steadyHaloLimit,projected.haloRadiusPx);
+ const haloRadiusPx=visible?Math.min(selected?steadyHaloLimit:config.haloRadiusPx,selected?Math.max(projected.coreRadiusPx*2.6,config.selectedHaloRadiusPx*(.5+.5*effectVisibility)):Math.max(ambientRadiusPx,signal>0?Math.max(projected.coreRadiusPx*2.6,config.transientHaloRadiusPx*(.4+.6*effectVisibility)):0)):0;
  // Transient strength already includes the renderer's per-cell activity budget;
  // applying the ambient node-density factor again hid events in small fields.
  const ambientOpacity=dark&&ambient?config.ambientHaloOpacity*(.55+.45*falloff)/Math.max(1,density)**config.ambientDensityExponent:0;
- const baseHaloOpacity=visible&&bright?(selected?(dark?config.selectedHaloOpacity:config.selectedInkHaloOpacity)*(.5+.5*effectVisibility)*Math.sqrt(densityScale):Math.min(config.haloOpacity,ambientOpacity+(1-ambientOpacity)*config.haloOpacity*haloSignal*effectVisibility*activityHaloScale)):0;
+ const baseHaloOpacity=visible&&bright?(selected?(dark?config.selectedHaloOpacity:config.selectedInkHaloOpacity)*(.5+.5*effectVisibility)*Math.sqrt(densityScale):Math.min(config.notificationHaloGain?1:config.haloOpacity,ambientOpacity+(1-ambientOpacity)*config.haloOpacity*haloSignal*effectVisibility*activityHaloScale*(config.notificationHaloGain||1))):0;
  return {coreWorldRadius:pixelsPerWorld?projected.coreRadiusPx/pixelsPerWorld:worldRadius,coreRadiusPx:projected.coreRadiusPx,coreOpacity,haloWorldDiameter:pixelsPerWorld?2*haloRadiusPx/pixelsPerWorld:0,haloRadiusPx,haloOpacity:baseHaloOpacity*distant.haloMultiplier};
 }
 

@@ -24,7 +24,7 @@ test('ambient draws only in visible Night Sky; quiet Ink and reduced motion slee
  await page.screenshot({path:test.info().outputPath('reduced-static-activity.png')});
 });
 
-test('actual Three scene budgets simultaneous events, retains cores and distances, and translates activity into Ink outlines',async({page})=>{
+test('actual Three scene budgets simultaneous events, retains cores and distances, and translates activity into Ink diffusion',async({page})=>{
  await page.goto('/');await page.getByRole('banner').getByRole('button',{name:'Chart',exact:true}).waitFor();
  const report=await page.evaluate(async runtimeURL=>{
   const THREE=await import(runtimeURL),{createAtlasScene,updateAtlasScene,updateStellarAppearance,disposeAtlasScene}=await import('/src/atlas-scene.js'),{chartActivity}=await import('/src/stellar-events.js'),{activitySignal,STELLAR}=await import('/src/stellar-activity.js');
@@ -33,14 +33,14 @@ test('actual Three scene budgets simultaneous events, retains cores and distance
   const reports=[];
   for(const theme of ['dark','light']){
    const props={sparks,threads:[],constellations:[],theme,reducedMotion:false};updateAtlasScene(cache,props,null,null);camera.position.set(0,0,100);camera.lookAt(0,0,0);camera.updateMatrixWorld();let state;for(let t=now;t<now+60000;t+=100){state=updateStellarAppearance(cache,camera,600,1,t);if(cache.stellarDiagnostic.started.length)break;}const nodes=[...cache.renderedSparks.values()],peak=nodes.filter(node=>node.sprite.visible).length,radii=nodes.map(node=>node.sphere.scale.x);
-   const reducedProps={...props,reducedMotion:true};updateAtlasScene(cache,reducedProps,null,null);const reduced=updateStellarAppearance(cache,camera,600,1,now);const reducedVisible=nodes.filter(node=>node.sprite.visible).length;
+   const activeCount=cache.stellarDiagnostic.activeCount,maximumSimultaneous=cache.stellarDiagnostic.maximumSimultaneous;const reducedProps={...props,reducedMotion:true};updateAtlasScene(cache,reducedProps,null,null);const reduced=updateStellarAppearance(cache,camera,600,1,now);const reducedVisible=nodes.filter(node=>node.sprite.visible).length;
    const quietProps={...props,sparks:sparks.map(({stellarActivity,...spark})=>spark)};updateAtlasScene(cache,quietProps,null,null);updateStellarAppearance(cache,camera,600,1,now);const quietRadii=nodes.map(node=>node.sphere.scale.x);
    updateAtlasScene(cache,props,null,null);camera.position.set(0,0,500);camera.updateMatrixWorld();const far=updateStellarAppearance(cache,camera,600,1,now);
-   reports.push({theme,state,reduced,reducedVisible,peak,coreCount:cache.renderedSparks.size,unchangedSize:JSON.stringify(radii)===JSON.stringify(quietRadii),far});
+   reports.push({theme,state,reduced,reducedVisible,peak,coreCount:cache.renderedSparks.size,activeCount,maximumSimultaneous,unchangedSize:JSON.stringify(radii)===JSON.stringify(quietRadii),far});
   }
   disposeAtlasScene(cache);host.remove();return reports;
  },await runtimeImportURL(page,'/src/Atlas.jsx','/three.js'));
  await test.info().attach('actual-scene-budget',{body:JSON.stringify(report,null,2),contentType:'application/json'});
- for(const row of report){expect(row.coreCount).toBe(1000);expect(row.peak).toBeGreaterThan(0);expect(row.peak).toBeLessThanOrEqual(2);expect(row.reducedVisible).toBeGreaterThan(0);expect(row.reducedVisible).toBeLessThanOrEqual(2);expect(row.unchangedSize).toBe(true);expect(row.state.animating).toBe(true);expect(row.reduced.animating).toBe(false);expect(row.far).toEqual({animating:false,nextAt:null});}
+ for(const row of report){expect(row.coreCount).toBe(1000);expect(row.peak).toBeGreaterThan(0);expect(row.maximumSimultaneous).toBeLessThanOrEqual(8);expect(row.activeCount).toBeLessThanOrEqual(row.maximumSimultaneous);expect(row.peak).toBeLessThanOrEqual(row.maximumSimultaneous);expect(row.reducedVisible).toBeGreaterThan(0);expect(row.reducedVisible).toBeLessThanOrEqual(row.maximumSimultaneous);expect(row.unchangedSize).toBe(true);expect(row.state.animating).toBe(true);expect(row.reduced.animating).toBe(false);expect(row.far).toEqual({animating:false,nextAt:null});}
  await test.info().attach('actual-scene-budget',{body:JSON.stringify(report,null,2),contentType:'application/json'});
 });

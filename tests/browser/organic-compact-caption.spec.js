@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+import {runtimeImportURL} from './runtime-import.js';
+import {targets} from './organic-browser-helpers.js';
+const title='A corner of the city, held in afternoon light';
+async function mountSmallPicture(page){
+ await page.goto('/');await page.getByRole('button',{name:'Chart',exact:true}).waitFor();await page.addStyleTag({content:'.garden-associated-overlay{z-index:11000!important}'});const react=await runtimeImportURL(page,'/src/WindowedGarden.jsx','/react.js'),dom=await runtimeImportURL(page,'/src/main.jsx','react-dom_client.js');
+ await page.evaluate(async({react,dom,title})=>{
+  const reactModule=await import(react),R=reactModule.default||reactModule,domModule=await import(dom),createRoot=domModule.createRoot||domModule.default.createRoot,{default:Garden}=await import('/src/garden/OrganicGarden.jsx'),{createGardenPlanCache}=await import('/src/garden-presentation.js'),{exampleCollection}=await import('/src/examples.js'),source=exampleCollection(),image=source.sparks.find(s=>s.image),sparks=[{...image,id:'small-picture',title},...source.sparks.filter(s=>!s.image).slice(0,3).map((s,i)=>({...s,id:'reading-'+i}))],weights=new Map(sparks.map((s,i)=>[s.id,{score:i?.95:0,tier:i?4:1}])),section=document.createElement('section');section.className='garden-content';section.id='compact-caption-fixture';Object.assign(section.style,{position:'fixed',inset:'0',width:'auto',height:'auto',padding:'14px',zIndex:10000,background:'var(--bg)'});document.body.append(section);const root=createRoot(section);window.__compactGardenRef=R.createRef();window.__compactOpens=0;root.render(R.createElement(Garden,{ref:window.__compactGardenRef,sparks,weights,threads:[],compositionKey:'isolated-small-picture',planCache:createGardenPlanCache(),settings:{gardenAppearance:'on-focus'},reducedMotion:true,project:()=>null,onOpen:()=>window.__compactOpens++}));
+ },{react,dom,title});
+ await page.waitForFunction(()=>window.__compactGardenRef.current?.layout());await page.evaluate(()=>window.__compactGardenRef.current.reveal('small-picture'));await page.waitForFunction(()=>document.querySelector('.organic-spark[data-id="small-picture"] .organic-image')?.dataset.imageTreatment);const [a]=await targets(page,'.organic-spark[data-id="small-picture"]');expect(a).toBeTruthy();return a;
+}
+async function verify(page){
+ const caption=page.locator('.organic-image-heading.is-revealed,.garden-focus-caption');await expect(caption).toBeVisible();await expect(caption.locator('h2')).toHaveText(title);await expect(caption.getByRole('button')).toHaveCount(0);
+ const visual=await page.evaluate(()=>{const a=document.querySelector('.organic-spark[data-id="small-picture"]').getBoundingClientRect(),n=document.querySelector('.organic-image-heading.is-revealed,.garden-focus-caption'),b=n.getBoundingClientRect(),r=n.querySelector('.garden-caption-reading')||n;return {overlap:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)),height:b.height,reading:r.clientHeight,full:r.scrollHeight,blur:getComputedStyle(n).backdropFilter};});expect(visual.overlap).toBeGreaterThan(0);expect(visual.height).toBeLessThanOrEqual(100);expect(visual.reading).toBeGreaterThanOrEqual(visual.full);return caption;
+}
+test.use({viewport:{width:390,height:844}});
+test('a small picture receives a short edge caption over its own card without extra controls or a screen-top fallback',async({page})=>{
+ const a=await mountSmallPicture(page),before=await page.locator('.organic-spark').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('style')));await page.mouse.move(a.x,a.y);const caption=await verify(page);expect(await page.locator('.organic-spark').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('style')))).toEqual(before);const box=await caption.boundingBox();await page.mouse.click(box.x+box.width/2,box.y+box.height/2);expect(await page.evaluate(()=>window.__compactOpens)).toBe(1);
+});
+test.describe('native emulated touch on a compact caption',()=>{
+ test.use({hasTouch:true});test('first tap reveals, second tap on its title opens once',async({page})=>{const a=await mountSmallPicture(page);await page.touchscreen.tap(a.x,a.y);const caption=await verify(page);expect(await page.evaluate(()=>window.__compactOpens)).toBe(0);const b=await caption.boundingBox();await page.touchscreen.tap(b.x+b.width/2,b.y+b.height/2);await expect.poll(()=>page.evaluate(()=>window.__compactOpens)).toBe(1);});
+});
